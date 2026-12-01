@@ -656,6 +656,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
      Keep it on the page for EXTEND_MS after that time, marked "extension possible" (Diede, 25 Nov 2026). */
   var EXTEND_MS = 2 * 3600000;
   function stillOpen(l, t) { return !l.closes || Date.parse(l.closes) + EXTEND_MS > (t || Date.now()); }
+  /* A closed favorite stays under Favorites › Closed for FAV_KEEP_MS (long enough for "Did you win these favorites?"
+     on the Pickups tab, which looks back 2 days), then leaves the list and the GitHub issue (Diede, 1 Dec 2026). */
+  var FAV_KEEP_MS = 2 * 86400000;
   function timeLeft(ms) {
     if (ms <= 0) return "closed";
     var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
@@ -1330,7 +1333,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     } else if (!count) {
       note.append("No favorites yet. Tap ☆ Favorite on a lot to follow it here.");
     } else {
-      note.append("You get a Telegram reminder on the closing day and about an hour before each one closes.");
+      note.append("You get a reminder before each one closes. Closed favorites leave this list 2 days after closing.");
     }
   }
 
@@ -1478,7 +1481,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var hint = document.getElementById("swipeHint");
     document.getElementById("swipeBar").hidden = !TOUCH || !lots.length;
     hint.textContent = ui.view === "fav" ? "Swipe ← back to the list" : "Swipe → ★ favorite · ← hide";
-    document.getElementById("count-fav").textContent = String(favKeys.length);
+    var liveKeys = {}; lots.forEach(function (l) { liveKeys[l.key] = 1; });
+    var openFavs = favKeys.filter(function (k) { var f = favs[k]; return liveKeys[k] || !f.closes || Date.parse(f.closes) + EXTEND_MS > Date.now(); }).length;  /* closed ones don't count */
+    document.getElementById("count-fav").textContent = String(openFavs);
     favNote(favKeys.length);
     var box = document.getElementById("rows");
     var empty = document.getElementById("empty");
@@ -1489,7 +1494,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       var byKey = {};
       all.forEach(function (r) { byKey[r.lot.key] = r; });
       var far = 8.64e15;
-      var list = favKeys.map(function (k) { return byKey[k] || { gone: favs[k] }; });
+      var list = favKeys.map(function (k) { return byKey[k] || { gone: favs[k] }; }).filter(function (x) {
+        return !x.gone || !x.gone.closes || Date.parse(x.gone.closes) + FAV_KEEP_MS > Date.now();  /* closed over 2 days ago: gone */
+      });
       var when = function (x) { var t = x.gone ? (x.gone.closes ? Date.parse(x.gone.closes) : far) : closesAt(x.lot, far); return t + EXTEND_MS < Date.now() ? far + t : t; };  /* closing soonest first, closed ones last */
       /* closed/gone favorites always last; open ones follow the chosen "Sort by" (default closing soonest) */
       var favBy = ui.sort && ui.sort !== "closing" ? sortBy() : null;
@@ -1498,21 +1505,24 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         if (favBy && !ca && !cb) return favBy(a, b) || when(a) - when(b);
         return when(a) - when(b);
       });
-      var nowT = Date.now(), counts = { "": list.length };
+      var nowT = Date.now(), counts = { "": 0 };
       list.forEach(function (x) {
         x._when = whenOf(x.gone ? (x.gone.closes ? Date.parse(x.gone.closes) : null) : (x.lot.closes ? Date.parse(x.lot.closes) : null), nowT);
         x._when.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+        if (x._when[0] !== "closed") counts[""]++;  /* "All" = still open; closed ones only under "Closed" */
       });
       if (ui.when && !counts[ui.when]) ui.when = "";  /* e.g. "Today" after the last one closed */
       renderSubtabs(list.length ? WHEN.map(function (w) {
         return chip(w.label, counts[w.id] || 0, ui.when === w.id, function () { uiSet("when", w.id); });
       }) : []);
-      list.filter(function (x) { return !ui.when || x._when.indexOf(ui.when) >= 0; }).forEach(function (r) {
+      var shown = list.filter(function (x) { return ui.when ? x._when.indexOf(ui.when) >= 0 : x._when[0] !== "closed"; });
+      shown.forEach(function (r) {
         if (r.gone) { box.append(goneRow(r.gone)); return; }
         box.append(row(r));
         if (openSpread[r.lot.key] && r.lot.mp && r.lot.mp.prices && r.lot.mp.prices.length) box.append(spreadPanel(r.lot, r.c));
       });
-      empty.hidden = true;
+      if (!shown.length && list.length) empty.textContent = "No open favorites right now." + (counts.closed ? " Lots that closed in the last 2 days are under “Closed”." : "");
+      empty.hidden = !empty.textContent;
       return;
     }
 
@@ -1666,7 +1676,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   }
   function buildBody(list) {
     var lines = [MARKER, "⭐ **Favorites** from the auction dashboard. The dashboard keeps this list up to date and the bot " +
-      "reminds you in Telegram on the closing day and about an hour before each lot closes. Please don't edit it here.", ""];
+      "reminds you before each lot closes. Please don't edit it here.", ""];
     var now = Date.now(), open = list.filter(function (f) { return !f.closes || Date.parse(f.closes) > now; })
       .sort(function (a, b) { return (Date.parse(a.closes) || 8.64e15) - (Date.parse(b.closes) || 8.64e15); });
     open.slice(0, MD_LINES).forEach(function (f) {
@@ -1702,11 +1712,16 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   function refreshFavs() {
     return loadIssue().then(function (issue) {
       if (issue) { savedFavs = toMap(parseFavs(issue.body)); applyFavOps(); render(); }
+      /* clean up: favorites that closed over 2 days ago leave the issue too (needs this device's token) */
+      if (issue && GH.token && prune(parseFavs(issue.body)).length < parseFavs(issue.body).length)
+        return saveFavs(function (list) { return list; }).then(render);
     }).catch(function () { /* offline or rate-limited: keep the list from the last scan */ });
   }
   function prune(list) {
-    var cutoff = Date.now() - 7 * 86400000, stale = Date.now() - 30 * 86400000;
-    return list.filter(function (f) {  /* closed a week ago, or no closing time and added a month ago */
+    var cutoff = Date.now() - FAV_KEEP_MS, stale = Date.now() - 30 * 86400000, live = {};
+    lots.forEach(function (l) { live[l.key] = 1; });  /* still in today's scan (closing time moved): keep */
+    return list.filter(function (f) {  /* closed over 2 days ago, or no closing time and added a month ago */
+      if (live[f.key]) return true;
       return f.closes ? new Date(f.closes).getTime() > cutoff : !(Date.parse(f.added) < stale);
     });
   }
