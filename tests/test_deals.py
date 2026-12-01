@@ -118,13 +118,13 @@ def test_unpriced_listings_wait_for_the_next_run(root):
     """Out of price searches: the listing is kept and priced in a later run, not forgotten (Diede 1 Dec 2026)."""
     root, saved = root
     cfg = root / "config.yml"
-    cfg.write_text(cfg.read_text().replace("max_price_lookups: 30", "max_price_lookups: 0"))
+    cfg.write_text(cfg.read_text().replace("max_price_lookups: 60", "max_price_lookups: 0"))
     tg = FakeTelegram()
     deals.run_deals(root, NOW, http_cls=http_factory(), telegram_cls=tg)
     assert tg.sent == []
     memory = deals.load_memory(root / "data" / "deals.enc")
     assert "m1" in {e["lot"]["lot_id"] for e in memory["queue"]}
-    cfg.write_text(cfg.read_text().replace("max_price_lookups: 0", "max_price_lookups: 30"))
+    cfg.write_text(cfg.read_text().replace("max_price_lookups: 0", "max_price_lookups: 60"))
     tg2 = FakeTelegram()
     deals.run_deals(root, NOW, http_cls=http_factory(), telegram_cls=tg2)
     assert len(tg2.sent) == 1 and "m1-x" in tg2.sent[0]
