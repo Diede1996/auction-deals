@@ -107,8 +107,29 @@ def test_searches_near_home(root, monkeypatch):
         return made[-1]
     deals.run_deals(root, NOW, http_cls=factory, telegram_cls=FakeTelegram())
     urls = [u for h in made for _, u, _ in h.calls if "SORT_INDEX" in u]
-    assert urls and all("postcode=3511AB" in u and "distanceMeters=100000" in u for u in urls)
+    assert urls and all("postcode=3511AB" in u and "distanceMeters=60000" in u for u in urls)
 
 
 def test_rotation_takes_the_oldest_searches():
     assert deals.next_searches(["a", "b", "c"], {"a": "2026-11-06T08:00", "b": "2026-11-06T07:00"}, 2) == ["c", "b"]
+
+
+def test_unpriced_listings_wait_for_the_next_run(root):
+    """Out of price searches: the listing is kept and priced in a later run, not forgotten (Diede 1 Dec 2026)."""
+    root, saved = root
+    cfg = root / "config.yml"
+    cfg.write_text(cfg.read_text().replace("max_price_lookups: 30", "max_price_lookups: 0"))
+    tg = FakeTelegram()
+    deals.run_deals(root, NOW, http_cls=http_factory(), telegram_cls=tg)
+    assert tg.sent == []
+    memory = deals.load_memory(root / "data" / "deals.enc")
+    assert "m1" in {e["lot"]["lot_id"] for e in memory["queue"]}
+    cfg.write_text(cfg.read_text().replace("max_price_lookups: 0", "max_price_lookups: 30"))
+    tg2 = FakeTelegram()
+    deals.run_deals(root, NOW, http_cls=http_factory(), telegram_cls=tg2)
+    assert len(tg2.sent) == 1 and "m1-x" in tg2.sent[0]
+    assert deals.load_memory(root / "data" / "deals.enc")["queue"] == []
+    # too old: dropped
+    late = deals.unqueue([{"lot": {"site": "mpdeal", "lot_id": "x", "title": "t", "url": "u", "current_bid": 1.0},
+                           "at": "2026-11-01T00:00:00+00:00"}], NOW, 2)
+    assert late == []

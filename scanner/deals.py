@@ -31,7 +31,7 @@ from .condition import defect, defect_filter
 from .evaluate import Fees, Settings, Verdict, evaluate
 from .geo import FALLBACK_KMH, ROAD_FACTOR, DrivingCosts, Trip, fuel_price
 from .http import BlockedError, Http
-from .identify import quantity
+from .identify import plan_for, quantity
 from .marktplaats import API, PriceEstimate, is_business
 from .matching import match_lots, printed_matter
 from .models import Lot, WatchItem
@@ -157,6 +157,35 @@ def to_lot(li: dict, query: str) -> Lot | None:
                pickup=f"{city}, Nederland" if city and not loc.get("abroad") else None)
 
 
+# ---------------------------------------------------------------- listings waiting for a price
+
+def queue_lot(lot: Lot, query: str, now: datetime) -> dict:
+    """A listing that couldn't be priced this run (no price searches left), to try again next run."""
+    d = dataclasses.asdict(lot)
+    d.pop("closes_at", None)
+    d.pop("pickup_latlon", None)
+    return {"lot": d, "km": getattr(lot, "distance_km", None), "at": now.isoformat(), "query": query}
+
+
+def unqueue(entries: list, now: datetime, max_days: float) -> list[Lot]:
+    """The queued listings that are still young enough, back as lots (nearest first is done by the caller)."""
+    cutoff = (now - timedelta(days=max_days)).isoformat()
+    fields = {f.name for f in dataclasses.fields(Lot)}
+    out = []
+    for e in entries:
+        if (e.get("at") or "") < cutoff:
+            continue
+        try:
+            lot = Lot(closes_at=None, **{k: v for k, v in (e.get("lot") or {}).items() if k in fields and k != "closes_at"})
+        except TypeError:
+            continue
+        if e.get("km") is not None:
+            lot.distance_km = e["km"]
+        lot._queued_at = e.get("at")
+        out.append(lot)
+    return out
+
+
 # ---------------------------------------------------------------- the run
 
 def message(found: list[tuple[WatchItem, Lot, Verdict, PriceEstimate | None]], trips: dict,
@@ -216,7 +245,11 @@ def run_deals(root: Path, now: datetime, dry_run: bool = False, http_cls=Http, t
         memory["postcode"] = home_postcode(http_cls(delay=1.0), home)
     radius = float(cfg.get("radius_km", 50))
     todo = next_searches(searches(items, cfg), last, int(cfg.get("searches_per_run", 12)))
-    candidates: list[Lot] = []
+    # listings an earlier run found but couldn't price yet (out of price searches) come first (Diede 1 Dec 2026:
+    # before, they were only looked at again when the same search came round hours later, by then mostly gone)
+    queue_days = float(cfg.get("queue_days", 2))
+    candidates: list[Lot] = unqueue(memory.get("queue") or [], now, queue_days)
+    queued_before = len(candidates)
     blocked = False
     for query in todo:
         first_time = normalize(query) not in last
@@ -252,9 +285,9 @@ def run_deals(root: Path, now: datetime, dry_run: bool = False, http_cls=Http, t
     min_year = age_filter(config)
     if min_year:
         matched = [(i, lot) for i, lot in matched if not too_old(i, lot, min_year, age_skip(config))]
-    log.info("marktplaats deals: %d searches (%s), %d new private listings, %d match the watchlist",
-             len(todo), f"within {radius:g} km" if memory.get("postcode") else "all of NL: no postcode",
-             len(candidates), len(matched))
+    log.info("marktplaats deals: %d searches (%s), %d new private listings (+%d waiting from earlier runs), "
+             "%d match the watchlist", len(todo), f"within {radius:g} km" if memory.get("postcode") else "all of NL: no postcode",
+             len(candidates) - queued_before, queued_before, len(matched))
 
     # the drive to each seller: Marktplaats gives the straight-line distance from your postcode; roads are ~1.3x
     # longer (looking the towns up on a map put several in the wrong place, so this is more reliable)
@@ -279,6 +312,8 @@ def run_deals(root: Path, now: datetime, dry_run: bool = False, http_cls=Http, t
         lot.trip_cost = round(trip.cost, 2) if trip else None
     matched = [(i, lot) for i, lot in matched
                if not (trips.get(lot.pickup or "") and trips[lot.pickup].minutes > max_minutes)]
+    # the nearest first: when the price searches run out, the far ones wait for the next run
+    matched.sort(key=lambda il: (getattr(il[1], "distance_km", None) is None, getattr(il[1], "distance_km", None) or 0))
 
     # price them like an auction lot without premium or VAT
     shared_prices = dict(load_json(root / "data" / "state.json").get("price_cache") or {})
@@ -289,9 +324,12 @@ def run_deals(root: Path, now: datetime, dry_run: bool = False, http_cls=Http, t
     log.info("marktplaats deals: %d within %g min drive", len(matched), max_minutes)
     found = []
     unpriced = 0
+    no_model = 0
+    queue: list = []
     lot_settings: dict = {}  # lot key -> the settings it passed with
     spots = None  # auction pickup addresses near which the lower minimum counts, looked up when first needed
     for item, lot in matched:
+        could_search = finder.lookups_left > 0 and not finder.blocked
         est = finder.for_lot(item, lot)
         units = quantity(lot.title) if quantity(lot.title) >= 2 else 1
         v = evaluate(item, lot, NO_FEES, settings, est, units)
@@ -308,16 +346,24 @@ def run_deals(root: Path, now: datetime, dry_run: bool = False, http_cls=Http, t
                     lot.auction_title = f"{lot.auction_title} · 📍 near " + (near if near in ("home", "your work") else f"your pickup in {near}")
                     lot_settings[lot.key] = route_settings
         unpriced += est is None
-        if est is None and (finder.lookups_left <= 0 or finder.blocked):
-            seen.pop(lot.lot_id, None)  # no price searches left this run: look at it again next time
+        if est is None and item.market_price is None and item.table_price(lot.title) is None:
+            plan = plan_for(item, lot)
+            if not plan or not plan.rules:
+                no_model += 1  # no type number in the title: never a reliable price
+            elif not could_search:  # no price searches left this run: try again next run
+                queue.append(queue_lot(lot, (lot.auction_title or "").split(" · ")[1] if " · " in (lot.auction_title or "") else "", now))
+                if getattr(lot, "_queued_at", None):
+                    queue[-1]["at"] = lot._queued_at  # keeps its first date, so it ages out
         if v.is_deal and (est is not None or item.market_price is not None):
             found.append((item, lot, v, est))
     memory["prices"] = {k: v for k, v in price_cache.items() if k not in shared_prices or shared_prices[k] != v}
+    memory["queue"] = queue[: int(cfg.get("queue_max", 400))]
     # Claude reads each bargain and the listings it was compared with (only with ANTHROPIC_API_KEY)
     found, notes = claude_check.check(found, lambda item, lot, est: evaluate(
         item, lot, NO_FEES, lot_settings.get(lot.key, settings), est, quantity(lot.title) if quantity(lot.title) >= 2 else 1))
-    log.info("marktplaats deals: %d price searches (%d left, blocked %s), %d without a price, %d bargains",
-             finder.lookups, finder.lookups_left, finder.blocked, unpriced, len(found))
+    log.info("marktplaats deals: %d price searches (%d left, blocked %s), %d without a price (%d no type number, "
+             "%d waiting for the next run), %d bargains",
+             finder.lookups, finder.lookups_left, finder.blocked, unpriced, no_model, len(queue), len(found))
 
     # remember, tell and save
     keep_days = float(cfg.get("keep_days", 7))

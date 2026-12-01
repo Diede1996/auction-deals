@@ -1384,8 +1384,15 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var rules = DRIVING.tripRules || [];
     if (!rules.length) return;
     var groups = {};
+    var mpMax = DRIVING.mpMaxMinutes != null ? DRIVING.mpMaxMinutes : 60;
     all.forEach(function (r) {
       if (!r.lot.trip || r.lot.delivery) return;
+      /* a Marktplaats bargain is one item and one drive: the bot already asks €75 profit after fuel for it, so it
+         has its own drive limit (marktplaats_deals.max_minutes) instead of "3 lots for over 30 min" (Diede 1 Dec 2026) */
+      if (r.lot.site === "mpdeal") {
+        if (r.lot.trip.min > mpMax && !favs[r.lot.key]) r.c.far = { min: r.lot.trip.min, worth: 0, need: null, limit: mpMax };
+        return;
+      }
       var k = pickupKey(r.lot);
       (groups[k] = groups[k] || []).push(r);
     });
@@ -1458,7 +1465,6 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var all = lots.map(function (l) { return { lot: l, c: calc(l) }; });
     shareTrips(all);
     markFar(all);
-    renderKpis(all);
     var farCount = all.filter(function (r) { return r.c.far && !hidden[r.lot.key]; }).length;
     var hc = document.getElementById("hiddenCount");
     var overCount = all.filter(isOver).length;
@@ -1475,6 +1481,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     /* wine and spirits have their own tab too (Diede, 12 Nov 2026) */
     var isDrink = function (r) { return !isMp(r) && (!!r.lot.alwaysShow || r.lot.item === "Wine" || r.lot.item === "Spirits"); };
     var tabOf = function (r) { return isMp(r) ? "mp" : isDrink(r) ? "drink" : "all"; };
+    /* the tiles count only the open tab: the Marktplaats tab showed the auction numbers (Diede 1 Dec 2026) */
+    renderKpis(all.filter(function (r) { return tabOf(r) === (ui.view === "mp" || ui.view === "drink" ? ui.view : "all"); }));
     ["all", "mp", "drink"].forEach(function (t) {
       document.getElementById("count-" + t).textContent = String(all.filter(function (r) { return !favs[r.lot.key] && tabOf(r) === t; }).length);
     });

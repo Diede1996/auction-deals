@@ -867,7 +867,9 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
                "include": settings.include_trip, "kmpl": float(drv_cfg.get("km_per_liter", 16)),
                "roundTrip": drv_cfg.get("round_trip", True) is not False,
                "extraPerKm": float(drv_cfg.get("extra_cost_per_km", 0) or 0),
-               "tripRules": trip_rules(drv_cfg), "transport": transport_settings(drv_cfg)}
+               "tripRules": trip_rules(drv_cfg), "transport": transport_settings(drv_cfg),
+               # Marktplaats bargains: one item, one drive; their own limit instead of the trip rules (Diede 1 Dec 2026)
+               "mpMaxMinutes": float((config.get("marktplaats_deals") or {}).get("max_minutes", 60))}
     places = {p: lot.pickup_latlon for _, lot in matched if (p := pickup_place(lot))}
     # towns only lots you follow are in: looked up on a copy of the saved map lookups, so they stay private
     heart_places = {p: lot.pickup_latlon for _, lot in to_price if (p := pickup_place(lot)) and p not in places}

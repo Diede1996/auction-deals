@@ -1,14 +1,18 @@
 name: Marktplaats deals
 
 # New listings by private sellers on Marktplaats that ask less than your max price (see config.yml
-# marktplaats_deals). Bargains go to Telegram and to the private repository for the dashboard.
+# marktplaats_deals). Bargains go to the private repository for the dashboard (Marktplaats tab).
+# GitHub starts scheduled jobs hours late or not at all (1 Dec 2026: 2 runs a day instead of 32), so like the
+# reminders this job doesn't rely on the schedule: it stays awake ~5¾ hours, looks every half hour, saves its
+# memory after each round, and then starts itself again.
 on:
-  schedule:
-    - cron: "7,37 6-21 * * *"   # twice an hour, 07:07-22:37 Dutch winter time (cron is UTC); the bot skips outside config hours
   workflow_dispatch: {}
+  schedule:
+    - cron: "23 */6 * * *"   # a backup start, in case the chain ever stops
 
 permissions:
   contents: write         # save the encrypted memory (data/deals.enc)
+  actions: write          # start itself again
 
 concurrency:
   group: deals
@@ -17,7 +21,7 @@ concurrency:
 jobs:
   deals:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
 
@@ -28,9 +32,30 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Look for bargains
-        run: python -m scanner deals
+      - name: Look for bargains every half hour
+        run: |
+          git config user.name "auction-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$((SECONDS + 345 * 60))
+          while :; do
+            start=$SECONDS
+            python -m scanner deals || echo "::warning::this round failed, trying again next round"
+            if [ -f data/deals.enc ]; then
+              git add data/deals.enc
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Marktplaats deals memory [skip ci]"
+                for i in 1 2 3; do
+                  git pull -q --rebase -X theirs && git push -q && break
+                  git rebase --abort 2>/dev/null || true; sleep 5
+                done
+              fi
+            fi
+            next=$((start + EVERY_MINUTES * 60))
+            [ "$next" -ge "$end" ] && break
+            [ "$next" -gt "$SECONDS" ] && sleep $((next - SECONDS))
+          done
         env:
+          EVERY_MINUTES: 30
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MAIL_TO: ${{ secrets.MAIL_TO }}   # messages by email instead of Telegram (sent with the alerts mailbox below)
@@ -43,13 +68,8 @@ jobs:
           WORK_ADDRESS: ${{ secrets.WORK_ADDRESS }}   # optional: Marktplaats bargains near work need less profit
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-      - name: Save memory
-        run: |
-          git config user.name "auction-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -f data/deals.enc ]; then exit 0; fi
-          git add data/deals.enc
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Marktplaats deals memory [skip ci]"
-          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
-          exit 1
+      - name: Start again
+        if: ${{ !cancelled() }}
+        run: gh workflow run deals.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
