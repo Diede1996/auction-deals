@@ -57,7 +57,7 @@ def http_factory(blocked=False):
         if blocked:
             raise BlockedError("403")
         return {"listings": NEW if "sortBy=SORT_INDEX" in url else COMPARABLES}
-    return lambda **kw: FakeHttp([(lambda m, u, kw: "lrp/api/search" in u, route),
+    return lambda **kw: FakeHttp([(lambda m, u, kw: "lrp/api/search" in u or "marktplaats.nl/q/" in u, route),
                                   (lambda m, u, kw: "pdok" in u, {"response": {"docs": [{"postcode": "3511 AB"}]}})])
 
 

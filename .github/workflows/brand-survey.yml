@@ -9,7 +9,7 @@ on:
         description: "Searches, separated by ;"
         required: true
       pages:
-        description: "Marktplaats pages of 100 per search"
+        description: "Marktplaats pages of 30 per search"
         default: "10"
 
 permissions:

@@ -11,10 +11,9 @@ import html
 import re
 import statistics
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urlencode
 
 from .http import Http
-from .marktplaats import API, PRICED_TYPES, is_business
+from .marktplaats import PER_PAGE, PRICED_TYPES, is_business, listings_from_page, page_url
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"])}
@@ -62,12 +61,11 @@ def summary(label: str, rows: list[tuple[float, int | None]]) -> str:
 def marktplaats(http: Http, query: str, today: date, pages: int, min_price: float) -> tuple[str, list]:
     """Newest first. Time online (Little's law): stock of private listings / new private listings per day."""
     rows, total, seen, n_all, n_private, last_page_full = [], None, set(), 0, 0, False
-    for page in range(pages):
-        params = {"query": query, "limit": 100, "offset": page * 100, "searchInTitleAndDescription": "false",
-                  "viewOptions": "list-view", "sortBy": "SORT_INDEX", "sortOrder": "DECREASING"}
-        data = http.json(f"{API}?{urlencode(params)}")
-        total = data.get("totalResultCount", total)
-        found = data.get("listings") or []
+    for page in range(1, pages + 1):
+        # the normal search page (robots.txt asks bots not to use the API; 2 Dec 2026): 30 per page, the site's
+        # default order, so "newest" below means "the first pages", not strictly the newest
+        found, count = listings_from_page(http.text(page_url(query, page=page)))
+        total = count if count is not None else total
         for li in found:
             key = li.get("itemId")
             info = li.get("priceInfo") or {}
@@ -83,7 +81,7 @@ def marktplaats(http: Http, query: str, today: date, pages: int, min_price: floa
                 continue
             day = listing_day(str(li.get("date") or ""), today)
             rows.append((info["priceCents"] / 100, (today - day).days if day else None))
-        last_page_full = len(found) >= 100
+        last_page_full = len(found) >= PER_PAGE
         if not last_page_full:
             break
     ages = [a for _, a in rows if a is not None]
@@ -101,7 +99,7 @@ def marktplaats(http: Http, query: str, today: date, pages: int, min_price: floa
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--queries", required=True, help="searches separated by ;")
-    ap.add_argument("--pages", type=int, default=4, help="Marktplaats pages of 100 per search")
+    ap.add_argument("--pages", type=int, default=4, help="Marktplaats pages of 30 per search")
     ap.add_argument("--min-price", type=float, default=15)
     args = ap.parse_args()
     now = datetime.now(timezone.utc)

@@ -7,11 +7,12 @@ from identify.py: the same model number for an exact comparison, or the same wor
 from __future__ import annotations
 
 import html
+import json
 import logging
 import re
 import statistics
 from dataclasses import dataclass, field
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 
 from .matching import printed_matter
 from .identify import BRANDS, MULTI_BRANDS, Rule, is_part_listing, kit_compares, listing_kit, quantity, says_new
@@ -19,7 +20,6 @@ from .util import normalize, token_in
 
 log = logging.getLogger(__name__)
 
-API = "https://www.marktplaats.nl/lrp/api/search"
 # 2dehands.be is Marktplaats' Belgian sister site (same company, same search API and listing format). Its listings are
 # added when Marktplaats alone has too few comparable ones (Diede, 2 Dec 2026); each one keeps a "_site" tag.
 SITES = {"marktplaats": "https://www.marktplaats.nl", "2dehands": "https://www.2dehands.be"}
@@ -73,7 +73,7 @@ class PriceEstimate:
 
 
 def search_url(text: str) -> str:
-    return f"https://www.marktplaats.nl/q/{quote(normalize(text).replace(' ', '+'), safe='+')}/"
+    return page_url(text)
 
 
 # a shop or company (Refurb Store B.V. and the like): a website link, paid placement or shop profile
@@ -183,11 +183,38 @@ def cache_key(query: str, exclude: list[str]) -> str:
     return normalize(query) + "|" + ",".join(sorted(normalize(x) for x in exclude or []))
 
 
-def search(http, query: str, site: str = "marktplaats") -> list[dict]:
-    """One Marktplaats (or 2dehands) search (titles only, 100 results)."""
-    params = {"query": query, "limit": 100, "offset": 0, "searchInTitleAndDescription": "false",
-              "viewOptions": "list-view"}
-    found = http.json(f"{SITES[site]}/lrp/api/search?{urlencode(params)}").get("listings") or []
+# robots.txt of Marktplaats and 2dehands asks bots not to use /lrp/api/search; the normal search page /q/<words>/ is
+# allowed and carries the same listings (30 per page) in its __NEXT_DATA__ script (Diede, 2 Dec 2026)
+PER_PAGE = 30
+_NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+
+
+def page_url(query: str, site: str = "marktplaats", page: int = 1) -> str:
+    path = quote(normalize(query).replace(" ", "+"), safe="+")
+    return f"{SITES[site]}/q/{path}/" + (f"p/{page}/" if page > 1 else "")
+
+
+def listings_from_page(text: str) -> tuple[list[dict], int | None]:
+    """The listings and total hit count on a search page."""
+    m = _NEXT_DATA.search(text or "")
+    if m:
+        data = json.loads(m.group(1))
+        res = ((data.get("props") or {}).get("pageProps") or {}).get("searchRequestAndResponse") or {}
+    elif (text or "").lstrip().startswith("{"):
+        res = json.loads(text)  # a bare JSON answer (tests)
+    else:
+        raise ValueError("no listings on the search page (the page layout may have changed)")
+    return res.get("listings") or [], res.get("totalResultCount")
+
+
+def search(http, query: str, site: str = "marktplaats", pages: int = 1) -> list[dict]:
+    """One Marktplaats (or 2dehands) search, as on the website: titles only, 30 results per page."""
+    found: list[dict] = []
+    for page in range(1, pages + 1):
+        rows, total = listings_from_page(http.text(page_url(query, site, page)))
+        found += rows
+        if len(rows) < PER_PAGE or (total is not None and page * PER_PAGE >= total):
+            break
     if site != "marktplaats":
         found = [{**li, "_site": site} for li in found]
     return found

@@ -26,7 +26,7 @@ def scan_at(root, now, monkeypatch):
     lots = make_lots(now)
     monkeypatch.setattr(scan_mod, "SITES", {"hnvi": lambda ctx: [l for l in lots if l.site == "hnvi"],
                                             "proveiling": lambda ctx: [l for l in lots if l.site == "proveiling"]})
-    mp_http = FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), {"listings": MP})])
+    mp_http = FakeHttp([(url_has("marktplaats.nl/q/"), {"listings": MP})])
     tg = FakeTelegram()
     assert run_scan(root, now, http_cls=lambda **kw: mp_http, telegram_cls=tg) == 0
     return [m for m in tg.sent if "Auction" in m]

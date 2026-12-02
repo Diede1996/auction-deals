@@ -32,7 +32,7 @@ from .evaluate import Fees, Settings, Verdict, evaluate
 from .geo import FALLBACK_KMH, ROAD_FACTOR, DrivingCosts, Trip, fuel_price
 from .http import BlockedError, Http
 from .identify import plan_for, quantity
-from .marktplaats import API, PriceEstimate, is_business
+from .marktplaats import PriceEstimate, is_business
 from .matching import match_lots, printed_matter
 from .models import Lot, WatchItem
 from .pricing import PriceFinder
@@ -45,6 +45,10 @@ log = logging.getLogger(__name__)
 
 SITE = "mpdeal"
 BASE = "https://www.marktplaats.nl"
+# Newest listings near you need the search API (sorting and distance can't be asked of the normal search page), which
+# Marktplaats' robots.txt asks bots not to use. This job is stopped (2 Dec 2026, manual start only); the lot price
+# check moved to the allowed search pages the same day.
+API = BASE + "/lrp/api/search"
 NO_FEES = Fees(premium=0.0, vat=0.0, fixed=0.0)
 PRICED = {"FIXED", "MIN_BID"}
 # shops and paid placements: "Dagtopper" and "Topadvertentie" ads are almost always shops

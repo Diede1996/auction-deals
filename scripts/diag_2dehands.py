@@ -1,117 +1,80 @@
-"""One-off check (2 Dec 2026): what 2dehands.be adds to the Marktplaats price check. Prints only counts.
+"""One-off check (2 Dec 2026), prints only counts: the price check on the normal search pages (30 listings per
+search, allowed by robots.txt) instead of the API (100 per search).
 
-1. robots.txt of 2dehands.be and marktplaats.nl (lines about /lrp, /q and the API).
-2. Unpriced lots on the dashboard (data/lots.json): how many get a price with Marktplaats + 2dehands.
-3. Lots Marktplaats prices: 2dehands-only median vs Marktplaats median (do Belgian prices differ?).
+1. What the search page asks Marktplaats (title only or also description?).
+2. Lots priced on the dashboard now (via the API, data/lots.json): how many keep a price on the search pages, and
+   how much the median moves.
+3. Unpriced lots: how many get a price when 2dehands search pages are added.
 """
-import json, random, statistics, sys, time
+import json, random, re, statistics, sys, time
 from datetime import datetime, timezone
+from pathlib import Path
 from scanner.http import Http
-from scanner.identify import plan_for
-from scanner.marktplaats import best_estimate, search
+from scanner.marktplaats import page_url
 from scanner.models import Lot, WatchItem
 from scanner.pricing import PriceFinder
 from scanner.storage import load_yaml
 
-n_unpriced = int(sys.argv[1]) if len(sys.argv) > 1 else 100
-n_priced = int(sys.argv[2]) if len(sys.argv) > 2 else 40
-http = Http(delay=4.0, jitter=1.0)
-for site in ("https://www.2dehands.be", "https://www.marktplaats.nl"):
-    try:
-        txt = http.text(site + "/robots.txt")
-        lines = [l for l in txt.splitlines() if l.lower().startswith(("user-agent", "disallow", "allow"))]
-        print(f"ROBOTS {site}: {len(lines)} rules")
-        agent = ""
-        for l in lines:
-            if l.lower().startswith("user-agent"):
-                agent = l
-            elif agent.strip().lower().endswith("*"):
-                print("   ", l)
-    except Exception as e:
-        print("ROBOTS", site, "failed", e)
+n_priced = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+n_unpriced = int(sys.argv[2]) if len(sys.argv) > 2 else 40
+http = Http(delay=5.0, jitter=2.0)
+page = http.text(page_url("makita dhr243"))
+data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S).group(1))
+res = data["props"]["pageProps"]["searchRequestAndResponse"]
+req = res.get("searchRequest") or {}
+print("SEARCH REQUEST:", json.dumps({k: v for k, v in (req.get("searchRequest") or req).items()
+                                      if not isinstance(v, (list, dict)) or k in ("searchOptions",)})[:600])
+print("RESPONSE KEYS:", sorted(res)[:40], "total", res.get("totalResultCount"), "listings", len(res.get("listings") or []))
 
-from pathlib import Path
-# the normal search page (not the API): does it carry the listings?
-import re
-for site in ("https://www.2dehands.be", "https://www.marktplaats.nl"):
-    try:
-        page = http.text(site + "/q/makita+dhr243/")
-        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
-        print(f"SEARCH PAGE {site}: {len(page)} chars, __NEXT_DATA__: {bool(m)}, 'priceCents' x{page.count('priceCents')}, "
-              f"'listings' x{page.count('"listings"')}, 'itemId' x{page.count('itemId')}")
-        if m:
-            d = json.loads(m.group(1))
-            def find(o, path=""):
-                if isinstance(o, dict):
-                    for k, v in o.items():
-                        if k == "listings" and isinstance(v, list):
-                            print("   listings at", path + "/" + k, len(v), sorted(v[0])[:30] if v else "")
-                        find(v, path + "/" + k)
-            find(d)
-    except Exception as e:
-        print("SEARCH PAGE", site, "failed", e)
 watch = load_yaml(Path("watchlist.yml"))
 items = {d["name"]: WatchItem.from_dict(d) for d in watch.get("items") or []}
 lots = json.load(open("data/lots.json"))["lots"]
 now = datetime.now(timezone.utc)
+random.seed(3)
 
 
 def lot_of(d):
     return Lot(d.get("site") or "x", d["key"], d["title"], d.get("url") or "", d.get("bid"), None)
 
 
-todo = [d for d in lots if not d.get("mp") and not d.get("alwaysShow") and d.get("item") in items
-        and items[d["item"]].price_check and items[d["item"]].market_price is None]
-random.seed(2)
-random.shuffle(todo)
-todo = todo[:n_unpriced]
-mp_only = PriceFinder(http, {}, now, max_lookups=10_000)
-both = PriceFinder(http, {}, now, max_lookups=10_000, max_lookups_2dehands=10_000)
-started = time.time()
-got = {"exact": [0, 0], "general": [0, 0], "other": [0, 0]}
-be_share = []
-for d in todo:
-    item, lot = items[d["item"]], lot_of(d)
-    plan = plan_for(item, lot)
-    kind = plan.kind if plan and plan.kind in got else "other"
-    got[kind][0] += 1
-    if mp_only.for_lot(item, lot):  # priced today with Marktplaats alone (prices change, or a different title read)
-        continue
-    both._results = mp_only._results  # same Marktplaats answers, no second search
-    est = both.for_lot(item, lot)
-    if est:
-        got[kind][1] += 1
-        be_share.append(est.be / est.count)
-print(f"\nUNPRICED sample {len(todo)} lots ({time.time() - started:.0f} s, {mp_only.lookups} MP + {both.lookups_be} 2dehands searches"
-      f"{', 2dehands BLOCKED' if both.blocked_be else ''}{', MP BLOCKED' if mp_only.blocked else ''}):")
-for k, (n, p) in got.items():
-    print(f"   {k}: {p} of {n} get a price with 2dehands added")
-if be_share:
-    print(f"   share of 2dehands listings in those prices: median {statistics.median(be_share):.0%}")
-
-priced = [d for d in lots if d.get("mp") and d.get("item") in items and (d.get("mpPlan") or {}).get("kind") == "exact"]
+finder = PriceFinder(http, {}, now, max_lookups=10_000)
+priced = [d for d in lots if d.get("mp") and d.get("item") in items]
 random.shuffle(priced)
-ratios, tried = [], 0
+started, kept, ratios, by_kind = time.time(), 0, [], {}
 for d in priced[:n_priced]:
-    item, lot = items[d["item"]], lot_of(d)
-    plan = plan_for(item, lot)
-    if not plan or not plan.rules or both.blocked_be:
-        continue
-    tried += 1
-    results = []
-    for q in plan.searches[:2]:
-        try:
-            results += search(http, q, site="2dehands")
-        except Exception as e:
-            print("2dehands error", e)
-            break
-        found = best_estimate(results, plan.rules, item.exclude, 2)
-        if found:
-            ratios.append(found[0].median / d["mp"]["median"])
-            break
-print(f"\nPRICE LEVEL: {tried} lots priced on Marktplaats, {len(ratios)} also priceable on 2dehands alone")
+    est = finder.for_lot(items[d["item"]], lot_of(d))
+    k = d["mp"].get("kind") or "?"
+    by_kind.setdefault(k, [0, 0])[0] += 1
+    if finder.blocked:
+        break
+    if est:
+        kept += 1
+        by_kind[k][1] += 1
+        ratios.append(est.median / d["mp"]["median"])
+n = sum(v[0] for v in by_kind.values())
+print(f"\nPRICED NOW (API): {n} lots re-checked on search pages in {time.time() - started:.0f} s, {finder.lookups} pages"
+      f"{', BLOCKED' if finder.blocked else ''}: {kept} keep a price  {by_kind}")
 if ratios:
     q = statistics.quantiles(ratios, n=4) if len(ratios) > 3 else ratios
-    print(f"   2dehands median / Marktplaats median: median {statistics.median(ratios):.2f}, "
-          f"middle half {q[0]:.2f}-{q[-1]:.2f}, mean {statistics.mean(ratios):.2f}")
-    print("   ratios:", " ".join(f"{r:.2f}" for r in sorted(ratios)))
+    print(f"   new median / old median: median {statistics.median(ratios):.2f}, middle half {q[0]:.2f}-{q[-1]:.2f}, "
+          f"within 10%: {sum(abs(r - 1) <= 0.10 for r in ratios)} of {len(ratios)}")
+
+todo = [d for d in lots if not d.get("mp") and not d.get("alwaysShow") and d.get("item") in items
+        and items[d["item"]].price_check and items[d["item"]].market_price is None]
+random.shuffle(todo)
+mp_only = PriceFinder(http, {}, now, max_lookups=10_000)
+both = PriceFinder(http, {}, now, max_lookups=10_000, max_lookups_2dehands=10_000)
+got, tested = 0, 0
+for d in todo[:n_unpriced]:
+    if mp_only.blocked or both.blocked_be:
+        break
+    item, lot = items[d["item"]], lot_of(d)
+    if mp_only.for_lot(item, lot):
+        continue
+    tested += 1
+    both._results = mp_only._results
+    if both.for_lot(item, lot):
+        got += 1
+print(f"\nUNPRICED: {tested} lots without a Marktplaats price, {got} get one with 2dehands pages added "
+      f"({mp_only.lookups} MP + {both.lookups_be} 2dehands pages{', MP BLOCKED' if mp_only.blocked else ''}"
+      f"{', 2dehands BLOCKED' if both.blocked_be else ''})")

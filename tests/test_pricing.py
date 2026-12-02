@@ -87,7 +87,7 @@ def test_exact_model_only_compares_that_model():
 
     monitor = WatchItem(name="Monitor", keywords=["monitor", "beeldscherm"], exclude=["arm", "monitorarm"])
     lot = Lot("hnvi", "1", "Curved beeldscherm 27 inch SAMSUNG S27C366EAU. Krasje in scherm", "u", 15, None)
-    est = PriceFinder(FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), search)]), {}, NOW).for_lot(monitor, lot)
+    est = PriceFinder(FakeHttp([(url_has("marktplaats.nl/q/"), search)]), {}, NOW).for_lot(monitor, lot)
     assert est.kind == "exact" and est.model == "S27C366EAU"
     assert est.prices == [95.0, 110.0] and est.count == 2  # two listings of the same model are enough
     assert all("S27C366EAU" in l["title"].upper() for l in est.listings)
@@ -119,7 +119,7 @@ def test_price_finder_caches():
         calls.append(u)
         return {"listings": PS5_LISTINGS}
 
-    http = FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), search)])
+    http = FakeHttp([(url_has("marktplaats.nl/q/"), search)])
     cache = {}
     item = WatchItem(name="PS5", keywords=["playstation 5"])
     lot = Lot("x", "1", "Sony Playstation 5 slim console", "u", 100, None)
@@ -142,7 +142,7 @@ def test_second_search_writes_the_model_differently():
             return {"listings": [mp_listing(f"Makita JR3030T reciprozaag nr {i}", c) for i, c in enumerate([7000, 8000])]}
         return {"listings": [mp_listing("Makita JR 3030T", 6500)]}
 
-    finder = PriceFinder(FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), search)]), {}, NOW)
+    finder = PriceFinder(FakeHttp([(url_has("marktplaats.nl/q/"), search)]), {}, NOW)
     est = finder.for_lot(WatchItem(name="Tools", keywords=["makita"]), Lot("h", "1", "Makita JR 3030T reciprozaag", "u", 25, None))
     assert ["makita+reciprozaag+jr+3030t" in calls[0], "makita+jr+3030t" in calls[1], "makita+jr3030t" in calls[2]] == [True, True, True]
     assert est.count == 3 and est.model == "JR 3030T"  # both spellings count
@@ -306,8 +306,8 @@ def _two_sites(mp, be, calls=None):
                 calls.append((site, u))
             return {"listings": listings}
         return answer
-    return FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), route(mp, "mp")),
-                     (url_has("2dehands.be/lrp/api/search"), route(be, "be"))])
+    return FakeHttp([(url_has("marktplaats.nl/q/"), route(mp, "mp")),
+                     (url_has("2dehands.be/q/"), route(be, "be"))])
 
 
 def _be(title, cents, item="m9"):
@@ -366,3 +366,22 @@ def test_2dehands_block_stops_only_2dehands():
     assert finder.blocked_be and not finder.blocked
     entry = next(iter(finder.cache.values()))
     assert not entry.get("be")  # 2dehands never answered: try again next time
+
+
+def test_search_reads_the_normal_search_page_not_the_api():
+    """robots.txt of Marktplaats and 2dehands disallows /lrp/api/search; /q/<words>/ is allowed (2 Dec 2026)."""
+    import json as _json
+    page = {"props": {"pageProps": {"searchRequestAndResponse": {
+        "listings": [mp_listing(f"Makita DHR243 nr {i}", 10000 + i) for i in range(30)], "totalResultCount": 45}}}}
+    html = f'<html><script id="__NEXT_DATA__" type="application/json">{_json.dumps(page)}</script></html>'
+    calls = []
+
+    def answer(m, u, kw):
+        calls.append(u)
+        return html
+    found = marktplaats.search(FakeHttp([(url_has("marktplaats.nl/q/"), answer)]), "Makita DHR243", pages=3)
+    assert calls == ["https://www.marktplaats.nl/q/makita+dhr243/", "https://www.marktplaats.nl/q/makita+dhr243/p/2/"]
+    assert len(found) == 60  # 45 in total: no third page
+    assert marktplaats.page_url("dhr 243", "2dehands") == "https://www.2dehands.be/q/dhr+243/"
+    with pytest.raises(ValueError):
+        marktplaats.listings_from_page("<html>a different page</html>")
