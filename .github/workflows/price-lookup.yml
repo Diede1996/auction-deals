@@ -27,7 +27,7 @@ jobs:
         if: startsWith(inputs.query, 'DIAG')
         env:
           QUERY: ${{ inputs.query }}
-        run: python scripts/diag_2dehands.py $(echo "$QUERY" | cut -d' ' -f2-)
+        run: PYTHONPATH=. python scripts/diag_2dehands.py $(echo "$QUERY" | cut -d' ' -f2-)
       - name: Search Marktplaats
         if: ${{ !startsWith(inputs.query, 'DIAG') }}
         env:
