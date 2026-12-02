@@ -295,3 +295,74 @@ def test_only_used_condition_counts():
         Rule([("probook",)], label="probook"), [])
     assert [x["price"] for x in found] == [400.0, 450.0]
     assert marktplaats.is_business({"itemId": "a1531206412"}) and not marktplaats.is_business({"itemId": "m2455407838"})
+
+
+# ---------------------------------------------------------------- 2dehands.be when Marktplaats has too few (2 Dec 2026)
+
+def _two_sites(mp, be, calls=None):
+    def route(listings, site):
+        def answer(m, u, kw):
+            if calls is not None:
+                calls.append((site, u))
+            return {"listings": listings}
+        return answer
+    return FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), route(mp, "mp")),
+                     (url_has("2dehands.be/lrp/api/search"), route(be, "be"))])
+
+
+def _be(title, cents, item="m9"):
+    return {"itemId": item, "title": title, "priceInfo": {"priceCents": cents, "priceType": "FIXED"},
+            "vipUrl": f"/v/x/{item}-x"}
+
+
+ACER = WatchItem(name="Monitor", keywords=["beeldscherm"])
+ACER_LOT = Lot("hnvi", "2", "Beeldscherm 27 inch ACER RG270", "u", 15, None)
+
+
+def test_2dehands_prices_a_lot_marktplaats_cannot():
+    calls = []
+    mp = [dict(_be("Acer RG270 monitor 27 inch", 9000, "m1"), vipUrl="/v/x/m1-x")]
+    be = [_be("Acer RG270 gaming monitor", 11000, "m2"),
+          _be("Acer RG270 monitor 27 inch", 9000, "m1")]  # the same ad, also shown on 2dehands: counts once
+    finder = PriceFinder(_two_sites(mp, be, calls), {}, NOW, max_lookups_2dehands=10)
+    est = finder.for_lot(ACER, ACER_LOT)
+    assert est and est.prices == [90.0, 110.0] and est.be == 1
+    assert {l["url"] for l in est.listings} == {"https://www.marktplaats.nl/v/x/m1-x", "https://www.2dehands.be/v/x/m2-x"}
+    assert [l.get("site") for l in sorted(est.listings, key=lambda l: l["price"])] == [None, "2dehands"]
+    assert [s for s, _ in calls][:3] == ["mp", "mp", "mp"] and finder.lookups_be == 1 and finder.priced_by_be == 1
+
+
+def test_lots_marktplaats_prices_never_search_2dehands():
+    calls = []
+    finder = PriceFinder(_two_sites(MONITORS, [_be("Samsung S27C366EAU", 1000)], calls), {}, NOW, max_lookups_2dehands=10)
+    est = finder.for_lot(WatchItem(name="Monitor", keywords=["beeldscherm"]),
+                         Lot("hnvi", "1", "Curved beeldscherm 27 inch SAMSUNG S27C366EAU", "u", 15, None))
+    assert est.prices == [95.0, 110.0] and est.be == 0
+    assert all(s == "mp" for s, _ in calls)
+
+
+def test_2dehands_off_by_default_and_unpriced_entries_retried_once():
+    calls = []
+    http = _two_sites([], [], calls)
+    cache = {}
+    assert PriceFinder(http, cache, NOW).for_lot(ACER, ACER_LOT) is None
+    assert all(s == "mp" for s, _ in calls)
+    # turned on: a fresh "no price" from before is searched again, now with 2dehands
+    calls.clear()
+    assert PriceFinder(http, cache, NOW, max_lookups_2dehands=10).for_lot(ACER, ACER_LOT) is None
+    assert any(s == "be" for s, _ in calls)
+    # ...but only once within the cache period
+    calls.clear()
+    assert PriceFinder(http, cache, NOW, max_lookups_2dehands=10).for_lot(ACER, ACER_LOT) is None
+    assert calls == []
+
+
+def test_2dehands_block_stops_only_2dehands():
+    def blocked(m, u, kw):
+        raise BlockedError("2dehands is blocking")
+    http = FakeHttp([(url_has("marktplaats.nl"), {"listings": []}), (url_has("2dehands.be"), blocked)])
+    finder = PriceFinder(http, {}, NOW, max_lookups_2dehands=10)
+    assert finder.for_lot(ACER, ACER_LOT) is None
+    assert finder.blocked_be and not finder.blocked
+    entry = next(iter(finder.cache.values()))
+    assert not entry.get("be")  # 2dehands never answered: try again next time

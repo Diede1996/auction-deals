@@ -952,8 +952,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         if (claudeMp) {
           var ca = ADVICE[lot.key] || {}, same = ca.botPrice != null && Math.abs(ca.price - ca.botPrice) < 0.5;
           src.prepend(el("span", { title: "Median of the Marktplaats listings Claude found really comparable" },
-            same ? "Marktplaats, checked by Claude · "
-                 : "Marktplaats, Claude kept " + (ca.used != null ? ca.used + " of " + (ca.seen != null ? ca.seen : "?") : "some") +
+            same ? (lot.mp.be ? "Marktplaats + 2dehands" : "Marktplaats") + ", checked by Claude · "
+                 : (lot.mp.be ? "Marktplaats + 2dehands" : "Marktplaats") + ", Claude kept " + (ca.used != null ? ca.used + " of " + (ca.seen != null ? ca.seen : "?") : "some") +
                    (ca.botPrice != null ? " (bot: " + money(ca.botPrice) + ")" : "") + " · "));
         }
       } else {
@@ -1032,7 +1032,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       title: open ? "Hide the price spread" : "Show how the Marktplaats prices are spread",
       onclick: function () { if (openSpread[lot.key]) delete openSpread[lot.key]; else openSpread[lot.key] = true; render(); } },
       miniHist(lot.mp.prices),
-      el("span", { "class": "lbl" }, lot.mp.count + " listings ", el("span", { "aria-hidden": "true", text: open ? "▴" : "▾" })));
+      el("span", { "class": "lbl" }, lot.mp.count + " listings " + (lot.mp.be ? "(" + lot.mp.be + " on 2dehands) " : ""), el("span", { "aria-hidden": "true", text: open ? "▴" : "▾" })));
   }
 
   function histogram(prices, refs, tipBox) {
@@ -1098,13 +1098,14 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var tip = el("div", { "class": "tip", role: "tooltip" }); tip.hidden = true;
     var mpUrl = safeUrl(mp.url);
     var head = el("div", { "class": "spread-head" },
-      el("h3", { text: "Marktplaats asking prices" }),
+      el("h3", { text: mp.be ? "Marktplaats + 2dehands asking prices" : "Marktplaats asking prices" }),
       el("span", { "class": "small", text: "search: “" + mp.query + "”" }),
       mpUrl ? el("a", { "class": "small", href: mpUrl, target: "_blank", rel: "noopener" }, "Open on Marktplaats ↗") : null,
       el("button", { type: "button", "class": "btn-link close", text: "Close", onclick: function () { delete openSpread[lot.key]; render(); } }));
 
     var chartCol = el("div", null,
-      el("p", { "class": "spread-stats num", text: prices.length + " comparable listings · median " + money(mp.median) +
+      el("p", { "class": "spread-stats num", text: prices.length + " comparable listings" +
+        (mp.be ? " (" + mp.be + " on 2dehands.be)" : "") + " · median " + money(mp.median) +
         " · middle half " + money(mp.low) + "–" + money(mp.high) + " · cheapest " + money(prices[0]) +
         (mp.asOf ? " · checked " + shortDate(new Date(mp.asOf)) : "") }));
     if (sale != null) {
@@ -1136,7 +1137,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         var u = safeUrl(l.url);
         body.append(el("tr", { "class": sale != null && l.price < sale ? "below" : null },
           el("td", { "class": "price", text: money(l.price), title: l.of ? l.of + " for " + money(l.total) : null }),
-          el("td", { "class": "kind", text: (l.kind === "bid" ? "bieden vanaf" : "vraagprijs") + (l.of ? " · each of " + l.of : "") }),
+          el("td", { "class": "kind", text: (l.kind === "bid" ? "bieden vanaf" : "vraagprijs") + (l.of ? " · each of " + l.of : "") +
+            (l.site === "2dehands" ? " · 2dehands" : "") }),
           el("td", null, u ? el("a", { href: u, target: "_blank", rel: "noopener", text: l.title }) : l.title)));
       });
       table.append(body);

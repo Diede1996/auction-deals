@@ -20,6 +20,9 @@ from .util import normalize, token_in
 log = logging.getLogger(__name__)
 
 API = "https://www.marktplaats.nl/lrp/api/search"
+# 2dehands.be is Marktplaats' Belgian sister site (same company, same search API and listing format). Its listings are
+# added when Marktplaats alone has too few comparable ones (Diede, 2 Dec 2026); each one keeps a "_site" tag.
+SITES = {"marktplaats": "https://www.marktplaats.nl", "2dehands": "https://www.2dehands.be"}
 PRICED_TYPES = {"FIXED", "MIN_BID"}  # FAST_BID / SEE_DESCRIPTION / FREE carry no usable price
 ALWAYS_EXCLUDE = ["gezocht", "gevraagd", "zoek", "defect", "kapot", "onderdelen", "reparatie", "repair",
                   "ruilen", "huur", "verhuur", "hoesje", "case", "cover", "sticker", "skin",
@@ -62,6 +65,7 @@ class PriceEstimate:
     kind: str = "general"  # "exact" (same model), "custom" (your own search) or "general" (rough)
     model: str | None = None  # the type number compared, e.g. "S27C366EAU"
     search: str | None = None  # what was typed into Marktplaats
+    be: int = 0  # how many of the compared listings come from 2dehands.be
 
     @property
     def url(self) -> str:
@@ -123,20 +127,24 @@ def comparable_listings(listings: list[dict], rule: Rule, exclude: list[str]) ->
         if rule.kit and not kit_compares(rule.kit, listing_kit(title, li.get("description") or "")):
             continue  # "zonder accu" lot vs a listing with batteries, or the other way round
         vip = li.get("vipUrl") or ""
+        site = li.get("_site") or "marktplaats"
         key = (li.get("itemId") or vip, title, info.get("priceCents"))
         count = quantity(title)
         if count > 1 and _EACH.search(normalize(f"{title} {li.get('description') or ''}")):
             count = 1  # "4 x ... € 50 per stuk"
-        same = (normalize(title), info.get("priceCents"))  # a shop listing the same thing three times counts once
+        # a shop listing the same thing three times counts once, and so does an ad placed on both Marktplaats and
+        # 2dehands (same title and price; Marktplaats' "ook op 2dehands" keeps the same item number too)
+        same = (normalize(title), info.get("priceCents"))
         if key in seen or same in seen:  # the same listing found by both searches
             continue
         seen.update((key, same))
         out.append({
             "price": round(info["priceCents"] / 100 / count, 2),  # "4 x FS 800/2 geleiderail" for € 50: € 12,50 each
             "title": title.strip()[:90],
-            "url": ("https://www.marktplaats.nl" + vip) if vip.startswith("/") else (vip or None),
+            "url": (SITES.get(site, SITES["marktplaats"]) + vip) if vip.startswith("/") else (vip or None),
             "kind": "bid" if info.get("priceType") == "MIN_BID" else "fixed",  # "bieden vanaf" vs asking price
             **({"of": count, "total": round(info["priceCents"] / 100, 2)} if count > 1 else {}),
+            **({"site": site} if site != "marktplaats" else {}),
         })
     return out
 
@@ -165,20 +173,24 @@ def summarize(found: list, query: str, min_count: int = 4) -> PriceEstimate | No
     lo, _, hi = statistics.quantiles(kept, n=4)
     shown = sorted((x for x in items if lo_fence <= x["price"] <= hi_fence and x.get("title")),
                    key=lambda x: x["price"])[:MAX_LISTINGS]
+    be = sum(1 for x in items if x.get("site") == "2dehands" and lo_fence <= x["price"] <= hi_fence)
     return PriceEstimate(median=round(statistics.median(kept), 2), low=round(lo, 2), high=round(hi, 2),
                          count=len(kept), query=query, prices=[round(p, 2) for p in kept],
-                         outliers=[round(p, 2) for p in outliers], listings=shown)
+                         outliers=[round(p, 2) for p in outliers], listings=shown, be=be)
 
 
 def cache_key(query: str, exclude: list[str]) -> str:
     return normalize(query) + "|" + ",".join(sorted(normalize(x) for x in exclude or []))
 
 
-def search(http, query: str) -> list[dict]:
-    """One Marktplaats search (titles only, 100 results)."""
+def search(http, query: str, site: str = "marktplaats") -> list[dict]:
+    """One Marktplaats (or 2dehands) search (titles only, 100 results)."""
     params = {"query": query, "limit": 100, "offset": 0, "searchInTitleAndDescription": "false",
               "viewOptions": "list-view"}
-    return http.json(f"{API}?{urlencode(params)}").get("listings") or []
+    found = http.json(f"{SITES[site]}/lrp/api/search?{urlencode(params)}").get("listings") or []
+    if site != "marktplaats":
+        found = [{**li, "_site": site} for li in found]
+    return found
 
 
 def best_estimate(listings: list[dict], rules: list[Rule], exclude: list[str],
