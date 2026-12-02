@@ -292,5 +292,13 @@ favorites:
   # runs hours late); false = the old way, checked by the 'Telegram commands' job
   reminder_minutes_before: [60]   # Diede 2026-11-20: one mail an hour before closing (was 3 h, 1 h and 15 min)
 
+# A mail in the morning of a day when lots close (Diede, 2 Dec 2026: time to set max bids): your favorites and the
+# lots Claude says to buy (or doubts, with room to bid) that close later that day, per auction and pickup address,
+# with closing time, last bid and max bid. No such lots, no mail. Sent by the 'Favorite reminders' job, which stays
+# awake for it every day (GitHub's own schedule runs hours late). Test: run workflow 'Morning mail (test)'.
+morning_mail:
+  enabled: true
+  at: "07:30"                   # Amsterdam time
+
 http:
   delay_seconds: 1.5            # pause between requests to the same site

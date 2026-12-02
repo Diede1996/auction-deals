@@ -1,5 +1,4 @@
 """The reminders job stays awake and sends each favorite reminder on time (Diede, 24 Nov 2026)."""
-import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -36,8 +35,11 @@ class Sender:
         self.sent.append((self.clock(), text))
 
 
-def setup(tmp_path):
-    shutil.copy(ROOT / "config.yml", tmp_path / "config.yml")
+def setup(tmp_path, morning=False):
+    text = (ROOT / "config.yml").read_text()
+    if not morning:  # these tests are about the reminders alone
+        text = text.replace("morning_mail:\n  enabled: true", "morning_mail:\n  enabled: false")
+    (tmp_path / "config.yml").write_text(text)
     (tmp_path / "data").mkdir()
 
 

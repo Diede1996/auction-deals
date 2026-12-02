@@ -1,0 +1,38 @@
+name: Morning mail (test)
+
+# Sends today's morning mail right away, to try it out (normally the 'Favorite reminders' job sends it at 07:30).
+# On a day when nothing worth a bid closes later today, no mail is sent; the log says so.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: read            # your favorites
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Get the private data
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/auction-private" ../auction-private
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+
+      - name: Send the morning mail
+        run: python -m scanner morning
+        env:
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          ALERTS_EMAIL: ${{ secrets.ALERTS_EMAIL }}
+          ALERTS_APP_PASSWORD: ${{ secrets.ALERTS_APP_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}

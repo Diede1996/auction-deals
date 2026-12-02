@@ -1,6 +1,7 @@
 name: Favorite reminders
 
-# Mails you an hour before a favorite closes (favorites.reminder_minutes_before in config.yml).
+# Mails you an hour before a favorite closes (favorites.reminder_minutes_before in config.yml), and at 07:30 on a
+# day when favorites or lots Claude says to buy close (morning_mail in config.yml).
 # GitHub starts scheduled jobs hours late, so this job doesn't rely on a schedule: it stays awake up to ~5¾ hours,
 # checks your favorites every few minutes and sends each reminder on time, then starts itself again while
 # favorites are still coming up (scanner/reminders.py). The "Telegram commands" job starts it too.
@@ -31,6 +32,15 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      # Troostwijk lots, Claude's advice and hidden lots for the morning mail (private: never in this public repo)
+      - name: Get the private data
+        run: |
+          if [ -n "$PRIVATE_REPO_TOKEN" ]; then
+            git clone -q --depth 1 "https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/auction-private" ../auction-private || echo "::warning::private repository not reachable"
+          fi
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
 
       - name: Send reminders when due
         id: watch

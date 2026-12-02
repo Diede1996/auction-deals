@@ -17,10 +17,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import advice as advice_mod
+from . import morning_mail
 from .favorites import FavoritesStore, closing_between, due_stage_reminders
 from .http import Http
-from .mailer import notifier
-from .storage import github_output, load_json, load_yaml, save_json
+from .mailer import Mailer, notifier
+from .storage import dashboard_url, github_output, load_json, load_yaml, save_json
 from .telegram import Telegram, attr, esc
 from .util import AMS, fmt_eur
 
@@ -103,19 +105,61 @@ def save_state(root: Path, state: dict, commit: bool) -> None:
 
 
 class Sources:
-    """The favorites (GitHub issue) and the newest scan (lots.json, closing times move when people bid late)."""
+    """The favorites (GitHub issue) and the newest scan (lots.json, closing times move when people bid late),
+    plus the Troostwijk lots, Claude's advice and your hidden lots from the private repository when the workflow
+    checked it out next to this one (../auction-private)."""
 
-    def __init__(self, root: Path, pull: bool):
+    def __init__(self, root: Path, pull: bool, private: Path | None = None):
         self.root, self.pull = root, pull
+        self.private = private if private is not None else root.resolve().parent / "auction-private"
         self.store = FavoritesStore(Http(delay=0.2))
+
+    def _private(self) -> Path | None:
+        return self.private if (self.private / "data").is_dir() else None
 
     def load(self) -> tuple[list[dict], dict]:
         if self.pull:
             _git("pull", "--rebase", "-X", "theirs", "-q")
-        lots = (load_json(self.root / "data" / "lots.json") or {}).get("lots") or []
+            if self._private():
+                _git("-C", str(self.private), "pull", "-q")
+        _, lots = advice_mod.all_lots(self.root, self._private())
         by_key = {lot["key"]: lot for lot in lots if isinstance(lot, dict) and lot.get("key")}
         favs = self.store.load()
         return favs, by_key
+
+    def morning(self) -> tuple[dict, list[dict], dict | None, dict | None]:
+        """(lots.json, all lots, Claude's advice, hidden lots) for the morning mail."""
+        data, lots = advice_mod.all_lots(self.root, self._private())
+        priv = self._private()
+        if not priv:
+            log.warning("morning mail: no private repository, so no Troostwijk lots and no Claude advice")
+            return data, lots, None, None
+        return (data, lots, load_json(priv / advice_mod.ADVICE_PATH), load_json(priv / "data" / "hidden.json"))
+
+
+def send_morning(sources, sender, favs: list[dict], now: datetime, config: dict) -> str:
+    """Send today's morning mail if anything worth a bid closes today: 'sent', 'nothing' (no such lots),
+    'no mail' (MAIL_TO isn't set: never by Telegram) or 'error' (try again at the next check)."""
+    try:
+        data, lots, adv, hidden = sources.morning()
+    except Exception as e:
+        log.warning("morning mail: could not load the lots: %s", e)
+        return "error"
+    built = morning_mail.build(favs, data, lots, adv, hidden, config, now, dashboard_url(config))
+    if not built:
+        log.info("morning mail: nothing worth a bid closes later today")
+        return "nothing"
+    subject, text = built
+    if not (isinstance(sender, Mailer) or getattr(sender, "is_mail", False)):
+        log.info("morning mail: MAIL_TO isn't set, so no mail (never by Telegram)")
+        return "no mail"
+    try:
+        sender.send(text, subject=subject)
+        log.info("morning mail sent: %s", subject)
+        return "sent"
+    except Exception as e:
+        log.warning("could not send the morning mail: %s", e)
+        return "error"
 
 
 def run(root: Path, minutes: float = 345, poll_seconds: int = 300, dry_run: bool = False, sources=None,
@@ -127,6 +171,8 @@ def run(root: Path, minutes: float = 345, poll_seconds: int = 300, dry_run: bool
     if fav_cfg.get("reminders", True) is False:
         return False
     stages = fav_cfg.get("reminder_minutes_before") or [60]
+    morning_cfg = config.get("morning_mail") or {}
+    morning_on = morning_cfg.get("enabled", True) is not False
     in_ci = bool(os.environ.get("GITHUB_ACTIONS"))
     sources = sources or Sources(root, pull=in_ci and not dry_run)
     if sender is None:
@@ -162,16 +208,31 @@ def run(root: Path, minutes: float = 345, poll_seconds: int = 300, dry_run: bool
         for key in [k for k, v in sent.items() if datetime.fromisoformat(v["closes"]) < now - timedelta(days=2)]:
             del sent[key]
             changed = True
+        if morning_on and morning_mail.due(now, morning_cfg, state) and send_morning(sources, sender, favs, now, config) != "error":
+            state["morning"] = now.astimezone(AMS).date().isoformat()
+            changed = True
         if changed:
             state["at"] = now.isoformat()
             save_state(root, state, commit=in_ci and not dry_run)
         nxt = next_due(favs, lots, now, stages, sent)
-        if now >= end or not coming_up(favs, lots, now):  # nothing closes soon: no need to stay awake
+        # nothing closes soon: no need to stay awake (the morning mail keeps the job going every day)
+        if now >= end or not (morning_on or coming_up(favs, lots, now)):
             break
         wait = poll_seconds if nxt is None else min(poll_seconds, max(20, (nxt - now).total_seconds()))
         wait = min(wait, max(1, (end - now).total_seconds()))
         sleep(wait)
-    return coming_up(favs, lots, clock())
+    return morning_on or coming_up(favs, lots, clock())
+
+
+def morning_now(root: Path, dry_run: bool) -> int:
+    """Send today's morning mail right away (a test: workflow 'Morning mail (test)'), whatever the time."""
+    config = load_yaml(root / "config.yml") or {}
+    sources = Sources(root, pull=False)
+    sender = notifier(Telegram(Http(delay=0.5), "", None, dry_run=dry_run), dry_run)
+    favs, _ = sources.load()
+    result = send_morning(sources, sender, favs, datetime.now(timezone.utc), config)
+    print(f"Morning mail: {result}" + (" (on a day like this no mail is sent)" if result == "nothing" else ""))
+    return 1 if result == "error" else 0
 
 
 def main(root: Path, minutes: float, dry_run: bool) -> int:
