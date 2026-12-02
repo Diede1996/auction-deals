@@ -25,12 +25,32 @@ for site in ("https://www.2dehands.be", "https://www.marktplaats.nl"):
         for l in lines:
             if l.lower().startswith("user-agent"):
                 agent = l
-            elif any(k in l.lower() for k in ("/lrp", "/q/", "api", "disallow: /$", "disallow: / ")) or l.strip().lower() == "disallow: /":
-                print("   ", agent, "|", l)
+            elif agent.strip().lower().endswith("*"):
+                print("   ", l)
     except Exception as e:
         print("ROBOTS", site, "failed", e)
 
-watch = load_yaml("watchlist.yml")
+from pathlib import Path
+# the normal search page (not the API): does it carry the listings?
+import re
+for site in ("https://www.2dehands.be", "https://www.marktplaats.nl"):
+    try:
+        page = http.text(site + "/q/makita+dhr243/")
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+        print(f"SEARCH PAGE {site}: {len(page)} chars, __NEXT_DATA__: {bool(m)}, 'priceCents' x{page.count('priceCents')}, "
+              f"'listings' x{page.count('"listings"')}, 'itemId' x{page.count('itemId')}")
+        if m:
+            d = json.loads(m.group(1))
+            def find(o, path=""):
+                if isinstance(o, dict):
+                    for k, v in o.items():
+                        if k == "listings" and isinstance(v, list):
+                            print("   listings at", path + "/" + k, len(v), sorted(v[0])[:30] if v else "")
+                        find(v, path + "/" + k)
+            find(d)
+    except Exception as e:
+        print("SEARCH PAGE", site, "failed", e)
+watch = load_yaml(Path("watchlist.yml"))
 items = {d["name"]: WatchItem.from_dict(d) for d in watch.get("items") or []}
 lots = json.load(open("data/lots.json"))["lots"]
 now = datetime.now(timezone.utc)
