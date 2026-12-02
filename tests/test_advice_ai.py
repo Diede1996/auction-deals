@@ -32,6 +32,11 @@ class Http:
         self.urls.append(url)
         return {"listings": self.listings}
 
+    def text(self, url):  # the normal search page, listings in its __NEXT_DATA__ script
+        self.urls.append(url)
+        data = {"props": {"pageProps": {"searchRequestAndResponse": {"listings": self.listings, "totalResultCount": 4}}}}
+        return f'<html><script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script></html>'
+
 
 def li(cents, title, item="m1"):
     return {"itemId": item, "title": title, "priceInfo": {"priceType": "FIXED", "priceCents": cents},
@@ -65,7 +70,7 @@ def test_2dehands_for_a_lot_without_marktplaats_price(tmp_path):
                  li(3000, "zaagbladen voor makita", "m3"), li(20000, "Makita 4350T winkel", "a9")])  # a9: business
     client = Client([J([1, 2])])
     j = advice_ai.judge(root, priv, NOW, client, http=http)
-    assert "query=makita+4350t" in http.urls[0] and "2dehands.be" in http.urls[0]
+    assert "2dehands.be/q/makita+4350t/" in http.urls[0]
     assert j["s:3"]["source"] == "2dehands" and [x["price"] for x in j["s:3"]["listings"]] == [90.0, 110.0]
     res = advice.apply(root, priv, j, NOW)
     assert res["lots"]["s:3"]["price"] == 100.0 and res["lots"]["s:3"]["source"] == "2dehands"

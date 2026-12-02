@@ -18,7 +18,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, unquote_plus, urlencode, urlparse
+from urllib.parse import parse_qs, unquote_plus, urlparse
 
 from . import advice, claude_check, private_repo
 from .identify import battery_kit, kit_compares, listing_kit
@@ -28,7 +28,6 @@ log = logging.getLogger(__name__)
 MODEL = claude_check.MODEL
 MAX_JUDGE = 150  # lots per day; ones judged before on the same listings are skipped, so a normal day has far fewer
 MAX_2DEHANDS = 30  # 2dehands searches per day for lots Marktplaats couldn't price
-SEARCH_2DEHANDS = "https://www.2dehands.be/lrp/api/search"
 
 SYSTEM = """You check auction lots for a Dutch reseller who buys at auctions and resells on Marktplaats/2dehands.
 You get one lot and numbered second-hand listings a bot found for it. Decide which listings are REALLY the same
@@ -181,11 +180,9 @@ def lots_for_2dehands(lots: list[dict], old: dict, now: datetime, limit: int = M
 
 
 def search_2dehands(http, query: str) -> list[dict]:
-    from .marktplaats import PRICED_TYPES, condition_of, is_business
-    params = {"query": query, "limit": 100, "offset": 0, "searchInTitleAndDescription": "false",
-              "viewOptions": "list-view"}
+    from .marktplaats import PRICED_TYPES, condition_of, is_business, search
     rows = []
-    for li in http.json(f"{SEARCH_2DEHANDS}?{urlencode(params)}").get("listings") or []:
+    for li in search(http, query, site="2dehands"):
         info = li.get("priceInfo") or {}
         if info.get("priceType") not in PRICED_TYPES or not info.get("priceCents") or is_business(li):
             continue

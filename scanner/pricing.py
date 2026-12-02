@@ -39,10 +39,14 @@ class PriceFinder:
     - A lot's price is reused for `cache_days`; identical searches in one run are made only once.
     - When Marktplaats blocks us, no further requests are made this run and lots get their last
       known price (up to `stale_days` old) instead.
+    - Too few comparable listings on Marktplaats: the same searches on 2dehands.be (Belgian sister site, same
+      format) and the rules again on both together (Diede, 2 Dec 2026). Its own budget; a 2dehands block only
+      stops 2dehands. Lots Marktplaats prices alone never search 2dehands, so their price stays Dutch.
     """
 
     def __init__(self, http, cache: dict, now, cache_days: float = 3, stale_days: float = 14,
-                 min_listings: int = 4, max_lookups: int = 40, enabled: bool = True, min_listings_exact: int = 2):
+                 min_listings: int = 4, max_lookups: int = 40, enabled: bool = True, min_listings_exact: int = 2,
+                 max_lookups_2dehands: int = 0):
         self.http = http
         self.cache = cache
         self.now = now
@@ -58,6 +62,11 @@ class PriceFinder:
         self.lookups = 0  # searches actually sent to Marktplaats
         self.stale_used = 0  # lots shown with an older saved price
         self._results: dict[str, list] = {}
+        self.lookups_left_be = max_lookups_2dehands  # 0 = no 2dehands
+        self.lookups_be = 0  # searches sent to 2dehands.be
+        self.priced_by_be = 0  # lots that got a price only thanks to 2dehands listings
+        self.blocked_be = False
+        self._results_be: dict[str, list] = {}
 
     def _age(self, entry: dict) -> timedelta:
         return self.now - datetime.fromisoformat(entry["at"])
@@ -68,12 +77,44 @@ class PriceFinder:
             return PriceEstimate(**entry["est"])
         return None
 
-    def _search(self, query: str) -> list[dict]:
+    def _search(self, query: str, pages: int = 1) -> list[dict]:
+        """pages=2: also the second page of 30 when the first is full (an exact model: the search page gives 30
+        listings where the API gave 100; 7 of 35 exact lots lost their price with one page, test 2 Dec 2026)."""
         if query not in self._results:
             self.lookups_left -= 1
             self.lookups += 1
-            self._results[query] = marktplaats.search(self.http, query)
+            self._results[query] = marktplaats.search(self.http, query, pages=pages)
         return self._results[query]
+
+    def _search_be(self, query: str) -> list[dict]:
+        if query not in self._results_be:
+            self.lookups_left_be -= 1
+            self.lookups_be += 1
+            self._results_be[query] = marktplaats.search(self.http, query, site="2dehands")
+        return self._results_be[query]
+
+    def _with_2dehands(self, item: WatchItem, plan: SearchPlan, queries: list, results: list, min_count: int):
+        """Marktplaats found too few: add 2dehands listings for the same searches, one at a time.
+        Returns the estimate (or None) and whether 2dehands answered at least one search."""
+        found, answered = None, False
+        for query in queries:
+            if self.blocked_be or (self.lookups_left_be <= 0 and query not in self._results_be):
+                break
+            try:
+                results = results + self._search_be(query)
+            except BlockedError as e:
+                self.blocked_be = True
+                log.warning("2dehands blocks the price check: %s", e)
+                break
+            except Exception as e:
+                log.warning("2dehands lookup failed for %r: %s", query, e)
+                break
+            answered = True
+            found = marktplaats.best_estimate(results, plan.rules, item.exclude, min_count)
+            if found:
+                self.priced_by_be += 1
+                break
+        return found, answered
 
     def for_lot(self, item: WatchItem, lot: Lot, lookup: bool = True) -> PriceEstimate | None:
         """lookup=False: only a saved price, no new Marktplaats search (lots too far away to collect)."""
@@ -91,7 +132,8 @@ class PriceFinder:
         kit = next((r.kit for r in plan.rules if r.kit), None)  # bare and with-battery lots: separate prices
         key = marktplaats.cache_key(f"{prefix}{plan.kind}{':' + kit if kit else ''}:{plan.searches[0]}", item.exclude)
         entry = self.cache.get(key)
-        if entry and self._age(entry) <= timedelta(days=self.cache_days) and entry.get("v") == RULES_VERSION:
+        if entry and self._age(entry) <= timedelta(days=self.cache_days) and entry.get("v") == RULES_VERSION \
+                and (entry.get("est") or entry.get("be") or self.lookups_left_be <= 0):  # unpriced: try 2dehands once
             return PriceEstimate(**entry["est"]) if entry.get("est") else None
         if self.blocked or self.lookups_left <= 0 or not lookup:
             return self._saved(entry)
@@ -99,12 +141,13 @@ class PriceFinder:
         min_count = self.min_listings_exact if plan.exact else self.min_listings
         results: list[dict] = []
         found = None
+        tried: list[str] = []
         # two searches; three for an exact model or when the first names the lot's options ("galaxy a12 64gb")
         for i, query in enumerate(plan.searches[:3 if plan.options or plan.kind == "exact" else 2]):
             if i and self.lookups_left <= 0 and query not in self._results:
                 break
             try:
-                results = results + self._search(query)
+                results = results + self._search(query, pages=2 if plan.exact else 1)
             except BlockedError as e:
                 self.blocked = True
                 self.last_error = str(e)
@@ -114,9 +157,13 @@ class PriceFinder:
                 self.last_error = str(e)
                 log.warning("marktplaats lookup failed for %r: %s", query, e)
                 return self._saved(entry)
+            tried.append(query)
             found = marktplaats.best_estimate(results, plan.rules, item.exclude, min_count)
             if found:
                 break
+        be_tried = False
+        if not found and tried and self.lookups_left_be > 0 and not self.blocked_be:
+            found, be_tried = self._with_2dehands(item, plan, tried, results, min_count)
         est = None
         if found:
             est, rule = found
@@ -124,7 +171,8 @@ class PriceFinder:
             est.kind = result_kind(plan, rule.groups)
             est.model = plan.model
             est.search = plan.searches[0] if plan.kind != "general" else rule.label
-        self.cache[key] = {"at": self.now.isoformat(), "est": asdict(est) if est else None, "v": RULES_VERSION}
+        self.cache[key] = {"at": self.now.isoformat(), "est": asdict(est) if est else None, "v": RULES_VERSION,
+                           **({"be": True} if be_tried else {})}
         return est
 
     def prune(self) -> None:

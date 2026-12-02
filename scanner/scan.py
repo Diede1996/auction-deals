@@ -610,7 +610,8 @@ def dashboard_data(rows: list[Row], report: dict, config: dict, settings: Settin
                              "table" if item.table_price(lot.title) is not None else "marktplaats" if est else None),
             "mp": ({"median": est.median, "low": est.low, "high": est.high, "count": est.count,
                     "query": est.query, "url": est.url, "prices": est.prices, "outliers": est.outliers,
-                    "listings": est.listings, "asOf": est.as_of, "kind": est.kind, "model": est.model}
+                    "listings": est.listings, "asOf": est.as_of, "kind": est.kind, "model": est.model,
+                    **({"be": est.be} if est.be else {})}
                    if est else None),
             "mpPlan": ({"kind": plan.kind, "model": plan.model, "brand": plan.brand, "note": plan.note,
                         "search": search_url(plan.searches[0])} if plan else None),
@@ -915,7 +916,8 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
                          min_listings=int(mp_cfg.get("min_listings", 4)),
                          min_listings_exact=int(mp_cfg.get("min_listings_exact", 2)),
                          max_lookups=int(mp_cfg.get("max_lookups_per_run", 40)),
-                         enabled=mp_cfg.get("enabled", True))
+                         enabled=mp_cfg.get("enabled", True),
+                         max_lookups_2dehands=int(mp_cfg.get("max_2dehands_lookups_per_run", 0)))
     site_fees = {s: Fees.from_dict(c) for s, c in (config.get("sites") or {}).items()}
     rows: list[Row] = []
     # favorites first, then the lots closing soonest: the ones that get a search when there are more than
@@ -974,8 +976,10 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
         private = PriceFinder(http, dict(state.get("price_cache") or {}), now, cache_days=cache_days,
                               stale_days=finder.stale_days, min_listings=finder.min_listings,
                               min_listings_exact=finder.min_listings_exact,
-                              max_lookups=int(mail_cfg.get("followed_lookups", 10)), enabled=finder.enabled)
-        private.blocked = finder.blocked
+                              max_lookups=int(mail_cfg.get("followed_lookups", 10)), enabled=finder.enabled,
+                              max_lookups_2dehands=int(mail_cfg.get("followed_lookups", 10))
+                              if mp_cfg.get("max_2dehands_lookups_per_run") else 0)
+        private.blocked, private.blocked_be = finder.blocked, finder.blocked_be
         with quiet_logs(*PRIVATE_LOGS):
             for item, lot in to_price:
                 est = private.for_lot(item, lot)
@@ -1009,6 +1013,9 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
                      "(their robots.txt asks bots not to); it reads the auction pages instead. Tap a word to look "
                      "yourself.</i>")
     once_notes = notes[once_from:]
+    if finder.lookups_be or finder.blocked_be:
+        log.info("2dehands: %d searches for lots Marktplaats couldn't price, %d of those lots got a price%s",
+                 finder.lookups_be, finder.priced_by_be, " (2dehands blocked us)" if finder.blocked_be else "")
     if items:
         mh = state.setdefault("health", {}).setdefault("marktplaats", {})
         failed = finder.blocked or (finder.errors and finder.errors >= finder.lookups)

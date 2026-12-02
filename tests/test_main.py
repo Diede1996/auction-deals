@@ -98,7 +98,7 @@ def scan_once(root, now, monkeypatch, fail_pjb=True):
     else:
         sites["plaatsjebod"] = lambda ctx: []
     monkeypatch.setattr(scan_mod, "SITES", sites)
-    mp_http = FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), {"listings": MP})])
+    mp_http = FakeHttp([(url_has("marktplaats.nl/q/"), {"listings": MP})])
     tg = FakeTelegram()
     assert run_scan(root, now, http_cls=lambda **kw: mp_http, telegram_cls=tg) == 0
     return tg
@@ -279,7 +279,7 @@ def test_scan_with_favorites_and_driving_costs(repo, monkeypatch):
              "closes": (NOW + timedelta(hours=15)).isoformat()},
             {"key": "hnvi:99", "title": "Something next week", "url": "https://www.hnvi.nl/veiling-kavel/x/99",
              "closes": (NOW + timedelta(days=7)).isoformat()}]
-    http = FakeHttp([(url_has("marktplaats.nl/lrp/api/search"), {"listings": MP}),
+    http = FakeHttp([(url_has("marktplaats.nl/q/"), {"listings": MP}),
                      (url_has("api.github.com/repos/Diede/auction-deals/issues"), issue_list(favs))] + geo_routes())
     tg = FakeTelegram()
     assert run_scan(repo, NOW, http_cls=lambda **kw: http, telegram_cls=tg) == 0
@@ -458,7 +458,7 @@ def followed_scan(root, monkeypatch, mails, tg=None):
         return {"listings": MP}
 
     lochem = (url_has("nominatim.openstreetmap.org", "Lochem"), [{"lat": "52.16", "lon": "6.41"}])
-    routes = [(url_has("marktplaats.nl/lrp/api/search"), marktplaats), lochem] + geo_routes()
+    routes = [(url_has("marktplaats.nl/q/"), marktplaats), lochem] + geo_routes()
     tg = tg or FakeTelegram()
     # a new client per use, as in the real scan, so the request counts are those of a real run
     assert run_scan(root, NOW, http_cls=lambda **kw: FakeHttp(routes), telegram_cls=tg) == 0
