@@ -208,7 +208,7 @@ def listings_from_page(text: str) -> tuple[list[dict], int | None]:
 
 
 def search(http, query: str, site: str = "marktplaats", pages: int = 1) -> list[dict]:
-    """One Marktplaats (or 2dehands) search, as on the website: titles only, 30 results per page."""
+    """One Marktplaats (or 2dehands) search, as typed on the website: 30 results per page."""
     found: list[dict] = []
     for page in range(1, pages + 1):
         rows, total = listings_from_page(http.text(page_url(query, site, page)))

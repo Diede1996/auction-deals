@@ -77,11 +77,13 @@ class PriceFinder:
             return PriceEstimate(**entry["est"])
         return None
 
-    def _search(self, query: str) -> list[dict]:
+    def _search(self, query: str, pages: int = 1) -> list[dict]:
+        """pages=2: also the second page of 30 when the first is full (an exact model: the search page gives 30
+        listings where the API gave 100; 7 of 35 exact lots lost their price with one page, test 2 Dec 2026)."""
         if query not in self._results:
             self.lookups_left -= 1
             self.lookups += 1
-            self._results[query] = marktplaats.search(self.http, query)
+            self._results[query] = marktplaats.search(self.http, query, pages=pages)
         return self._results[query]
 
     def _search_be(self, query: str) -> list[dict]:
@@ -145,7 +147,7 @@ class PriceFinder:
             if i and self.lookups_left <= 0 and query not in self._results:
                 break
             try:
-                results = results + self._search(query)
+                results = results + self._search(query, pages=2 if plan.exact else 1)
             except BlockedError as e:
                 self.blocked = True
                 self.last_error = str(e)

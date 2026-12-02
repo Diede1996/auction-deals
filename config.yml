@@ -207,10 +207,14 @@ marktplaats:
   min_listings_exact: 2         # exact model: this many listings of the same model are enough
   max_items_per_lot: 0          # "40x colbert" counts as 40 colberts (price, margin and max bid x 40); 0 = no limit.
                                 # Set e.g. 10 to count bigger bulk lots as one item instead.
-  max_lookups_per_run: 500      # at most this many Marktplaats searches per scan (500 since 2026-11-05; ~5.5 s each)
-  max_2dehands_lookups_per_run: 150  # lots Marktplaats can't price (too few comparable listings) are also searched
+  max_lookups_per_run: 500      # at most this many Marktplaats searches per scan (500 since 2026-11-05; ~5.5 s each).
+                                # Since 2 Dec 2026 a search = the normal search page (robots.txt), 30 listings; exact
+                                # models also read page 2 when page 1 is full
+  max_2dehands_lookups_per_run: 0  # lots Marktplaats can't price (too few comparable listings) are also searched
                                 # on 2dehands.be, its Belgian sister site, and priced on both together. 0 = off.
-                                # Lots Marktplaats prices alone keep a Dutch-only price (Diede, 2 Dec 2026).
+                                # Lots Marktplaats prices alone keep a Dutch-only price. OFF (2 Dec 2026): a test gave
+                                # 1 extra price in 25 lots, and Marktplaats blocked twice when 2dehands pages were
+                                # read in between (same company, probably one shared limit).
   delay_seconds: 4              # pause between Marktplaats searches...
   extra_random_delay: 3         # ...plus a random 0-3 seconds
 
