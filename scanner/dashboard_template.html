@@ -933,7 +933,11 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       if (label) cell.append(el("div", null, label));
       if (units) cell.append(units);
       var src;
-      if (c.source === "marktplaats" && lot.mp) {
+      /* Claude's price from Marktplaats is the median of the Marktplaats listings Claude kept: show it as a
+         Marktplaats price with the listings, and say what Claude changed (Diede, 2 Dec 2026: "overal is het
+         Claude's prijs, wat is er gebeurd met de marktplaats scanner?") */
+      var claudeMp = c.source === "claude" && (!c.claudeSource || c.claudeSource === "marktplaats") && lot.mp;
+      if ((c.source === "marktplaats" || claudeMp) && lot.mp) {
         var mpUrl = safeUrl(lot.mp.url);
         var checked = lot.mp.asOf ? new Date(lot.mp.asOf) : null;
         var old = checked && Date.now() - checked.getTime() > 2 * 86400000;
@@ -945,6 +949,13 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
           src = el("div", { "class": "small" },
             mpUrl ? el("a", { href: mpUrl, target: "_blank", rel: "noopener", title: "Marktplaats search: " + lot.mp.query }, label) : label,
             " · ", editBtn);
+        }
+        if (claudeMp) {
+          var ca = ADVICE[lot.key] || {}, same = ca.botPrice != null && Math.abs(ca.price - ca.botPrice) < 0.5;
+          src.prepend(el("span", { title: "Median of the Marktplaats listings Claude found really comparable" },
+            same ? "Marktplaats, checked by Claude · "
+                 : "Marktplaats, Claude kept " + (ca.used != null ? ca.used + " of " + (ca.seen != null ? ca.seen : "?") : "some") +
+                   (ca.botPrice != null ? " (bot: " + money(ca.botPrice) + ")" : "") + " · "));
         }
       } else {
         src = el("div", { "class": "small" }, c.source === "yours" ? "your value · " : c.source === "claude"
