@@ -30,9 +30,7 @@ API = "https://api.github.com"
 # workflow file -> (name, hours without a successful run before it counts as stuck)
 WORKFLOWS = {
     "scan.yml": ("Daily scan", 36),
-    # Scheduled twice an hour, but GitHub only starts it 2-3 times a day (gaps up to ~17 h, Nov 2026) until the
-    # external wake-up (cron-job.org) is set up; 6 h gave a false "not working" alarm on 19 Nov.
-    "deals.yml": ("Marktplaats bargains", 20),
+    # deals.yml (Marktplaats bargains) is no longer checked: stopped on 2 Dec 2026 (Diede)
     "commands.yml": ("Telegram commands", 12),
     "reminders.yml": ("Favorite reminders", 24),
 }

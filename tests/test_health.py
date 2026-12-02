@@ -27,16 +27,17 @@ def run(conclusion, h):
 
 
 def test_runs():
-    ok = {"scan.yml": [run("success", 10)], "deals.yml": [run("success", 1)], "commands.yml": [run("success", 1)]}
+    ok = {"scan.yml": [run("success", 10)], "reminders.yml": [run("success", 1)], "commands.yml": [run("success", 1)]}
     assert health.check_runs(ok, NOW) == []
-    # GitHub starts the bargains workflow only 2-3 times a day: 17 h without a run isn't an alarm (19 Nov 2026)
-    assert health.check_runs(dict(ok, **{"deals.yml": [run("success", 17)]}), NOW) == []
-    bad = dict(ok, **{"deals.yml": [run("failure", 0.5), run("failure", 1), run("success", 2)],
+    assert health.check_runs(dict(ok, **{"reminders.yml": [run("success", 17)]}), NOW) == []
+    bad = dict(ok, **{"reminders.yml": [run("failure", 0.5), run("failure", 1), run("success", 2)],
                       "scan.yml": [run("success", 40)]})
     p = health.check_runs(bad, NOW)
     assert any("Daily scan: no successful run for 40 h" in x for x in p)
-    assert any("Marktplaats bargains: the last 2 runs failed" in x for x in p)
+    assert any("Favorite reminders: the last 2 runs failed" in x for x in p)
     assert any("Telegram commands" in x for x in health.check_runs(dict(ok, **{"commands.yml": []}), NOW))
+    # the Marktplaats bargains job was stopped on 2 Dec 2026: an old run there is no alarm
+    assert health.check_runs(dict(ok, **{"deals.yml": [run("success", 100)]}), NOW) == []
 
 
 def test_private_and_browser():

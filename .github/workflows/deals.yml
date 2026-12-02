@@ -4,15 +4,15 @@ name: Marktplaats deals
 # marktplaats_deals). Bargains go to the private repository for the dashboard (Marktplaats tab).
 # GitHub starts scheduled jobs hours late or not at all (1 Dec 2026: 2 runs a day instead of 32), so like the
 # reminders this job doesn't rely on the schedule: it stays awake ~5¾ hours, looks every half hour, saves its
-# memory after each round, and then starts itself again.
+# memory after each round.
+# STOPPED on 2 Dec 2026 (Diede): the dashboard's Marktplaats tab was removed, so no schedule and no
+# self-restart any more. It only runs when started by hand (Actions > Marktplaats deals > Run workflow).
+# To bring it back: add the schedule (cron "23 */6 * * *") and the "Start again" step from git history.
 on:
   workflow_dispatch: {}
-  schedule:
-    - cron: "23 */6 * * *"   # a backup start, in case the chain ever stops
 
 permissions:
   contents: write         # save the encrypted memory (data/deals.enc)
-  actions: write          # start itself again
 
 concurrency:
   group: deals
@@ -67,9 +67,3 @@ jobs:
           HOME_ADDRESS_2: ${{ secrets.HOME_ADDRESS_2 }}
           WORK_ADDRESS: ${{ secrets.WORK_ADDRESS }}   # optional: Marktplaats bargains near work need less profit
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-
-      - name: Start again
-        if: ${{ !cancelled() }}
-        run: gh workflow run deals.yml --ref "${{ github.ref_name }}"
-        env:
-          GH_TOKEN: ${{ github.token }}
