@@ -22,14 +22,9 @@ const path = require("path");
     const soon = new Date(Date.now() + 2 * 86400000).toISOString();
     const added = await page.evaluate((closes) => window.__AD && window.__AD.addLots([
       { key: "check:tw", site: "troostwijk", siteName: "Troostwijk", title: "CHECK private auction lot", item: "Laptop", url: "https://example.org", bid: 1, closes: closes },
-      { key: "check:mp", site: "mpdeal", siteName: "Marktplaats", title: "CHECK Marktplaats bargain", item: "Laptop", url: "https://example.org", bid: 1, closes: null },
     ]), soon);
-    if (added !== 2) problems.push("lots from the private repository can't be added.");
+    if (added !== 1) problems.push("lots from the private repository can't be added.");
     else {
-      if ((await count("count-mp")) < 1) problems.push("a Marktplaats bargain doesn't count in the Marktplaats tab.");
-      await page.click("#tab-mp");
-      if (!(await page.textContent("#rows")).includes("CHECK Marktplaats bargain")) problems.push("a Marktplaats bargain doesn't show in its tab.");
-      await page.click("#tab-all");
       await page.evaluate(() => { const s = document.getElementById("showHidden"); if (s && !s.checked) s.click(); });
       if (!(await page.textContent("#rows")).includes("CHECK private auction lot")) problems.push("a Troostwijk lot from the private repository doesn't show under Lots.");
     }

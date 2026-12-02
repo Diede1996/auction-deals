@@ -1875,8 +1875,8 @@
      showing them on a public page. Only devices connected to that repository see them. */
   function loadPrivateLots() {
     if (!P.token || !AD.addLots) return;
-    // Troostwijk lots, and Marktplaats bargains from private sellers (python -m scanner deals)
-    ["data/troostwijk-lots.json", "data/marktplaats-deals.json"].forEach(loadLotsFile);
+    // Troostwijk lots (the Marktplaats bargains tab was removed on 2 Dec 2026, Diede doesn't use it)
+    ["data/troostwijk-lots.json"].forEach(loadLotsFile);
   }
   function loadLotsFile(path) {
     gh(filePath(path)).then(function (f) {

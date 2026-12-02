@@ -510,7 +510,6 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   <nav class="mainnav" role="tablist" aria-label="Dashboard">
     <button type="button" class="tab" role="tab" id="tab-all" aria-selected="true">Lots<span class="count" id="count-all"></span></button>
     <button type="button" class="tab" role="tab" id="tab-fav" aria-selected="false"><span aria-hidden="true">★ </span>Favorites<span class="count" id="count-fav"></span></button>
-    <button type="button" class="tab" role="tab" id="tab-mp" aria-selected="false" title="Bargains from private sellers on Marktplaats (needs the private repo connected)">Marktplaats<span class="count" id="count-mp"></span></button>
     <button type="button" class="tab" role="tab" id="tab-drink" aria-selected="false" title="Wine and spirits: always shown, whatever the price or distance">🍷 Drinks<span class="count" id="count-drink"></span></button>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="tab" role="tab" id="tab-pickup" aria-selected="false">Pickups<span class="count" id="count-pickup"></span></button>
@@ -1460,7 +1459,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   var PRIVATE_VIEWS = { pickup: 1, stock: 1, listings: 1, money: 1 };
   function renderNav() {
     if (ui.view === "listings") ui.view = "stock";  /* Listings moved into Stock › For sale */
-    ["all", "fav", "mp", "drink", "pickup", "stock", "listings", "money"].forEach(function (v) {
+    if (ui.view === "mp") ui.view = "all";  /* Marktplaats tab removed (Diede, 2 Dec 2026) */
+    ["all", "fav", "drink", "pickup", "stock", "listings", "money"].forEach(function (v) {
       document.getElementById("tab-" + v).setAttribute("aria-selected", (ui.view || "all") === v ? "true" : "false");
     });
     var priv = !!PRIVATE_VIEWS[ui.view];
@@ -1488,13 +1488,13 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     if (waitCount) hcParts.push(waitCount + " not checked by Claude yet");
     if (hc) hc.textContent = hcParts.length ? " (incl. " + hcParts.join(", ") + ")" : "";
     var favKeys = Object.keys(favs);
-    var isMp = function (r) { return r.lot.site === "mpdeal"; };  /* Marktplaats bargains have their own tab, auctions stay under Lots */
+    var isMp = function (r) { return r.lot.site === "mpdeal"; };  /* Marktplaats bargains: tab removed 2 Dec 2026, never shown */
     /* wine and spirits have their own tab too (Diede, 12 Nov 2026) */
     var isDrink = function (r) { return !isMp(r) && (!!r.lot.alwaysShow || r.lot.item === "Wine" || r.lot.item === "Spirits"); };
     var tabOf = function (r) { return isMp(r) ? "mp" : isDrink(r) ? "drink" : "all"; };
     /* the tiles count only the open tab: the Marktplaats tab showed the auction numbers (Diede 1 Dec 2026) */
     renderKpis(all.filter(function (r) { return tabOf(r) === (ui.view === "mp" || ui.view === "drink" ? ui.view : "all"); }));
-    ["all", "mp", "drink"].forEach(function (t) {
+    ["all", "drink"].forEach(function (t) {
       document.getElementById("count-" + t).textContent = String(all.filter(function (r) { return !favs[r.lot.key] && tabOf(r) === t; }).length);
     });
     var hint = document.getElementById("swipeHint");
@@ -1583,9 +1583,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       if (openSpread[r.lot.key] && r.lot.mp && r.lot.mp.prices && r.lot.mp.prices.length) box.append(spreadPanel(r.lot, r.c));
     });
     var favShown = all.filter(function (r) { return favs[r.lot.key]; }).length;
-    if (ui.view === "mp" && !all.some(isMp)) {
-      empty.append("No Marktplaats bargains from the last 7 days. The bot looks twice an hour and sends new ones to Telegram too.");
-    } else if (!lots.length) {
+    if (!lots.length) {
       empty.append("Nothing on your watchlist is in a running " + (DATA.kinds || "bankruptcy, closure, estate or Domeinen") + " auction right now. The next scan runs tomorrow morning.");
     } else if (!shown.length && favShown === all.length) {
       empty.append("Every lot is under ★ Favorites now.");
@@ -1995,7 +1993,6 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   $("trip").addEventListener("change", function (e) { S.trip = e.target.checked; store.set("settings", S); render(); });
   $("tab-all").addEventListener("click", function () { uiSet("view", "all"); });
   $("tab-fav").addEventListener("click", function () { uiSet("view", "fav"); });
-  $("tab-mp").addEventListener("click", function () { uiSet("view", "mp"); });
   $("tab-drink").addEventListener("click", function () { uiSet("view", "drink"); });
   ["pickup", "stock", "listings", "money"].forEach(function (v) { $("tab-" + v).addEventListener("click", function () { uiSet("view", v); }); });
   $("sort").addEventListener("change", function (e) { uiSet("sort", e.target.value); });
