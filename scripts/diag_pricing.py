@@ -54,7 +54,10 @@ def run(plan, item):
             marktplaats.is_business = orig
         best = max(best, (len(priv), len(alls)))
     est = marktplaats.best_estimate(found, plan.rules, item.exclude, min_count)
-    est1 = marktplaats.best_estimate(found, plan.rules, item.exclude, max(1, min_count - 1))
+    try:
+        est1 = marktplaats.best_estimate(found, plan.rules, item.exclude, max(2, min_count - 1))
+    except Exception:
+        est1 = None
     return {"min": min_count, "priv": best[0], "all": best[1], "price": est[0].median if est else None,
             "price_min_minus_1": est1[0].median if est1 else None, "searches": plan.searches[:n]}
 
