@@ -455,7 +455,7 @@ def test_product_type_after_the_model_goes_in_the_search():
     item = WatchItem(name="Power tools", keywords=["makita", "metabo", "dyson"])
     assert plan_for(item, Lot("x", "1", "Makita LS1214L Afkortzaag", "u", 1, None)).searches[0] == "makita afkortzaag ls1214l"
     assert plan_for(item, Lot("x", "1", "Makita DGA504Z haakse slijper body", "u", 1, None)).searches[0] \
-        == "makita haakse slijper dga504z"
+        == "makita haakse slijper dga504"
     assert "cyclone" not in plan_for(item, Lot("x", "1", "Dyson V8 Cyclone draadloze stofzuiger", "u", 1, None)).searches[0]
 
 
@@ -465,3 +465,27 @@ def test_line_name_with_number_is_required():
     assert all("royal" in s and "53" in s for s in plan.searches)
     assert not any(r.matches(normalize("Husqvarna LC 347V grasmaaier met aandrijving")) for r in plan.rules)
     assert any(r.matches(normalize("Husqvarna Royal 53 S benzine grasmaaier")) for r in plan.rules)
+
+
+def test_kit_suffix_left_out_of_the_type_number():
+    """Private sellers write "Makita DGP180" for a DGP180Z: compare the base number, kit rule keeps bare apart."""
+    from scanner.identify import split_kit_suffix, battery_kit
+    assert split_kit_suffix("makita", "dgp180z") == ("dgp180", "bare")
+    assert split_kit_suffix("makita", "dcl180zb") == ("dcl180", "bare")
+    assert split_kit_suffix("makita", "dga504rtj") == ("dga504", "battery")
+    assert split_kit_suffix("dewalt", "dwh161n") == ("dwh161", "bare")
+    assert split_kit_suffix("dewalt", "dcd796p2") == ("dcd796", "battery")
+    assert split_kit_suffix("makita", "ls1214l") == ("ls1214l", None)
+    assert split_kit_suffix("makita", "jr3030t") == ("jr3030t", None)
+    assert split_kit_suffix("dewalt", "dws780") == ("dws780", None)
+    assert split_kit_suffix("bosch", "gsr18v") == ("gsr18v", None)
+    assert battery_kit("Makita DCL180ZB stofzuiger", "Power tools") == "bare"
+    assert battery_kit("DeWalt DCD796P2 boorschroefmachine", "Power tools") == "battery"
+    item = WatchItem(name="Power tools", keywords=["makita", "dewalt"])
+    plan = plan_for(item, Lot("x", "1", "Makita DGP180Z vetspuit body", "u", 1, None))
+    assert plan.searches == ["makita vetspuit dgp180", "makita dgp180z", "makita dgp180"]
+    rule = plan.rules[-1]
+    assert rule.kit == "bare"
+    assert rule.matches(normalize("Makita DGP180 accu vetspuit"))
+    assert rule.matches(normalize("Makita DGP180Z vetspuit 18V"))
+    assert not rule.matches(normalize("Makita DGP181 vetspuit"))

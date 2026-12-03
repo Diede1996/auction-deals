@@ -573,6 +573,38 @@ _WITH_BATTERY = re.compile(
     r"|(?<![a-z0-9])\d+(?:[.,]\d)?\s*ah(?![a-z])|(?<![a-z0-9])\d\s*x\s*(?:accu|akku)|(?:accu|akku)'?s(?![a-z])")
 _MAKITA_CODE = re.compile(r"(?<![a-z0-9])[a-z]{2,4}\d{3}[a-z]?(z[jk]?|r[a-z0-9]{1,3}|s[a-z][a-z0-9]{0,2})(?![a-z0-9])")
 
+# Kit and packaging suffixes that private sellers often leave out: "Makita DGP180Z" is sold as "Makita DGP180",
+# "DeWalt DWH161N" as "DeWalt DWH161". The lot's own type number with such a suffix found too few listings (funnel
+# 3 Dec 2026: DGP180Z, DCL180ZB, DVC560Z, DMP180Z, DWH161N without a price). The base number matches every variant
+# (model_in reads it as the start of a word); the suffix still says bare or with batteries, so the kit rule keeps
+# bare and battery listings apart.
+_KIT_SUFFIX = {
+    "makita": re.compile(r"^([a-z]{2,4}\d{3,4}[a-z]?)(z|zj|zk|zb|zw|zjx\d?|zx\d?|j|rtj|rfj|rmj|rte|rfe|rme|rt|rf|rm"
+                         r"|sfe|sfj|sae|sye|sme)$"),
+    "dewalt": re.compile(r"^(d[a-z]{1,3}\d{3,4}[a-z]?)(n|nt|p1|p2|p3|m1|m2|m3|d1|d2|e1|e2|l2|h2|t2|x2|s2)(?:xj|qw|gb)?$"),
+}
+_BARE_SUFFIX = re.compile(r"^(?:z|zj|zk|zb|zw|zjx\d?|zx\d?|j|n|nt)$")
+
+
+def split_kit_suffix(brand: str | None, squashed: str) -> tuple[str, str | None]:
+    """("dgp180", "bare") for Makita "dgp180z"; ("dga504", "battery") for "dga504rtj"; (code, None) otherwise."""
+    pattern = _KIT_SUFFIX.get((brand or "").split()[0] if brand else "")
+    m = pattern.match(squashed) if pattern else None
+    if not m:
+        return squashed, None
+    return m.group(1), ("bare" if _BARE_SUFFIX.match(m.group(2)) else "battery")
+
+
+def _kit_from_codes(t: str) -> str | None:
+    """A Makita or DeWalt type number with a kit suffix in the text: "DCL180ZB" -> bare, "DCD796P2" -> battery."""
+    for brand in _KIT_SUFFIX:
+        if brand in t:
+            for tok in re.findall(r"[a-z0-9]+", t):
+                base, kit = split_kit_suffix(brand, tok)
+                if kit:
+                    return kit
+    return None
+
 
 def battery_kit(text: str, item_name: str | None = None) -> str | None:
     """"bare" for a cordless tool without battery, "battery" for one with, None when the text doesn't say (or it's
@@ -587,6 +619,9 @@ def battery_kit(text: str, item_name: str | None = None) -> str | None:
     if "makita" in t:  # Makita's kit code: DDF484Z / ZJ = bare, DDF484RTJ / SFE = with batteries and charger
         for m in _MAKITA_CODE.finditer(t):
             return "bare" if m.group(1).startswith("z") else "battery"
+    kit = _kit_from_codes(t)  # "DCL180ZB" (Makita, black), "DWH161N" (DeWalt): bare; "DCD796P2": with batteries
+    if kit:
+        return kit
     if _BODY.search(t) and (_CORDLESS.search(t) or item_name):
         return "bare"
     return None
@@ -1072,14 +1107,20 @@ def _plan_for(item: WatchItem, lot: Lot, extra_words: int = 3) -> SearchPlan | N
                          and w not in _BRANDS and w not in _WEAK and w not in (brand or "").split()), None)
         if what and prefix and what not in prefix.split():
             searches.insert(0, f"{prefix} {what} {written}")
+        base, _ = split_kit_suffix(brand, squashed)
+        if base != squashed:  # "makita dgp180z": search and compare the base number, also the lot's own spelling
+            head = " ".join(x for x in (prefix, what if what and prefix and what not in prefix.split() else None, base)
+                            if x)
+            searches = list(dict.fromkeys([head, " ".join(x for x in (prefix, written) if x),
+                                           " ".join(x for x in (prefix, base) if x)]))
         label = " ".join(x for x in (brand, written) if x)
         # "DREAME L10s Pro Ultra Heat": first listings of the same variant, then the model without other variants
         toks = normalize(source).split()
         start = next((i for i, t in enumerate(toks) if squashed.startswith(t) and t), len(toks))
         lot_variants = tuple(dict.fromkeys(t for t in toks[start:start + 6] if t in _VARIANTS))
-        rules = ([Rule(groups + [(v,) for v in lot_variants], model=squashed, label=f"{label} {' '.join(lot_variants)}")]
+        rules = ([Rule(groups + [(v,) for v in lot_variants], model=base, label=f"{label} {' '.join(lot_variants)}")]
                  if lot_variants else []) + \
-            [Rule(groups, model=squashed, label=label,
+            [Rule(groups, model=base, label=label,
                   without=(tuple(v for v in _VARIANTS if v not in lot_variants) if lot_variants else ()))]
         return SearchPlan("exact", searches, rules,
                           model=written.upper(), brand=brand,

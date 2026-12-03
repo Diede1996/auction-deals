@@ -46,11 +46,14 @@ class PriceFinder:
 
     def __init__(self, http, cache: dict, now, cache_days: float = 3, stale_days: float = 14,
                  min_listings: int = 4, max_lookups: int = 40, enabled: bool = True, min_listings_exact: int = 2,
-                 max_lookups_2dehands: int = 0):
+                 max_lookups_2dehands: int = 0, unpriced_days: float | None = None):
         self.http = http
         self.cache = cache
         self.now = now
         self.cache_days = cache_days
+        # a search that found too few comparable listings is tried again after this many days: a thin market rarely
+        # fills up within days, and those repeat searches used most of the 500 per scan (3 Dec 2026)
+        self.unpriced_days = cache_days if unpriced_days is None else max(unpriced_days, cache_days)
         self.stale_days = stale_days
         self.min_listings = min_listings
         self.min_listings_exact = min_listings_exact
@@ -132,7 +135,8 @@ class PriceFinder:
         kit = next((r.kit for r in plan.rules if r.kit), None)  # bare and with-battery lots: separate prices
         key = marktplaats.cache_key(f"{prefix}{plan.kind}{':' + kit if kit else ''}:{plan.searches[0]}", item.exclude)
         entry = self.cache.get(key)
-        if entry and self._age(entry) <= timedelta(days=self.cache_days) and entry.get("v") == RULES_VERSION \
+        days = self.cache_days if entry and entry.get("est") else self.unpriced_days
+        if entry and self._age(entry) <= timedelta(days=days) and entry.get("v") == RULES_VERSION \
                 and (entry.get("est") or entry.get("be") or self.lookups_left_be <= 0):  # unpriced: try 2dehands once
             return PriceEstimate(**entry["est"]) if entry.get("est") else None
         if self.blocked or self.lookups_left <= 0 or not lookup:
