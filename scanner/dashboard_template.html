@@ -511,6 +511,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     <button type="button" class="tab" role="tab" id="tab-all" aria-selected="true">Lots<span class="count" id="count-all"></span></button>
     <button type="button" class="tab" role="tab" id="tab-fav" aria-selected="false"><span aria-hidden="true">★ </span>Favorites<span class="count" id="count-fav"></span></button>
     <button type="button" class="tab" role="tab" id="tab-drink" aria-selected="false" title="Wine and spirits: always shown, whatever the price or distance">🍷 Drinks<span class="count" id="count-drink"></span></button>
+    <button type="button" class="tab" role="tab" id="tab-clothes" aria-selected="false" title="Clothing and shoes: always shown, also without a price (the bot can't read Vinted); ask Claude for a Vinted check of a lot you like">👕 Clothing<span class="count" id="count-clothes"></span></button>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="tab" role="tab" id="tab-pickup" aria-selected="false">Pickups<span class="count" id="count-pickup"></span></button>
     <button type="button" class="tab" role="tab" id="tab-stock" aria-selected="false">Stock<span class="count" id="count-stock"></span></button>
@@ -1245,7 +1246,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       el("span", { "class": "tag", text: lot.item }),
       lot.repair ? el("span", { "class": "tag repair", title: "Has a defect; priced like a working one on Marktplaats, with a higher margin for the repair (config.yml condition.repair)" }, "🔧 " + lot.repair + (lot.repairOf ? " · " + lot.repairOf : "")) : null,
       lot.regular ? el("span", { "class": "tag regular", title: "Trial: from an ordinary auction, not a bankruptcy, closure, estate, Domeinen or IT auction" }, "🏷 regular auction") : null,
-      lot.alwaysShow ? el("span", { "class": "tag", title: "Always shown, whatever the margin, max bid or distance (watchlist.yml always_show)" }, "🍷 always shown") : null,
+      lot.alwaysShow ? (lot.item === "Clothing"
+        ? el("span", { "class": "tag", title: "No price: the bot can't read Vinted. Ask Claude in the project for a Vinted check of this lot" }, "👕 own check")
+        : el("span", { "class": "tag", title: "Always shown, whatever the margin, max bid or distance (watchlist.yml always_show)" }, "🍷 always shown")) : null,
       lot.followed ? el("span", { "class": "tag heart", title: "You put a heart on it at Troostwijk: never hidden as too far" }, "❤️ you follow it") : null,
       el("span", { text: lot.siteName }),
       el("span", { "class": "auction", title: lot.auction, text: lot.auction }));
@@ -1458,11 +1461,12 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     box.hidden = !chips.length;
   }
 
+  var CLOTHES_ITEMS = ["Clothing", "Suit / formalwear", "Outdoor jacket"];  /* the 👕 Clothing tab (Diede, 3 Dec 2026) */
   var PRIVATE_VIEWS = { pickup: 1, stock: 1, listings: 1, money: 1 };
   function renderNav() {
     if (ui.view === "listings") ui.view = "stock";  /* Listings moved into Stock › For sale */
     if (ui.view === "mp") ui.view = "all";  /* Marktplaats tab removed (Diede, 2 Dec 2026) */
-    ["all", "fav", "drink", "pickup", "stock", "listings", "money"].forEach(function (v) {
+    ["all", "fav", "drink", "clothes", "pickup", "stock", "listings", "money"].forEach(function (v) {
       document.getElementById("tab-" + v).setAttribute("aria-selected", (ui.view || "all") === v ? "true" : "false");
     });
     var priv = !!PRIVATE_VIEWS[ui.view];
@@ -1493,10 +1497,14 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var isMp = function (r) { return r.lot.site === "mpdeal"; };  /* Marktplaats bargains: tab removed 2 Dec 2026, never shown */
     /* wine and spirits have their own tab too (Diede, 12 Nov 2026) */
     var isDrink = function (r) { return !isMp(r) && (!!r.lot.alwaysShow || r.lot.item === "Wine" || r.lot.item === "Spirits"); };
-    var tabOf = function (r) { return isMp(r) ? "mp" : isDrink(r) ? "drink" : "all"; };
+    /* clothing has its own tab, priced or not, also above the max bid (Diede, 3 Dec 2026): Diede judges it and asks
+       Claude for a Vinted check, because the bot can't read Vinted */
+    var isClothes = function (r) { return !isMp(r) && CLOTHES_ITEMS.indexOf(r.lot.item) >= 0; };
+    var tabOf = function (r) { return isMp(r) ? "mp" : isClothes(r) ? "clothes" : isDrink(r) ? "drink" : "all"; };
+    var viewTab = function () { return ui.view === "mp" || ui.view === "drink" || ui.view === "clothes" ? ui.view : "all"; };
     /* the tiles count only the open tab: the Marktplaats tab showed the auction numbers (Diede 1 Dec 2026) */
-    renderKpis(all.filter(function (r) { return tabOf(r) === (ui.view === "mp" || ui.view === "drink" ? ui.view : "all"); }));
-    ["all", "drink"].forEach(function (t) {
+    renderKpis(all.filter(function (r) { return tabOf(r) === viewTab(); }));
+    ["all", "drink", "clothes"].forEach(function (t) {
       document.getElementById("count-" + t).textContent = String(all.filter(function (r) { return !favs[r.lot.key] && tabOf(r) === t; }).length);
     });
     var hint = document.getElementById("swipeHint");
@@ -1551,12 +1559,12 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var perHidden = {};  /* per category: lots left out only because they're hidden (too far, or swiped away) */
     var listed = all.filter(function (r) {  /* everything the filters allow, any category */
       if (favs[r.lot.key]) return false;  /* favorites live under the Favorites tab */
-      if (tabOf(r) !== (ui.view === "mp" || ui.view === "drink" ? ui.view : "all")) return false;
+      if (tabOf(r) !== viewTab()) return false;
       if (ui.onlyRoom && r.c.status !== "room") return false;
       if (ui.site && r.lot.site !== ui.site) return false;
       if (q && (r.lot.title + " " + r.lot.auction + " " + r.lot.item + " " + (r.lot.pickup || r.lot.location || "")).toLowerCase().indexOf(q) < 0) return false;
       /* above the max bid, not profitable, or Claude says no: never listed (Diede, 12 Nov 2026); "Show hidden" brings back swiped and far lots */
-      if (isOver(r) || (!ui.showHidden && isHidden(r))) { (perHidden[r.lot.item] = perHidden[r.lot.item] || []).push(r); return false; }
+      if ((isOver(r) && tabOf(r) !== "clothes") || (!ui.showHidden && isHidden(r))) { (perHidden[r.lot.item] = perHidden[r.lot.item] || []).push(r); return false; }
       return true;
     });
     var perItem = {};
@@ -1996,6 +2004,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   $("tab-all").addEventListener("click", function () { uiSet("view", "all"); });
   $("tab-fav").addEventListener("click", function () { uiSet("view", "fav"); });
   $("tab-drink").addEventListener("click", function () { uiSet("view", "drink"); });
+  $("tab-clothes").addEventListener("click", function () { uiSet("view", "clothes"); });
   ["pickup", "stock", "listings", "money"].forEach(function (v) { $("tab-" + v).addEventListener("click", function () { uiSet("view", v); }); });
   $("sort").addEventListener("change", function (e) { uiSet("sort", e.target.value); });
   $("onlyRoom").addEventListener("change", function (e) { uiSet("onlyRoom", e.target.checked); });

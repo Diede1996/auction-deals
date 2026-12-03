@@ -9,7 +9,7 @@ from urllib.parse import quote_plus
 
 from .favorites import closing_between
 from .telegram import attr, esc
-from .util import AMS, fmt_eur
+from .util import AMS, fmt_eur, from_iso
 
 DAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
@@ -47,6 +47,25 @@ def _coords(place: str, geo: dict | None) -> tuple[float, float] | None:
 def map_points(favs: list[dict], lots_by_key: dict[str, dict], now: datetime, geo: dict | None) -> list[tuple[float, float]]:
     """Coordinates of the pickup addresses, in the order of their numbers in the mail."""
     return [xy for place, _ in _groups(favs, lots_by_key, now) if (xy := _coords(place, geo))]
+
+
+CLOTHES_ITEMS = ("Clothing", "Suit / formalwear", "Outdoor jacket")  # the dashboard's 👕 Clothing tab
+
+
+def clothing_auctions(lots_by_key: dict[str, dict], now: datetime) -> list[tuple[str, list[dict], datetime]]:
+    """Auctions with clothing lots that close in the coming 7 days (Diede, 2026-12-03), most lots first:
+    (auction name, its clothing lots, first closing time)."""
+    groups: dict[str, list] = {}
+    for lot in lots_by_key.values():
+        if lot.get("item") not in CLOTHES_ITEMS:
+            continue
+        c = from_iso(lot.get("closes"))
+        if not c or not now <= c <= now + timedelta(days=7):
+            continue
+        groups.setdefault(f"{lot.get('siteName') or lot.get('site') or ''} · {lot.get('auction') or '?'}", []).append((c, lot))
+    out = [(name, [lot for _, lot in sorted(items, key=lambda x: x[0])], min(c for c, _ in items))
+           for name, items in groups.items()]
+    return sorted(out, key=lambda g: (-len(g[1]), g[2]))
 
 
 def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str], now: datetime,
@@ -90,6 +109,20 @@ def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str],
         lines.append("")
     if not groups:
         lines += ["Er sluiten deze week geen favorieten.", ""]
+
+    clothes = clothing_auctions(lots_by_key, now)
+    if clothes:
+        n = sum(len(g[1]) for g in clothes)
+        lines.append(f"👕 <b>Kleding: {n} kavel{'s' if n != 1 else ''} in {len(clothes)} veiling{'en' if len(clothes) != 1 else ''} "
+                     f"sluit{'en' if n != 1 else ''} deze week</b>")
+        for name, items, first in clothes[:8]:
+            example = items[0]
+            more = f" (+{len(items) - 1})" if len(items) > 1 else ""
+            lines.append(f"• {esc(name[:90])}: {len(items)} kavel{'s' if len(items) != 1 else ''}, eerste sluit {nl_time(first)}\n"
+                         f'   bv. <a href="{attr(example.get("url") or "")}">{esc((example.get("title") or "")[:70])}</a>{more}')
+        if len(clothes) > 8:
+            lines.append(f"• en nog {len(clothes) - 8} veiling{'en' if len(clothes) - 8 != 1 else ''}")
+        lines += ["Alles staat in de tab 👕 Clothing. Interesse in een kavel? Vraag Claude om een Vinted-check.", ""]
 
     if problems:
         lines.append(f"🩺 <b>Bot check: {len(problems)} ding{'en' if len(problems) != 1 else ''} werkt niet</b>")

@@ -16,7 +16,7 @@ from . import advice as adv_mod
 from .telegram import attr, esc
 from .util import AMS, fmt_eur, from_iso
 
-SKIP_ITEMS = {"Wine", "Spirits", "Mixed lot"}  # shown on the dashboard for sharing, not for a profit bid
+SKIP_ITEMS = {"Wine", "Spirits", "Mixed lot", "Clothing"}  # shown on the dashboard for sharing, not for a profit bid
 
 
 def send_time(cfg: dict) -> time:

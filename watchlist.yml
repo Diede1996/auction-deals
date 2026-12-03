@@ -107,13 +107,24 @@ items:
   - {match: [suitsupply colbert, suitsupply blazer], price: 100}
 - name: Outdoor jacket
   # Diede, 2026-11-25: sell quickly on Marktplaats (survey 24 Nov 2026: Arc'teryx ~41 days, Barbour ~52 days online).
-  # Prices: Marktplaats medians of private listings that day (mostly used), no own sales yet.
-  keywords: [arc'teryx, arcteryx, barbour]
+  # Diede, 2026-12-03: also expensive coats, women's (Max Mara, Burberry) and men's (Stone Island, Parajumpers,
+  # Canada Goose, Woolrich, Moncler). Prices: Marktplaats medians of private listings (24-25 Nov 2026, mostly used;
+  # the winter brands' medians include fakes and children's coats, so they're on the low side). No own sales yet.
+  keywords: [arc'teryx, arcteryx, barbour, max mara, maxmara, burberry, stone island, parajumpers, canada goose,
+    woolrich, moncler]
   exclude: [hoes, hanger, onderhoud, dressing, reparatie, hondenmand, mand, mok, beker, sokken, muts, handschoenen,
-    rugzak, tas, sjaal, riem, schoenen, laarzen]
-  price_table:  # only jackets get a price; other Arc'teryx or Barbour things stay unpriced
+    rugzak, tas, tassen, handtas, sjaal, riem, schoenen, laarzen, parfum, eau, bril, zonnebril, horloge, kinder,
+    kinderjas, kids, baby, junior]
+  price_table:  # only jackets and coats get a price; other things of these brands stay unpriced
   - {match: [arc'teryx jas, arc'teryx jack, arc'teryx jacket, arcteryx jas, arcteryx jack, arcteryx jacket], price: 180}
   - {match: [barbour jas, barbour jack, barbour jacket, barbour waxjas, barbour bodywarmer], price: 100}
+  - {match: [max mara jas, max mara mantel, max mara coat, maxmara jas, maxmara mantel, maxmara coat], price: 140}
+  - {match: [burberry jas, burberry mantel, burberry trenchcoat, burberry coat, burberry jacket], price: 125}
+  - {match: [stone island jas, stone island jack, stone island jacket, stone island overshirt], price: 199}
+  - {match: [parajumpers jas, parajumpers jack, parajumpers jacket, parajumpers parka, parajumpers bodywarmer], price: 175}
+  - {match: [canada goose jas, canada goose jack, canada goose jacket, canada goose parka], price: 150}
+  - {match: [woolrich jas, woolrich jack, woolrich jacket, woolrich parka], price: 150}
+  - {match: [moncler jas, moncler jack, moncler jacket, moncler bodywarmer], price: 130}
 - name: Phone
   min_margin: 0.15
   min_profit: 50
@@ -199,3 +210,27 @@ items:
   exclude: [lege, leeg, onderdeel, onderdelen, gereedschapshouders, houders, gereedschapstassen, tassen,
     schoudertassen, gereedschapszakjes, zakjes, schort, voetbqschort]
   price_check: false
+- name: Clothing
+  # Diede, 2026-12-03: clothing from shop bankruptcies and other auctions, shown WITHOUT a price (the bot can't read
+  # Vinted, where clothing sells): Diede looks through them in the dashboard's Clothing tab and asks Claude for a
+  # Vinted check of a lot they're really interested in. Last in the list, so suits (HUGO, Suitsupply) and the
+  # coats above keep their own price. Titles only: "Blazer, maat 38, Chanel", "Partij dameskleding".
+  keywords: [kleding, kledij, kleren, dameskleding, herenkleding, kinderkleding, merkkleding, designerkleding,
+    jas, winterjas, jack, parka, bodywarmer, mantel, trenchcoat, jurk, rok, broek, jeans, spijkerbroek, chino, legging,
+    trui, sweater, hoodie, cardigan, overhemd, blouse, shirt, poloshirt, lingerie, ondergoed, pyjama, badpak, bikini,
+    sjaal, stropdas, schoenen, sneakers, laarzen, enkellaarzen, pumps, sandalen, instappers, loafers, handtas,
+    # brands (Diede: "of andere merken"); most sell for EUR 25-75 on Marktplaats, so judge them per lot
+    chanel, gucci, prada, balmain, louis vuitton, dior, versace, armani, saint laurent, tommy hilfiger, hilfiger,
+    calvin klein, scotch soda, g-star, gstar, levi's, levis, mos mosh, studio anneloes, michael kors, liu jo,
+    lacoste, fred perry, gant, the north face, north face, patagonia, carhartt, napapijri, dr martens, timberland,
+    floris van bommel, van bommel, ugg, nike, adidas, new balance, asics, profuomo, van gils, mcgregor, cavallaro,
+    drykorn, esprit]
+  exclude: [kledingrek, kledingrekken, rek, rekken, hanger, hangers, kledinghanger, kledinghangers, kledinghoes,
+    hoes, hoezen, paspop, paspoppen, etalagepop, pop, poppen, kast, kasten, kledingkast, schoenenkast, schoenkast,
+    schoenenrek, schoenrek, wasmachine, droger, strijkijzer, strijk, stoomstrijkijzer, naaimachine, werk, werkkleding,
+    werkkledij, werkbroek, werkjas, werkschoenen, veiligheid, veiligheidsschoenen, veiligheidsvest, reflecterend,
+    signalisatie, brandweer, jackplug, plug, kabel, connector, krik, autokrik, bal, ballen, voetbal, bidon, pomp,
+    poster, schilderij, boek, parfum, eau, deo, horloge, bril, zonnebril, schoenpoets, schoensmeer, inlegzolen,
+    schoenlepel, volkswagen, auto, broekriem, riem, riemen, mantelbuis, buis, buizen]
+  price_check: false
+  always_show: true

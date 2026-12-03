@@ -41,7 +41,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ADVICE_PATH = "data/claude-advice.json"
-SKIP_ITEMS = {"Wine", "Spirits", "Mixed lot"}
+SKIP_ITEMS = {"Wine", "Spirits", "Mixed lot", "Clothing"}  # Clothing: no price, Diede judges it (3 Dec 2026)
 WINDOW_HOURS = 24 * 7  # lots closing within a week (judged once, then reused while the listings stay the same)
 MAX_JUDGE = 40  # lots to judge per run (Diede's Pro limit)
 MAX_UNPRICED = 10  # favorites without Marktplaats listings: Claude runs a Price lookup for these (5 until 18 Nov 2026)
