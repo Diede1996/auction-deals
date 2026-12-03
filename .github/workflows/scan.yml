@@ -2,9 +2,10 @@ name: Scan auctions
 
 on:
   schedule:
-    # once a day at 04:17 UTC = 06:17 Dutch summer time (05:17 in winter).
-    # GitHub may start scheduled runs a few minutes late.
-    - cron: "17 4 * * *"
+    # a backup: GitHub starts this schedule hours late (often 13:00-15:00). The 'Favorite reminders' job starts
+    # the scan itself at 05:00 Dutch time (config.yml morning_scan); a scheduled start after today's scan is
+    # done is skipped by the 'check' job below.
+    - cron: "17 3 * * *"   # 04:17 Dutch winter time
   workflow_dispatch:      # "Run workflow" button, also used by the /scan command and the weekly summary
     inputs:
       summary:
@@ -23,7 +24,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    # skip GitHub's late scheduled start when today's morning scan is already done (no second Claude check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests
+      - id: guard
+        run: python -m scanner.morning_scan --guard "${{ github.event_name }}"
+
   scan:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     environment:

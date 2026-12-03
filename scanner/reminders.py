@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import advice as advice_mod
-from . import morning_mail
+from . import morning_mail, morning_scan
 from .favorites import FavoritesStore, closing_between, due_stage_reminders
 from .http import Http
 from .mailer import Mailer, notifier
@@ -173,6 +173,7 @@ def run(root: Path, minutes: float = 345, poll_seconds: int = 300, dry_run: bool
     stages = fav_cfg.get("reminder_minutes_before") or [60]
     morning_cfg = config.get("morning_mail") or {}
     morning_on = morning_cfg.get("enabled", True) is not False
+    scan_cfg = config.get("morning_scan") or {}
     in_ci = bool(os.environ.get("GITHUB_ACTIONS"))
     sources = sources or Sources(root, pull=in_ci and not dry_run)
     if sender is None:
@@ -211,6 +212,10 @@ def run(root: Path, minutes: float = 345, poll_seconds: int = 300, dry_run: bool
         if morning_on and morning_mail.due(now, morning_cfg, state) and send_morning(sources, sender, favs, now, config) != "error":
             state["morning"] = now.astimezone(AMS).date().isoformat()
             changed = True
+        # start today's scan in the morning (GitHub starts its schedule hours late), once a day
+        if morning_scan.due(now, scan_cfg, state) and in_ci and not dry_run:
+            if morning_scan.ensure(now, scan_cfg, state) != "error":
+                changed = True
         if changed:
             state["at"] = now.isoformat()
             save_state(root, state, commit=in_ci and not dry_run)

@@ -307,5 +307,14 @@ morning_mail:
   enabled: true
   at: "07:30"                   # Amsterdam time
 
+# Diede 2026-12-03: the daily scan always in the morning. GitHub starts the scan's schedule hours late (often
+# 13:00-15:00), so the 'Favorite reminders' job (awake all day) starts it from `at` if no scan started yet today,
+# once a day (scanner/morning_scan.py). A scheduled start after today's scan is done is skipped (no second
+# Claude check). A scan takes ~60-75 min, so it is done before the morning mail.
+morning_scan:
+  enabled: true
+  at: "05:00"                   # Amsterdam time
+  until: "12:00"                # don't start it after this (a later scan would bring new lots in the afternoon)
+
 http:
   delay_seconds: 1.5            # pause between requests to the same site
