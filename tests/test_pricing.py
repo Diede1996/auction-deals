@@ -385,3 +385,23 @@ def test_search_reads_the_normal_search_page_not_the_api():
     assert marktplaats.page_url("dhr 243", "2dehands") == "https://www.2dehands.be/q/dhr+243/"
     with pytest.raises(ValueError):
         marktplaats.listings_from_page("<html>a different page</html>")
+
+
+def test_search_without_a_price_waits_longer():
+    """Too few comparable listings: tried again after unpriced_days, not after the 3 days of a found price."""
+    calls = []
+
+    def search(m, u, kw):
+        calls.append(u)
+        return {"listings": []}
+
+    http = FakeHttp([(url_has("marktplaats.nl/q/"), search)])
+    cache = {}
+    item = WatchItem(name="PS5", keywords=["playstation 5"])
+    lot = Lot("x", "1", "Sony Playstation 5 slim console", "u", 100, None)
+    assert PriceFinder(http, cache, NOW, unpriced_days=7).for_lot(item, lot) is None
+    sent = len(calls)
+    assert PriceFinder(http, cache, NOW + timedelta(days=4), unpriced_days=7).for_lot(item, lot) is None
+    assert len(calls) == sent  # not searched again after 4 days
+    PriceFinder(http, cache, NOW + timedelta(days=8), unpriced_days=7).for_lot(item, lot)
+    assert len(calls) > sent
