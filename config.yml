@@ -199,6 +199,8 @@ marktplaats_deals:
 ai_search:
   enabled: true
   max_lots_per_run: 120         # new lots asked about per scan (in batches of 30)
+  reserve_lookups: 100          # of the Marktplaats searches per scan, keep this many for Claude's type numbers
+                                # (3 Dec 2026: the normal pass used all 500, 14 lots with a good type number got none)
 # Lots NOT on your watchlist: Claude (Haiku) reads each new title once and picks the rare one worth a look (Diede,
 # 3 Dec 2026; scanner/outside.py). Shown in a collapsed section under the Lots list and in the Sunday mail (top 5),
 # from your private repository. About $0.23 for all ~20,000 titles; afterwards only new lots, roughly $0.05-0.25 a day.
@@ -213,6 +215,8 @@ outside_watchlist:
 marktplaats:
   enabled: true
   cache_days: 3                 # reuse a lot's Marktplaats price for this many days (1 = check daily)
+  unpriced_cache_days: 7        # a search that found too few listings is tried again after this many days (3 Dec
+                                # 2026: repeat searches for thin markets used most of the 500 searches per scan)
   fallback_days: 14             # if Marktplaats blocks the check, show saved prices up to this old
   min_listings: 4               # rough price (no type number in the lot title): need this many similar listings
   min_listings_exact: 2         # exact model: this many listings of the same model are enough

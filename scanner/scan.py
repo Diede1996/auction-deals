@@ -924,7 +924,14 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
                          min_listings_exact=int(mp_cfg.get("min_listings_exact", 2)),
                          max_lookups=int(mp_cfg.get("max_lookups_per_run", 40)),
                          enabled=mp_cfg.get("enabled", True),
-                         max_lookups_2dehands=int(mp_cfg.get("max_2dehands_lookups_per_run", 0)))
+                         max_lookups_2dehands=int(mp_cfg.get("max_2dehands_lookups_per_run", 0)),
+                         unpriced_days=float(mp_cfg.get("unpriced_cache_days", cache_days)))
+    # searches kept for Claude's type numbers (step 3a): the normal pass used all 500 on 3 Dec 2026, and 14 lots with
+    # a good type number from Claude got no search at all
+    ai_cfg = config.get("ai_search") or {}
+    reserve = min(int(ai_cfg.get("reserve_lookups", 0)), finder.lookups_left) \
+        if ai_cfg.get("enabled", True) is not False else 0
+    finder.lookups_left -= reserve
     site_fees = {s: Fees.from_dict(c) for s, c in (config.get("sites") or {}).items()}
     rows: list[Row] = []
     # favorites first, then the lots closing soonest: the ones that get a search when there are more than
@@ -938,7 +945,7 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
         rows.append((item, lot, verdict, est))
     # 3a. lots still without a price: Claude (Haiku) names the type number and product, the bot searches again
     # (Diede, 24 Nov 2026; scanner/ai_query.py). Only lots worth a search, and only within the search budget.
-    ai_cfg = config.get("ai_search") or {}
+    finder.lookups_left += reserve
     ai_plans: dict = {}
     if ai_cfg.get("enabled", True) is not False and finder.enabled and not finder.blocked:
         from . import ai_query
