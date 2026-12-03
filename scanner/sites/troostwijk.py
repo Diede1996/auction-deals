@@ -251,6 +251,14 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
                     "read": now.isoformat(), "complete": complete,
                     "lots": [r for r in records if r["open"] and r["title"] and wanted(r["title"], phrases)]}
                 read += 1
+                # the other lots of this auction: only for the "outside your watchlist" screen, never cached
+                town = town_of(a, countries)
+                for rec in records:
+                    if (rec["open"] and rec["title"] and not wanted(rec["title"], phrases)
+                            and not (rec.get("country") and rec["country"] not in countries)):
+                        lot = to_lot(rec, auction.title, auction.title in ctx.regular)
+                        lot.location = lot.location or town or None
+                        ctx.outside.append(lot)
         if not entry:
             continue
         regular = auction.title in ctx.regular

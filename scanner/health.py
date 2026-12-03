@@ -38,6 +38,7 @@ WORKFLOWS = {
 PRIVATE_FILES = {
     "data/troostwijk-lots.json": ("Troostwijk lots", 36),
     "data/claude-advice.json": ("Claude advice (Wednesday and Sunday)", 24 * 5),
+    "data/outside-lots.json": ("Lots outside your watchlist", 36),
 }
 
 
@@ -189,7 +190,9 @@ def weekly_message(root: Path, now: datetime, config: dict, private: dict, probl
     geo = (load_json(root / "data" / "state.json") or {}).get("geo") or {}
     from .mail_map import pickup_map
     png = pickup_map(weekly_mail.map_points(favs, lots_by_key, now, geo))
-    text = weekly_mail.message(favs, lots_by_key, problems, now, dashboard_url(config), geo=geo, with_map=png is not None)
+    outside = list((private.get("data/outside-lots.json") or {}).get("lots") or [])
+    text = weekly_mail.message(favs, lots_by_key, problems, now, dashboard_url(config), geo=geo, with_map=png is not None,
+                               outside=outside)
     return text, ({"map": png} if png else None)
 
 

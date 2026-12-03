@@ -68,8 +68,21 @@ def clothing_auctions(lots_by_key: dict[str, dict], now: datetime) -> list[tuple
     return sorted(out, key=lambda g: (-len(g[1]), g[2]))
 
 
+def outside_top(picks: list[dict], now: datetime, n: int = 5) -> list[dict]:
+    """Claude's picks outside the watchlist (scanner/outside.py) that close in the coming 7 days, highest guessed
+    resale value first."""
+    out = []
+    for p in picks or []:
+        c = from_iso(p.get("closes"))
+        if isinstance(p, dict) and c and now <= c <= now + timedelta(days=7):
+            out.append((c, p))
+    out.sort(key=lambda x: (-(x[1].get("resale") or 0), x[0]))
+    return [p for _, p in out[:n]]
+
+
 def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str], now: datetime,
-            url: str | None = None, geo: dict | None = None, with_map: bool = False) -> str:
+            url: str | None = None, geo: dict | None = None, with_map: bool = False,
+            outside: list[dict] | None = None) -> str:
     """geo: the scan's address cache (address -> {"lat", "lon"}); addresses found there get a number that
     matches their pin on the map (with_map: the image is attached to the mail as cid:map)."""
     groups = _groups(favs, lots_by_key, now)
@@ -123,6 +136,23 @@ def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str],
         if len(clothes) > 8:
             lines.append(f"• en nog {len(clothes) - 8} veiling{'en' if len(clothes) - 8 != 1 else ''}")
         lines += ["Alles staat in de tab 👕 Clothing. Interesse in een kavel? Vraag Claude om een Vinted-check.", ""]
+
+    picks = outside_top(outside or [], now)
+    if picks:
+        lines.append("🔎 <b>Buiten je watchlist: Claude's top 5 van deze week</b>")
+        for p in picks:
+            bits = [f"sluit {nl_time(from_iso(p['closes']))}"]
+            if p.get("bid") is not None:
+                bits.append(f"bod nu {fmt_eur(p['bid'])}")
+            if p.get("resale"):
+                bits.append(f"Claude schat ±{fmt_eur(p['resale'])}")
+            trip = p.get("trip") or {}
+            if isinstance(trip.get("minutes"), (int, float)):
+                bits.append(f"{trip['minutes']:.0f} min rijden")
+            lines.append(f'• <a href="{attr(p.get("url") or "")}">{esc((p.get("title") or "")[:80])}</a>\n   '
+                         + " · ".join(bits) + (f"\n   {esc(p['why'][:140])}" if p.get("why") else ""))
+        lines += ["Claude's bedrag is een schatting op basis van de titel, geen Marktplaats-prijs. "
+                  "Alles staat ingeklapt onder de kavellijst op het dashboard.", ""]
 
     if problems:
         lines.append(f"🩺 <b>Bot check: {len(problems)} ding{'en' if len(problems) != 1 else ''} werkt niet</b>")

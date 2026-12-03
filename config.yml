@@ -199,6 +199,17 @@ marktplaats_deals:
 ai_search:
   enabled: true
   max_lots_per_run: 120         # new lots asked about per scan (in batches of 30)
+# Lots NOT on your watchlist: Claude (Haiku) reads each new title once and picks the rare one worth a look (Diede,
+# 3 Dec 2026; scanner/outside.py). Shown in a collapsed section under the Lots list and in the Sunday mail (top 5),
+# from your private repository. About $0.23 for all ~20,000 titles; afterwards only new lots, roughly $0.05-0.25 a day.
+# Claude's resale value is a guess from the title, not a Marktplaats price.
+outside_watchlist:
+  enabled: true
+  min_resale: 300               # Claude's rough resale value of the whole lot, at least (EUR)
+  max_bid: 1000                 # hide once the current bid is above this (EUR)
+  max_minutes: 120              # hide when the pickup is further than this (one way, minutes); unknown = shown
+  confidence: [middel, hoog]    # how sure Claude must be ("laag" picks were mostly noise in the test)
+  batch_size: 120               # titles per question
 marktplaats:
   enabled: true
   cache_days: 3                 # reuse a lot's Marktplaats price for this many days (1 = check daily)

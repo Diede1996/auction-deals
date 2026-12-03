@@ -87,6 +87,12 @@ button, input, select { font: inherit; color: inherit; }
 .rejected > summary { cursor: pointer; width: fit-content; font-size: 14px; color: var(--text-2); padding: 6px 0; }
 .rejected .rej-note { font-size: 13px; color: var(--text-2); margin: 4px 0 10px; }
 .rejected h3 { font-size: 14px; margin: 14px 0 6px; color: var(--text-2); }
+.out-row { border-top: 1px solid var(--border); padding: 10px 0; display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+.out-row a.out-title { color: var(--text); font-weight: 600; text-decoration: none; }
+.out-row a.out-title:hover { text-decoration: underline; }
+.out-meta { color: var(--text-2); font-size: 13px; }
+.out-why { color: var(--text-2); font-size: 13px; }
+.out-links { display: flex; gap: 14px; align-items: center; font-size: 13px; flex-wrap: wrap; }
 .banner {
   margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius);
   background: var(--warning-bg); color: var(--warning-text);
@@ -568,6 +574,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     <div id="rows"></div>
     <p class="empty" id="empty" hidden></p>
     <details class="rejected lots-only" id="rejected" hidden><summary id="rejected-sum"></summary><p class="rej-note">Kavels die Claude heeft bekeken maar niet aanraadt, met de reden. Kijk hier af en toe of je het met Claude eens bent; denk je dat een kavel wél goed is, maak hem dan favoriet.</p><div id="rejected-rows"></div></details>
+    <details class="rejected lots-only" id="outside" hidden><summary id="outside-sum"></summary><p class="rej-note">Kavels die niet op je watchlist staan, maar die Claude opvielen toen het de titels las. Het bedrag is Claude's ruwe schatting van wat het hele kavel tweedehands opbrengt, op basis van alleen de titel: geen Marktplaats-prijs. Check zelf voordat je biedt; interesse? Maak hem favoriet.</p><div id="outside-rows"></div></details>
   </section>
 
   <section id="private" hidden></section>
@@ -1477,6 +1484,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
 
   function render() {
     document.getElementById("rejected").hidden = true;  /* renderRejected shows it again on the Lots tab */
+    document.getElementById("outside").hidden = true;  /* renderOutside shows it again on the Lots tab */
     if (renderNav()) { if (window.__ADP) window.__ADP.render(ui.view); return; }
     lots.forEach(function (l) { delete l._share; delete l._shareN; delete l._value; });
     var all = lots.map(function (l) { return { lot: l, c: calc(l) }; });
@@ -1588,6 +1596,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       if (ui.site && r.lot.site !== ui.site) return false;
       return !q || (r.lot.title + " " + r.lot.auction + " " + r.lot.item + " " + (r.lot.pickup || r.lot.location || "")).toLowerCase().indexOf(q) >= 0;
     }));
+    renderOutside(q);
     shown.forEach(function (r) {
       box.append(row(r));
       if (openSpread[r.lot.key] && r.lot.mp && r.lot.mp.prices && r.lot.mp.prices.length) box.append(spreadPanel(r.lot, r.c));
@@ -1646,6 +1655,45 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   document.getElementById("rejected").addEventListener("toggle", function (e) {
     if (e.target.open === rejOpen) return;
     rejOpen = e.target.open; drawRejected();
+  });
+
+  /* Lots NOT on the watchlist that Claude picked from their titles (scanner/outside.py, Diede 3 Dec 2026), from your
+     private repository; collapsed under the Lots list. Swiped-away and favorite lots aren't listed here. */
+  var OUTSIDE = [], outOpen = false, outList = [];
+  function renderOutside(q) {
+    var box = document.getElementById("outside");
+    if (!box) return;
+    outList = ui.view !== "all" ? [] : OUTSIDE.filter(function (l) {
+      if (favs[l.key] || hidden[l.key] || !stillOpen(l)) return false;
+      return !q || (l.title + " " + (l.auction || "") + " " + (l.what || "") + " " + (l.pickup || "")).toLowerCase().indexOf(q) >= 0;
+    });
+    box.hidden = !outList.length;
+    document.getElementById("outside-sum").textContent = "Buiten je watchlist: tips van Claude (" + outList.length + ")";
+    if (box.open !== outOpen) box.open = outOpen;
+    drawOutside();
+  }
+  function drawOutside() {
+    var body = document.getElementById("outside-rows");
+    body.textContent = "";
+    if (!outOpen) return;
+    outList.forEach(function (l) {
+      var left = l.closes ? timeLeft(Date.parse(l.closes) - Date.now()) : null;
+      var trip = l.trip && l.trip.minutes != null ? l.trip.minutes + " min rijden" : null;
+      var meta = [l.siteName || l.site, l.auction, l.pickup, trip].filter(Boolean).join(" · ");
+      var nums = ["bod nu " + money(l.bid), "Claude schat ±" + money(l.resale), left ? "sluit over " + left : null].filter(Boolean).join(" · ");
+      var link = safeUrl(l.url), mp = safeUrl(l.search);
+      body.append(el("div", { "class": "out-row" },
+        link ? el("a", { "class": "out-title", href: link, target: "_blank", rel: "noopener", text: l.title }) : el("span", { "class": "out-title", text: l.title }),
+        el("div", { "class": "out-meta", text: meta }),
+        el("div", { text: nums + (l.confidence ? " · zekerheid: " + l.confidence : "") }),
+        l.why ? el("div", { "class": "out-why", text: l.why }) : null,
+        el("div", { "class": "out-links" }, favButton(l, null),
+          mp ? el("a", { href: mp, target: "_blank", rel: "noopener", text: "Zoek op Marktplaats" }) : null)));
+    });
+  }
+  document.getElementById("outside").addEventListener("toggle", function (e) {
+    if (e.target.open === outOpen) return;
+    outOpen = e.target.open; drawOutside();
   });
 
   /* ---------- favorites: kept in one GitHub issue of this repository ----------
@@ -1887,6 +1935,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   function goneRow(f) {
     var closes = f.closes ? new Date(f.closes) : null, closed = closes && closes.getTime() < Date.now();
     var extending = closed && closes.getTime() + EXTEND_MS > Date.now();
+    var tip = f.item === "Outside watchlist" && !closed;  /* a tip of Claude's from outside the watchlist: never in the scan's list */
     var url = safeUrl(f.url), img = safeUrl(f.image);
     var thumb = img ? el("img", { "class": "thumb", src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
                     : el("div", { "class": "thumb empty", "aria-hidden": "true", text: "▦" });
@@ -1898,11 +1947,11 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
           el("span", { text: f.siteName || f.site || "" }), f.auction ? el("span", { "class": "auction", text: f.auction }) : null),
         f.pickup ? el("div", { "class": "pickup" }, el("span", { "class": "addr", text: "📍 " + f.pickup })) : null),
       el("div", { "class": "c-closes", "data-label": "Closes" }, el("div", { "class": "num", text: closes ? dtf.format(closes) : "unknown" }),
-        el("div", { "class": "small" + (extending ? " soon" : ""), text: extending ? "⏳ extension possible, check site" : closed ? "closed" : "not in today's scan" })),
+        el("div", { "class": "small" + (extending ? " soon" : ""), text: extending ? "⏳ extension possible, check site" : closed ? "closed" : tip ? "tip from outside your watchlist" : "not in today's scan" })),
       el("div", { "class": "c-bid", "data-label": "Bid" }, el("div", { "class": "strong num", text: money(f.bid) }), el("div", { "class": "small", text: "when you saved it" })),
       el("div", { "class": "c-value", "data-label": "Marktplaats value" }, el("div", { "class": "small", text: "–" })),
       el("div", { "class": "c-maxbid", "data-label": "Max bid" }, el("div", { "class": "big", text: money(f.maxBid) }), el("div", { "class": "small", text: "max bid when you saved it" })),
-      el("div", { "class": "c-status" }, el("span", { "class": "pill neutral", title: closed ? "" : "This lot wasn't in this morning's scan: it may no longer match your watchlist, or its site failed.", text: extending ? "Closing" : closed ? "Closed" : "Not in scan" }),
+      el("div", { "class": "c-status" }, el("span", { "class": "pill neutral", title: closed ? "" : "This lot wasn't in this morning's scan: it may no longer match your watchlist, or its site failed.", text: extending ? "Closing" : closed ? "Closed" : tip ? "Tip" : "Not in scan" }),
         el("div", { "class": "actions" }, favButton(f, null))));
     art._swipe = { left: { label: "Remove", run: function () { return toggleFav(f, null); } } };
     return art;
@@ -2075,6 +2124,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
                   },
                   /* Claude's advice per lot: { key: {...} } */
                   setAdvice: function (map, daily) { ADVICE = map || {}; CLAUDE_ONLY = !!daily; if (!PRIVATE_VIEWS[ui.view]) render(); },
+                  /* Claude's picks outside the watchlist: [{key, title, url, bid, resale, why, ...}] */
+                  setOutside: function (list) { OUTSIDE = (list || []).filter(function (l) { return l && l.key && l.title; }); if (!PRIVATE_VIEWS[ui.view]) render(); },
                   favorites: function () { return Object.keys(favs).map(function (k) { return favs[k]; }); } };
 })();
 </script>

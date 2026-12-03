@@ -137,6 +137,8 @@ Each row is a lot from a running bankruptcy auction that matches your watchlist.
 
 The **Favorites** tab shows the lots you starred, also after they closed or dropped out of the scan. A starred lot moves there: it leaves the **All lots** list, so that list only holds what you haven't decided on yet.
 
+**Outside your watchlist.** Under the Lots list, a collapsed section *Buiten je watchlist: tips van Claude* lists the rare lot that isn't on your watchlist but stood out when Claude (Haiku) read the titles of all other lots (an e-bike from 2023, a Bambu 3D printer, Gubi lamps, ...). Each new lot is asked about once; a pick shows when Claude is fairly sure, guesses the whole lot resells for at least €300, the current bid is at most €1.000 and the pickup is within 2 hours (`outside_watchlist` in `config.yml`). Jewellery, watches and designer bags are never shown. The amount is Claude's guess from the title, not a Marktplaats price. The picks are saved in your private repository (connected devices only); the Sunday mail lists the top 5 closing that week. Costs about $0.23 for the first run over all ~20,000 titles, then only new lots.
+
 **Swipe on your phone.** Like Tinder: swipe a lot to the right to make it a favorite, to the left to hide it. Under **Favorites**, swipe left to put a lot back in the list. Each swipe (and each Favorite or Hide tap) shows an **Undo** for a few seconds. Scrolling up and down works as before; the buttons do the same on a computer.
 
 At the top you set:

@@ -109,9 +109,10 @@ def favorite_auctions(favs: list[dict], now: datetime) -> dict[str, set[str]]:
 
 
 def scan_sites(config: dict, items: list[WatchItem], state: dict, http_factory, now: datetime,
-               only: list[str] | None = None, favorites: dict[str, set[str]] | None = None
-               ) -> tuple[list[Lot], dict, int]:
-    """Scrape all enabled sites in parallel (one HTTP client per site). Returns (lots, report, requests)."""
+               only: list[str] | None = None, favorites: dict[str, set[str]] | None = None,
+               outside: list | None = None) -> tuple[list[Lot], dict, int]:
+    """Scrape all enabled sites in parallel (one HTTP client per site). Returns (lots, report, requests).
+    `outside` (a list) gets the lots a site read but left out because they're not on the watchlist (Troostwijk)."""
     is_bankruptcy = auction_filter(config)
     trial = all_auctions_trial(config, now)
     terms = search_terms(items)
@@ -167,6 +168,8 @@ def scan_sites(config: dict, items: list[WatchItem], state: dict, http_factory, 
                 log.info("%s: not read (not bankruptcy/closure/estate): %s", site, " | ".join(ctx.skipped[:12]))
         log.info("%s: %d lots", site, len(found))
         lots.extend(found)
+        if outside is not None:
+            outside.extend(ctx.outside)
     requests = sum(getattr(ctx.http, "request_count", 0) for _, ctx in jobs.values())
     return lots, report, requests
 
@@ -745,9 +748,10 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
     favs = store.load() if items else []
     fav_keys = {f["key"] for f in favs}
     lots, report, site_requests = ([], {}, 0)
+    unlisted: list[Lot] = []  # Troostwijk lots that aren't on the watchlist (for the outside-the-watchlist screen)
     if items:
         lots, report, site_requests = scan_sites(config, items, state, lambda: http_cls(delay=delay), now, only,
-                                                 favorites=favorite_auctions(favs, now))
+                                                 favorites=favorite_auctions(favs, now), outside=unlisted)
 
     # 1b. Troostwijk lots from Troostwijk's own alert emails (the bot never visits Troostwijk itself)
     mail_cfg = config.get("troostwijk_alerts") or {}
@@ -782,6 +786,9 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
     lots = [lot for lot in lots if lot.closes_at is None or now < lot.closes_at <= horizon]
     matched = match_lots(items, lots)
     log.info("%d lots scanned, %d match the watchlist", len(lots), len(matched))
+    on_list = {lot.key for _, lot in matched}
+    outside_lots = [lot for lot in lots + unlisted if lot.key not in on_list
+                    and (lot.closes_at is None or now < lot.closes_at <= horizon)]
 
     # 1c. the description on the lot page: the type number when the title has none ("2 x Dell 24 inch monitor"),
     # a defect ("Scherm beschadigd"), storage or memory ("64 GB"). Lots without a type number in the title first,
@@ -1050,6 +1057,21 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
         closes = seen[key].get("closes")
         if closes and datetime.fromisoformat(closes) < now - timedelta(days=3):
             del seen[key]
+
+    # 5. lots that aren't on the watchlist: Claude (Haiku) reads their titles once and picks the rare one worth a
+    # look (Diede, 3 Dec 2026; scanner/outside.py). Kept encrypted and saved to the private repository only.
+    out_cfg = config.get("outside_watchlist") or {}
+    if out_cfg.get("enabled", True) is not False and items and not only:
+        from . import outside
+        from .claude_check import client_from_env
+        try:
+            picks = outside.run(outside_lots, state, now, client_from_env(), out_cfg, http_cls(delay=1.1),
+                                home, home2, items)
+            if not dry_run:
+                private_repo.put_json("data/outside-lots.json", {"generated": now.isoformat(), "lots": picks},
+                                      "Lots outside the watchlist", config)
+        except Exception as e:  # never let this extra stop the scan
+            log.warning("outside-the-watchlist screen failed: %s: %s", type(e).__name__, e)
 
     # 6. dashboard + report
     data = dashboard_data(rows, report, config, settings, site_fees, new_keys, seen, now, items,

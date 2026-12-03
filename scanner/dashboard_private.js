@@ -1897,6 +1897,15 @@
     }).then(function (text) { var d = JSON.parse(text || "{}") || {}; AD.setAdvice(d.lots || {}, !!d.daily); }, function () { /* no advice yet */ });
   }
   loadAdvice();
+  /* lots outside the watchlist that Claude picked (scanner/outside.py) */
+  function loadOutside() {
+    if (!P.token || !AD.setOutside) return;
+    gh(filePath("data/outside-lots.json")).then(function (f) {
+      if (f.content) return fromB64(f.content);
+      return gh("/repos/" + P.repo + "/git/blobs/" + f.sha).then(function (b) { return fromB64(b.content); });
+    }).then(function (text) { var d = JSON.parse(text || "{}") || {}; AD.setOutside(d.lots || []); }, function () { /* none yet */ });
+  }
+  loadOutside();
   if (P.token) load().then(function () { counts(); if (VIEWS[view]) draw(); }, function () { counts(); });
   if (VIEWS[AD.view()]) { view = AD.view(); draw(); }
 })();

@@ -60,7 +60,8 @@ def put_json(path: str, data, message: str, config: dict | None = None, session=
 
 # ---------------------------------------------------------------- the bot's own Troostwijk memory
 
-SECRET_SECTIONS = ("troostwijk_alerts", "pending_notes")  # pending_notes: Troostwijk links for the weekly summary
+# pending_notes: Troostwijk links for the weekly summary; outside_picks: lots outside the watchlist (scanner/outside.py)
+SECRET_SECTIONS = ("troostwijk_alerts", "pending_notes", "outside_picks")
 
 
 def _secret() -> str | None:

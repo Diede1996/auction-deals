@@ -28,6 +28,8 @@ class SiteContext:
     auctions_seen: int = 0  # running auctions this site listed (counted by wants)
     auctions_read: int = 0  # of those, the ones whose lots were read
     skipped: list = field(default_factory=list)  # names of the auctions not read (shown in Scan health, to check by eye)
+    outside: list = field(default_factory=list)  # lots read but left out because they're not on the watchlist (Troostwijk),
+    # for the "outside your watchlist" screen (scanner/outside.py)
 
     def wants(self, auction, special: bool) -> bool:
         """Read this auction? Yes when it's a bankruptcy, closure, estate, Domeinen or IT auction (`special`), and
