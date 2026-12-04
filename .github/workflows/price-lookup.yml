@@ -23,13 +23,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: eBay robots (branch only)
+        if: startsWith(inputs.query, 'EBAYROBOTS')
+        run: |
+          for u in https://www.ebay.de/robots.txt https://www.ebay.nl/robots.txt; do echo "== $u"; curl -s -m 20 -A "Mozilla/5.0" "$u" | grep -inE "user-agent: \*|^disallow: /sch|^allow: /sch|sold|LH_" | head -40; echo; curl -s -m 20 -A "Mozilla/5.0" "$u" | awk 'BEGIN{p=0} /^[Uu]ser-agent: \*/{p=1} p&&/^[Uu]ser-agent:/&&!/\*/{p=0} p' | head -80; done
       - name: Diagnosis (branch only)
         if: startsWith(inputs.query, 'DIAG')
         env:
           QUERY: ${{ inputs.query }}
         run: PYTHONPATH=. python scripts/diag_pricing.py "${QUERY#DIAG }"
       - name: Search Marktplaats
-        if: ${{ !startsWith(inputs.query, 'DIAG') }}
+        if: ${{ !startsWith(inputs.query, 'DIAG') && !startsWith(inputs.query, 'EBAYROBOTS') }}
         env:
           QUERY: ${{ inputs.query }}
         run: |
