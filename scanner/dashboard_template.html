@@ -978,9 +978,25 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         : plan && plan.kind === "unknown" ? "Model unknown: the title doesn't say which one, so no price"
         : "No Marktplaats price";
       cell.append(el("div", { "class": "small", text: why }));
-      cell.append(el("div", { "class": "small" }, search ? el("a", { href: search, target: "_blank", rel: "noopener" }, "Search ↗") : null, search ? " · " : null, editBtn));
+      var ebay = ebaySoldUrl(search);
+      cell.append(el("div", { "class": "small" }, search ? el("a", { href: search, target: "_blank", rel: "noopener" }, "Search ↗") : null, search ? " · " : null,
+        ebay ? el("a", { href: ebay, target: "_blank", rel: "noopener", title: "Sold, used, on eBay.de: real sale prices, for you to check by hand (the bot does not read eBay)" }, "eBay sold ↗") : null,
+        ebay ? " · " : null, editBtn));
     }
     return cell;
+  }
+
+  /* eBay.de sold listings for a lot without a Marktplaats price (Diede, 4 Dec 2026): brand + type number only, since
+     the Dutch product word ("vetspuit") finds nothing on eBay.de. A link Diede opens; eBay's terms and robots.txt don't
+     allow the bot to read eBay search pages. */
+  function ebaySoldUrl(mpUrl) {
+    var m = /\/q\/([^\/?#]+)/.exec(mpUrl || "");
+    if (!m) return null;
+    var words = decodeURIComponent(m[1].replace(/\+/g, " ")).split(/\s+/).filter(Boolean);
+    var keep = words.filter(function (w, i) { return /\d/.test(w) && !/^\d+(gb|tb|inch)$/.test(w); });
+    if (!keep.length) return null;
+    if (!/\d/.test(words[0])) keep.unshift(words[0]);
+    return "https://www.ebay.de/sch/i.html?_nkw=" + encodeURIComponent(keep.join(" ")) + "&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000";
   }
 
   /* ---------- price spread: histogram of Marktplaats asking prices ---------- */
