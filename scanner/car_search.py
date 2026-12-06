@@ -20,7 +20,7 @@ from .sites.troostwijk import Reader, countries_of, list_auctions, read_auction,
 
 VEHICLE_AUCTION = re.compile(r"auto|car|voertuig|vehicle|daily driver|lease|occasion|bedrijfswagen|mobility|"
                              r"personenwagen|wagens", re.I)
-DEFAULT_MODELS = (r"\barteon\b|\ba3\b|\ba4\b|\ba5\b|e-?tron|\bq4\b|\bid\.? ?[3457]\b|enyaq|elroq|ioniq|"
+DEFAULT_MODELS = (r"\barteon\b|superb|octavia|passat|\b[sv]60\b|\b[sv]90\b|\bxc40\b|\ba3\b|\ba4\b|\ba5\b|e-?tron|\bq4\b|\bid\.? ?[3457]\b|enyaq|elroq|ioniq|"
                   r"kona electric|e-?niro|niro ev|\bev[369]\b|model [3ysx]\b|polestar|\bmg ?4\b|zs ev|\bzoe\b|"
                   r"e-tech|cupra born|e-?208|e-?2008|e-?c4|\bleaf\b|ex30|recharge|\bc40\b|bz4x|ariya|mach-e|"
                   r"\bi[34]\b|\bix[13]?\b|\beq[abce]\b|e-golf|e-up|elektrisch|electric|\bbev\b|kwh")

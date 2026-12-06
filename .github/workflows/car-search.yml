@@ -2,7 +2,8 @@ name: Car search
 
 # One-off: find cars for Diede's OWN use in Troostwijk's vehicle auctions (their own auction and lot pages, never
 # /search) and save them to the PRIVATE repository as lookups/cars-<date>.json, for Claude to assess.
-# Actions > Car search > Run workflow. Leave "models" empty for Arteon, Audi A3/A4/A5 and electric cars.
+# Actions > Car search > Run workflow. Leave "models" empty for Arteon, Audi A3/A4/A5,
+# Skoda Superb/Octavia, VW Passat, Volvo S60/V60/S90/V90/XC40 and electric cars.
 on:
   workflow_dispatch:
     inputs:
