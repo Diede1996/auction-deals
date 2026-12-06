@@ -1,0 +1,32 @@
+name: Car prices
+
+# Daily for a month (from 6 Dec 2026, Diede's curiosity): what cars fetch at Troostwijk. Reads the vehicle
+# auctions' own pages and the lot pages of closed cars (never /search) and keeps everything in the PRIVATE
+# repository (lookups/car-prices.json). Remove the schedule after 6 Jan 2027.
+on:
+  schedule:
+    - cron: "40 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: car-prices
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Track
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: python -m scanner.car_prices
