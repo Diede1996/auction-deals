@@ -17,10 +17,11 @@ from types import SimpleNamespace
 from . import dashboard
 from .age import age_filter, age_skip, too_old
 from .bot import run_commands
+from .clothing import CLOTHES_ITEMS, wanted as clothing_wanted
 from .evaluate import Settings
 from .matching import matches
 from .models import WatchItem
-from .scan import run_scan, settings_data
+from .scan import REPAIR_LABEL, run_scan, settings_data
 from .storage import load_json, load_yaml
 from .util import utc_now
 
@@ -62,7 +63,13 @@ def run(argv: list[str] | None = None) -> int:
         favs = {f.get("key") for f in (data.get("favorites") or {}).get("items") or []}
         if items and data.get("lots"):
             data["lots"] = [lot for lot in data["lots"] if lot.get("followed") or lot.get("key") in favs
-                            or lot.get("item") not in items or matches(items[lot["item"]], lot.get("title") or "")]
+                            or lot.get("item") == REPAIR_LABEL
+                            or (lot.get("item") in items and matches(items[lot["item"]], lot.get("title") or ""))]
+            # an item taken off the watchlist (Wine, 2026-12-05) goes with its lots; single clothing pieces outside
+            # a bankruptcy/overstock auction too (scan.py 1b2)
+            data["lots"] = [lot for lot in data["lots"] if lot.get("followed") or lot.get("key") in favs
+                            or lot.get("item") not in CLOTHES_ITEMS
+                            or clothing_wanted(lot.get("title") or "", lot.get("auction") or "")]
         # and a stricter age filter (by title; the next scan also reads descriptions)
         config = load_yaml(root / "config.yml")
         min_year, skip = age_filter(config), age_skip(config)

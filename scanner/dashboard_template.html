@@ -516,7 +516,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   <nav class="mainnav" role="tablist" aria-label="Dashboard">
     <button type="button" class="tab" role="tab" id="tab-all" aria-selected="true">Lots<span class="count" id="count-all"></span></button>
     <button type="button" class="tab" role="tab" id="tab-fav" aria-selected="false"><span aria-hidden="true">★ </span>Favorites<span class="count" id="count-fav"></span></button>
-    <button type="button" class="tab" role="tab" id="tab-drink" aria-selected="false" title="Wine and spirits: always shown, whatever the price or distance">🍷 Drinks<span class="count" id="count-drink"></span></button>
+    <button type="button" class="tab" role="tab" id="tab-drink" aria-selected="false" title="Spirits: always shown, whatever the price or distance (wine search stopped 5 Dec 2026)">🍷 Drinks<span class="count" id="count-drink"></span></button>
     <button type="button" class="tab" role="tab" id="tab-clothes" aria-selected="false" title="Clothing and shoes: always shown, also without a price (the bot can't read Vinted); ask Claude for a Vinted check of a lot you like">👕 Clothing<span class="count" id="count-clothes"></span></button>
     <span class="sep" aria-hidden="true"></span>
     <button type="button" class="tab" role="tab" id="tab-pickup" aria-selected="false">Pickups<span class="count" id="count-pickup"></span></button>
@@ -983,7 +983,20 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         ebay ? el("a", { href: ebay, target: "_blank", rel: "noopener", title: "Sold, used, on eBay.de: real sale prices, for you to check by hand (the bot does not read eBay)" }, "eBay sold ↗") : null,
         ebay ? " · " : null, editBtn));
     }
+    var vinted = CLOTHES_ITEMS.indexOf(lot.item) >= 0 ? vintedUrl(lot.title) : null;
+    if (vinted) cell.append(el("div", { "class": "small" }, el("a", { href: vinted, target: "_blank", rel: "noopener",
+      title: "Vinted, where clothing sells: asking prices, for you to check by hand (the bot does not read Vinted)" }, "Vinted ↗")));
     return cell;
+  }
+
+  var CLOTHES_ITEMS = ["Clothing", "Suit / formalwear", "Outdoor jacket"];  /* the 👕 Clothing tab (Diede, 3 Dec 2026) */
+  /* Vinted search for a clothing lot (Diede, 5 Dec 2026: no Vinted button in the Clothing tab). Brand and kind of
+     piece only: counts, sizes and colours ("537x", "maat 38", "roodbruin", "s") would leave few or no results. */
+  var VINTED_DROP = /^(\d+\s*x|x\s*\d+|\d+|ca\.?|plm|maat|size|xxs|xs|s|m|l|xl|xxl|xxxl|\d*xl|\d+\/\d+|heren|dames|unisex|nieuw|new|partij|diverse|div\.?|o\.a\.?|en|met|van|in|x|\/|-|mix|maten|soorten|mega|stuks|paar|zwart|wit|blauw|donkerblauw|lichtblauw|navy|grijs|antraciet|rood|roodbruin|bruin|groen|beige|camel|roze|paars|geel|oranje|multicolor|multi|creme|ecru|goud|zilver)$/i;
+  function vintedUrl(title) {
+    var words = String(title || "").replace(/[(),;:]/g, " ").split(/\s+/).filter(function (w) { return w && !VINTED_DROP.test(w); });
+    if (!words.length) return null;
+    return "https://www.vinted.nl/catalog?search_text=" + encodeURIComponent(words.slice(0, 6).join(" "));
   }
 
   /* eBay.de sold listings for a lot without a Marktplaats price (Diede, 4 Dec 2026): brand + type number only, since
@@ -1484,7 +1497,6 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     box.hidden = !chips.length;
   }
 
-  var CLOTHES_ITEMS = ["Clothing", "Suit / formalwear", "Outdoor jacket"];  /* the 👕 Clothing tab (Diede, 3 Dec 2026) */
   var PRIVATE_VIEWS = { pickup: 1, stock: 1, listings: 1, money: 1 };
   function renderNav() {
     if (ui.view === "listings") ui.view = "stock";  /* Listings moved into Stock › For sale */

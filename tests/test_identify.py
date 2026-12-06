@@ -393,9 +393,8 @@ def test_a_listing_of_several_is_priced_per_item():
     ("6 flessen rode wijn Rioja Reserva 2018", "general"),
 ])
 def test_wine_needs_a_name_to_get_a_price(title, kind):
-    import yaml
-    w = next(i for i in yaml.safe_load(open("watchlist.yml"))["items"] if i["name"] == "Wine")
-    item = WatchItem(name="Wine", keywords=w["keywords"], exclude=w["exclude"])
+    # Wine left the watchlist on 2026-12-05; plan_for still knows wine lots (one-off searches)
+    item = WatchItem(name="Wine", keywords=["champagne", "prosecco", "cava", "rioja", "merlot", "wijn"])
     lot = Lot(site="x", url="u", title=title, lot_id="1", current_bid=0, closes_at=None)
     assert plan_for(item, lot).kind == kind
 

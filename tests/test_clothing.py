@@ -56,3 +56,27 @@ def test_sunday_mail_lists_clothing_auctions():
     assert "👕 <b>Kleding: 2 kavels in 1 veiling sluiten deze week</b>" in text
     assert "Vinted-check" in text
     assert "Kleding" not in weekly_mail.message([], {"d": lots["d"]}, [], now)
+
+
+def test_only_clothing_in_bulk_or_from_a_stock_auction():
+    """Diede, 2026-12-05: single pieces in an ordinary auction are not worth it."""
+    from scanner.clothing import wanted
+    thuis = "Thuisbezorgveiling: horloges, kleding en accessoires"
+    for t in ["Poloshirt, Lyle & Scott, roodbruin, s", "Jeans, G-star, blauw, 30/32",
+              "T-shirt multipack (2 shirts), Roberto Cavalli, blauw, l", "Gucci Dive Herenhorloge - Inclusief doos"]:
+        assert not wanted(t, thuis), t
+    for t in ["537x Scotch & Soda dames", "Partij diverse kleding", "plm 40 paar lederen schoenen",
+              "Ca. 2000x Designer kleding MEGA partij", "doos, inh. div. sjaals en een tas", "7 x Baby broek denim"]:
+        assert wanted(t, "Kledijveiling diverse merken"), t
+    for a in ["Hugo kleding afkomstig uit faillissement MD fashion", "Overstock sneakers", "Liquidatie modezaak",
+              "Bedrijfsbeëindiging kledingwinkel"]:
+        assert wanted("HUGO colbert Arti grijs 48", a), a
+
+
+def test_no_wine_and_no_cavalli_in_drinks():
+    names = [i.name for i in ITEMS]
+    assert "Wine" not in names and "Spirits" in names
+    assert item_of("T-shirt multipack (2 shirts), Roberto Cavalli, blauw, l").name == "Clothing"
+    for t in ["Set van 6 eetkamerstoelen, cognac", "Lounge seat cognac", "Hoekbank, DGB, Turijn, Cognac, 2025"]:
+        assert item_of(t) is None or item_of(t).name != "Spirits", t
+    assert item_of("Fles Hennessy Very Special (V.S.) Cognac").name == "Spirits"

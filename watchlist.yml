@@ -91,7 +91,7 @@ items:
   keywords: [suitsupply, hugo boss, boggi, kostuum, colbert, maatpak, smoking, blazer, ralph lauren]
   exclude: [kostuumhoes, hoes, hanger, kledinghanger, kostuumhanger, paspop, etalagepop, parfum, eau,
     deo, beddengoed, dekbed, dekbedovertrek, laken, lakens, kussen, kussens, handdoek, handdoeken, plaid, deken,
-    servies, lamp, bril, zonnebril, horloge]
+    servies, lamp, bril, zonnebril, horloge, bladzuiger, bladblazer]
   # Own prices instead of Marktplaats (Diede, 2026-11-25), first match wins. Like a Marktplaats median, the max bid
   # assumes selling at resale_factor (75%) of this. HUGO: Diede's Vinted asking prices; sold for 80-90% of them
   # (pak €225, smoking €200, colbert €110-150, Nov 2026). Suitsupply: Marktplaats median of 24 Nov 2026 (mostly
@@ -134,21 +134,8 @@ items:
   exclude: [hoes, hoesje, hoesjes, case, cover, screenprotector, oplader, lader, kabel, houder, standaard, tab,
     tablet, watch, buds, book, lens, scherm, accu, batterij, dummy, onderdeel, onderdelen, defect, pixelpuzzel,
     pixelart, ministeck, armband, armbanden, sportarmband]
-- name: Wine
-  # wine from closing restaurants and bars; prices are per bottle ("6 flessen", "6 x 75 cl").
-  # Named wines first, so "Rioja" is what Marktplaats listings must say (they often leave out "wijn").
-  keywords: [champagne, prosecco, cava, chateau, rioja, chianti, barolo, amarone, chablis, sancerre, bourgogne,
-    merlot, cabernet, sauvignon, chardonnay, pinot, riesling, malbec, primitivo, tempranillo, shiraz, wijn, wijnen,
-    vin]
-  exclude: [wijnglas, wijnglazen, glas, glazen, wijnrek, rek, wijnkast, kast, wijnkoel, koelkast, koeler, klimaat,
-    wijnklimaat, wijnklimaatkast, wijnemmer, emmer, karaf, decanteer, decanter, opener, kurkentrekker, wijnazijn, azijn,
-    wijnvat, vat, vaten, tap, wijntap, dispenser, pomp, stopper, wijnkaart, menukaart, boek, schilderij, poster,
-    leeg, lege, inventaris, meubel, tafel, stoel, kruk, bar, wijnbar, rack, display]
-  # Diede 2026-11-21: no Marktplaats price. Wine listings matched on words like "chateau" or "grand cru" gave
-  # a simple 2024 Bordeaux the price of Fieuzal 2009 and Grand-Puy-Lacoste (EUR 113/bottle, 1784% margin).
-  # Diede shares wine at cost and judges it by shop price, so like spirits it is shown without a price.
-  price_check: false
-  always_show: true  # Diede 2026-11-11: shown whatever the margin, shared out among people Diede knows
+# Wine removed 2026-12-05 (Diede): enough wine; Diede asks Claude for a one-off search when buying again.
+# It also found clothing: "cava" starts "Roberto Cavalli" (T-shirts in the Drinks tab, 5 Dec 2026).
 - name: Spirits
   # cognac, whisky and other spirits (Diede 2026-11-11): shared out among people Diede knows, not resold, so no
   # Marktplaats price or max bid; always shown. "port" alone would also find "portable", so only "portwijn".
@@ -163,7 +150,10 @@ items:
     tape, ginseng, flessenrek, schort, shirt, pet,
     # "cognac" is also a colour (Diede's dashboard 2026-11-12: leather bags, cushions, a boxing bag)
     tas, tassen, schoudertas, herenschoudertas, handtas, bag, leer, leder, lederen, kussen, kussens, sierkussens,
-    boxzak, kleurig, kleur, plaid, schoenen, laarzen, jas, riem, portemonnee, plaat, dienblad, merchandising]
+    boxzak, kleurig, kleur, plaid, schoenen, laarzen, jas, riem, portemonnee, plaat, dienblad, merchandising,
+    # and furniture in the colour cognac (Drinks tab, 5 Dec 2026: dining chairs, a corner sofa, a lounge seat)
+    eetkamerstoel, eetkamerstoelen, fauteuil, fauteuils, vergaderfauteuil, bureaustoel, stoelen, bank, hoekbank,
+    sofa, bankstel, seat, lounge, poef, hocker, bed, hoofdbord, pu, kunstleer, stof, velvet, fluweel]
   price_check: false
   always_show: true
 # added 2026-11-01 (Diede): garden tools, cameras, audio/beamers, Dyson/robot vacuums and mixed lots
@@ -231,6 +221,7 @@ items:
     werkkledij, werkbroek, werkjas, werkschoenen, veiligheid, veiligheidsschoenen, veiligheidsvest, reflecterend,
     signalisatie, brandweer, jackplug, plug, kabel, connector, krik, autokrik, bal, ballen, voetbal, bidon, pomp,
     poster, schilderij, boek, parfum, eau, deo, horloge, bril, zonnebril, schoenpoets, schoensmeer, inlegzolen,
-    schoenlepel, volkswagen, auto, broekriem, riem, riemen, mantelbuis, buis, buizen]
+    schoenlepel, volkswagen, auto, broekriem, riem, riemen, mantelbuis, buis, buizen, koord, koorden, coverdoosje,
+    sigaretten, sigarettenpakje]
   price_check: false
   always_show: true

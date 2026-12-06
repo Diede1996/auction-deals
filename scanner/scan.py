@@ -25,6 +25,7 @@ from .mail_alerts import Mailbox, collect as collect_alert_lots
 from .marktplaats import PriceEstimate, search_url
 from .age import age_filter, age_skip, too_old
 from .condition import defect, defect_filter, repair_brand, repair_settings
+from .clothing import CLOTHES_ITEMS, wanted as clothing_wanted
 from .matching import all_auctions_trial, auction_filter, match_lots, search_terms
 from .models import Lot, WatchItem
 from .pricing import PriceFinder
@@ -786,7 +787,15 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
     lots = [lot for lot in lots if lot.closes_at is None or now < lot.closes_at <= horizon]
     matched = match_lots(items, lots)
     log.info("%d lots scanned, %d match the watchlist", len(lots), len(matched))
-    on_list = {lot.key for _, lot in matched}
+    on_list = {lot.key for _, lot in matched}  # before the clothing step: single pieces shouldn't go to the outside screen
+    # 1b2. clothing only in bulk or from a bankruptcy/overstock auction (Diede, 2026-12-05): single pieces in an
+    # ordinary auction are put up to earn on them. Favorites stay.
+    single = [(item, lot) for item, lot in matched if item.name in CLOTHES_ITEMS and lot.key not in fav_keys
+              and not clothing_wanted(lot.title, lot.auction_title or "")]
+    if single:
+        drop = {lot.key for _, lot in single}
+        matched = [(item, lot) for item, lot in matched if lot.key not in drop]
+        log.info("%d single clothing pieces left out (not a lot, not a bankruptcy/overstock auction)", len(single))
     outside_lots = [lot for lot in lots + unlisted if lot.key not in on_list
                     and (lot.closes_at is None or now < lot.closes_at <= horizon)]
 
