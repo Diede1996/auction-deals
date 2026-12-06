@@ -248,6 +248,11 @@
   function firstOnline(it) {
     return listings(it).reduce(function (m, l) { var d = validDay(l.firstSince) ? l.firstSince : l.since; return validDay(d) && (!m || d < m) ? d : m; }, null);
   }
+  /* Diede 6-12 (later): placing an ad again counts as new. Sort and "online N days" use the oldest ad that is up now (l.since,
+     which "Placed again today" moves to today), so an item only drops down once it is placed again on every site. */
+  function currentOnline(it) {
+    return listings(it).reduce(function (m, l) { return validDay(l.since) && (!m || l.since < m) ? l.since : m; }, null);
+  }
   function platformLabel(id) { var p = PLATFORMS.filter(function (x) { return x.id === id; })[0]; return p ? p.label : (id || "Other"); }
   function items() { return P.data ? P.data.items : []; }
   function categories() {
@@ -548,7 +553,7 @@
     var rows = [];
     forSale.forEach(function (it) {
       kindsOf(it).forEach(function (k) {
-        var v = viewAs(it, k), on = firstOnline(v);
+        var v = viewAs(it, k), on = currentOnline(v);
         rows.push({ it: it, kind: k, ship: !!(it.toShip && statusOf(it) === "sold"), on: on, start: saleStart(it) || "9999" });
       });
     });
@@ -565,9 +570,10 @@
     panel.append(el("div", { "class": "osection" }, grp));
   }
   function onlineText(it) {
-    var on = firstOnline(it), d = daysSince(on);
+    var on = currentOnline(it), first = firstOnline(it), d = daysSince(on);
     if (d == null) return "not online yet";
-    return d === 0 ? "online since today" : "online " + (d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
+    var txt = d === 0 ? "online since today" : "online " + (d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
+    return first && first < on ? txt + " · first online " + showDay(first) : txt;
   }
 
   /* the loose-jacket side of a suit: its own ad text and only its own listings */
@@ -603,7 +609,7 @@
       el("div", { "class": "c-main" },
         el("button", { type: "button", "class": "title plain", text: (it._kind === "colbert" ? String(it.groupSize || it.name).replace(/^Pak\b/, "Colbert") : (it.groupSize || it.name)) + (left > 1 ? "  ×" + left : "") + (it.groupNote ? " (" + it.groupNote + ")" : ""),
           title: it.name + (planText ? "\n" + planText : ""), onclick: function () { editItem(it); } }),
-        el("div", { "class": "small" + (firstOnline(it) ? "" : " soon"), text: (context ? context + " · " : "") + onlineText(it) })),
+        el("div", { "class": "small" + (currentOnline(it) ? "" : " soon"), text: (context ? context + " · " : "") + onlineText(it) })),
       el("div", { "data-label": "Paid" }, el("div", { "class": "num", text: money2(per) }), el("div", { "class": "small", text: left > 1 ? "per piece" : "paid" })),
       el("div", { "data-label": "Online" }, siteChecks(it)),
       el("div", { "class": "c-actions" },
