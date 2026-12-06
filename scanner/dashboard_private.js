@@ -236,7 +236,9 @@
     return { real: real, lots: lots };
   }
   function listings(it) { return statusOf(it) === "stock" && Array.isArray(it.listings) ? it.listings : []; }
-  function isStale(l) { var d = daysSince(l.since); return d != null && d >= STALE_DAYS; }
+  /* Diede 6-12: "Leave online" (l.leftUp) = an ad with likes stays up but counts as handled that day, like placing it again */
+  function handled(l) { return validDay(l.leftUp) && (!validDay(l.since) || l.leftUp > l.since) ? l.leftUp : l.since; }
+  function isStale(l) { var d = daysSince(handled(l)); return d != null && d >= STALE_DAYS; }
   /* When selling started: something you used yourself first (ownUse, or kept and later put up for sale) counts from the day it went up
      for sale, not from the day you bought it. Resale buys count from the purchase. Null = unknown, left out of "days" figures. */
   function saleStart(it) {
@@ -251,7 +253,7 @@
   /* Diede 6-12 (later): placing an ad again counts as new. Sort and "online N days" use the oldest ad that is up now (l.since,
      which "Placed again today" moves to today), so an item only drops down once it is placed again on every site. */
   function currentOnline(it) {
-    return listings(it).reduce(function (m, l) { return validDay(l.since) && (!m || l.since < m) ? l.since : m; }, null);
+    return listings(it).reduce(function (m, l) { var h = handled(l); return validDay(h) && (!m || h < m) ? h : m; }, null);
   }
   function platformLabel(id) { var p = PLATFORMS.filter(function (x) { return x.id === id; })[0]; return p ? p.label : (id || "Other"); }
   function items() { return P.data ? P.data.items : []; }
@@ -572,7 +574,9 @@
   function onlineText(it) {
     var on = currentOnline(it), first = firstOnline(it), d = daysSince(on);
     if (d == null) return "not online yet";
-    var txt = d === 0 ? "online since today" : "online " + (d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
+    var left = listings(it).some(function (l) { return handled(l) === on && l.leftUp === on; });
+    var txt = left ? "left online on purpose " + (d === 0 ? "today" : showDay(on) + " (" + d + (d === 1 ? " day" : " days") + " ago)") :
+      d === 0 ? "online since today" : "online " + (d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
     return first && first < on ? txt + " · first online " + showDay(first) : txt;
   }
 
@@ -694,9 +698,17 @@
       rows.append(el("div", { "class": "plisting" + (isStale(l) ? " stale" : "") },
         el("span", { "class": "pbadge p-" + slug(l.platform), text: platformLabel(l.platform) }),
         el("span", { "class": "num strong", text: l.price != null ? money2(l.price) : "–" }),
-        el("span", { "class": isStale(l) ? "small soon" : "small", text: "online since " + showDay(l.since) + (d != null ? " (" + (d === 0 ? "today" : d + " days") + ")" : "") }),
+        el("span", { "class": isStale(l) ? "small soon" : "small", text: "online since " + showDay(l.since) + (d != null ? " (" + (d === 0 ? "today" : d + " days") + ")" : "") +
+          (handled(l) !== l.since ? " · left online on purpose " + showDay(l.leftUp) : "") }),
         url ? el("a", { href: url, target: "_blank", rel: "noopener", text: "Open ad ↗" }) : null,
         el("span", { "class": "spacer" }),
+        daysSince(handled(l)) ? el("button", { type: "button", "class": "pbtn", text: "Leave online", title: "Keep this ad up (for example because it has likes), but count it as handled today: it moves down the list and loses the red mark", onclick: function () {
+          change("Left online " + (it.name || it.id) + " on " + platformLabel(l.platform), function (data) {
+            var x = find(data, it.id), m = x && (x.listings || []).filter(function (y) { return y.id === l.id; })[0];
+            if (!m) return false;
+            m.leftUp = today();
+          }).then(function () { toast("Left online, counted as handled today."); }, function () {});
+        } }) : null,
         el("button", { type: "button", "class": "pbtn", text: "Placed again today", title: "You deleted the old ad and posted it again", onclick: function () {
           change("Relisted " + (it.name || it.id) + " on " + platformLabel(l.platform), function (data) {
             var x = find(data, it.id), m = x && (x.listings || []).filter(function (y) { return y.id === l.id; })[0];
