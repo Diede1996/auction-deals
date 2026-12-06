@@ -1161,7 +1161,13 @@
     var bar = el("div", { "class": "goalbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(goal), "aria-valuenow": String(Math.round(Math.max(0, have))) },
       el("div", { "class": "fill" + (reached ? " done" : ""), style: "width:" + Math.max(0, Math.min(100, have / goal * 100)).toFixed(1) + "%" }));
     var monthly = AD.settings ? +(AD.settings().monthly_goal || 0) : 0, togo = Math.max(0, goal - have);
-    var lines = [money(stock) + " in stock (what you paid for what's still for sale) + " + money(profit) + " that your sales brought in above what the sold pieces cost (per piece, so not the same as real profit)."];
+    /* Diede 6-12: split the sales part into real profit (purchase paid back) and money already in from purchases
+       that are not paid back yet (it repays that purchase; becomes profit at break-even). The total stays the same. */
+    var real = 0;
+    realProfits(false).real.forEach(function (v) { real += v; });
+    var repaying = profit - real;
+    var lines = [money(stock) + " in stock (what you paid for what's still for sale) + " + money(real) + " real profit" +
+      (Math.abs(repaying) >= 0.5 ? " + " + money(repaying) + " already in from purchases not yet paid back (it repays that purchase and counts as profit once it's paid back)" : "") + "."];
     if (reached) lines.push("Reached 🎉 From now on, put the profit of each month into the stock market and keep this amount for buying lots.");
     else {
       lines.push(money(togo) + " to go" + (monthly > 0 ? ": about " + Math.ceil(togo / monthly) + " months at " + money(monthly) + " profit a month" : "") + ".");
