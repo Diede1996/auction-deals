@@ -1145,29 +1145,20 @@
       el("p", { "class": "small", text: "One purchase = one invoice (or one lot you split into pieces). Sales only count as profit once the purchase has paid itself back." }));
   }
   /* working capital towards watchlist.yml settings.capital_goal (Diede, 2026-11-12: build up to € 5000 to buy lots,
-     then the monthly profit goes to the stock market). There is no cash ledger, so capital = what you paid for what's
-     still for sale + all profit on paid sales (the cost of what you sold is assumed to go into new lots).
-     Always over everything, without items bought for yourself (personal) or kept */
+     then the monthly profit goes to the stock market). Diede 2026-12-06: capital = what you paid for what's still for
+     sale + REAL profit only (a purchase counts as profit once it has paid itself back), so money that is still repaying
+     an open purchase does not count yet. Without items bought for yourself (personal) or kept. Same as finance_summary.py */
   function capitalPanel() {
     var goal = AD.settings ? +(AD.settings().capital_goal || 0) : 0;
     if (!(goal > 0)) return null;
     var stock = 0, profit = 0;
-    items().forEach(function (it) {
-      if (it.personal) return;
-      stock += stockValue(it);
-      sales(it).forEach(function (s) { if (!s.unpaid) profit += (s.price || 0) - saleCost(it, s); });
-    });
+    items().forEach(function (it) { if (!it.personal) stock += stockValue(it); });
+    realProfits(false).real.forEach(function (v) { profit += v; });
     var have = stock + profit, reached = have >= goal;
     var bar = el("div", { "class": "goalbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(goal), "aria-valuenow": String(Math.round(Math.max(0, have))) },
       el("div", { "class": "fill" + (reached ? " done" : ""), style: "width:" + Math.max(0, Math.min(100, have / goal * 100)).toFixed(1) + "%" }));
     var monthly = AD.settings ? +(AD.settings().monthly_goal || 0) : 0, togo = Math.max(0, goal - have);
-    /* Diede 6-12: split the sales part into real profit (purchase paid back) and money already in from purchases
-       that are not paid back yet (it repays that purchase; becomes profit at break-even). The total stays the same. */
-    var real = 0;
-    realProfits(false).real.forEach(function (v) { real += v; });
-    var repaying = profit - real;
-    var lines = [money(stock) + " in stock (what you paid for what's still for sale) + " + money(real) + " real profit" +
-      (Math.abs(repaying) >= 0.5 ? " + " + money(repaying) + " already in from purchases not yet paid back (it repays that purchase and counts as profit once it's paid back)" : "") + "."];
+    var lines = [money(stock) + " in stock (what you paid for what's still for sale) + " + money(profit) + " real profit (only purchases that have paid themselves back)."];
     if (reached) lines.push("Reached 🎉 From now on, put the profit of each month into the stock market and keep this amount for buying lots.");
     else {
       lines.push(money(togo) + " to go" + (monthly > 0 ? ": about " + Math.ceil(togo / monthly) + " months at " + money(monthly) + " profit a month" : "") + ".");

@@ -8,7 +8,7 @@ Same sums as the Finance tab of the dashboard (scanner/dashboard_private.js):
   saved   = new price minus cost, only on what you kept for yourself (a partly sold lot: the kept share)
   inStock = paid for what's still for sale
   byMonth = real profit of paid sales per calendar month (sales without a date go in undatedProfit)
-  capital = working capital as on the Finance tab: stock at cost + all profit, without personal items,
+  capital = working capital as on the Finance tab: stock at cost + real profit, without personal items,
             next to settings.capital_goal and settings.monthly_goal from watchlist.yml (optional third argument)
 
 A workflow in the private repository runs this after every change of data/stock.json and saves the result
@@ -152,9 +152,10 @@ def real_profits(items, with_unpaid=False):
 
 
 def _capital(items, settings):
+    """Diede 2026-12-06: stock at cost + REAL profit (only purchases that have paid themselves back)"""
     stock = sum(_in_stock(it) for it in items if not it.get("personal"))
-    profit = sum(float(s.get("price") or 0) - _sale_cost(it, s)
-                 for it in items if not it.get("personal") for s in _sales(it) if not s.get("unpaid"))
+    real, _ = real_profits(items)
+    profit = sum(real.values())
     out = {"inStock": round(stock, 2), "profit": round(profit, 2), "have": round(stock + profit, 2)}
     for key, name in (("capital_goal", "goal"), ("monthly_goal", "monthlyGoal")):
         if (settings or {}).get(key):

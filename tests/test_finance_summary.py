@@ -81,3 +81,13 @@ def test_loss_counts_once_nothing_is_left():
     assert summarize(data, NOW)["earned"] == 0
     data["items"][1].update(status="sold", sales=[{"price": 50, "date": "2026-11-02"}])
     assert summarize(data, NOW)["earned"] == -120
+
+
+def test_capital_counts_real_profit_only():
+    """Diede 2026-12-06: money that still repays an open purchase is not profit yet, so not in working capital"""
+    lot = {"id": "l", "name": "L"}
+    data = {"items": [
+        {"id": "a", "status": "sold", "paid": 50, "lotOf": lot, "sales": [{"price": 80, "date": "2026-11-10"}]},
+        {"id": "b", "status": "stock", "paid": 50, "lotOf": lot},
+    ]}
+    assert summarize(data, NOW)["capital"] == {"inStock": 50, "profit": 0, "have": 50}
