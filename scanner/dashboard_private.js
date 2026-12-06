@@ -25,7 +25,7 @@
     repo: store.get("privRepo", "") || (AD.OWNER ? AD.OWNER + "/auction-private" : ""),
     data: null, sha: null, loaded: false, loading: null, error: null, loadedAt: 0, saving: 0
   };
-  var pui = Object.assign({ pickup: "todo", stock: "overview", listings: "online", q: "", cat: "" }, store.get("privUi", {}));
+  var pui = Object.assign({ pickup: "todo", stock: "overview", listings: "online", q: "", cat: "", saleSort: "group" }, store.get("privUi", {}));
   var view = null;
   var box = document.getElementById("private");
 
@@ -243,6 +243,10 @@
     if (validDay(it.forSaleSince)) return it.forSaleSince;
     if (!it.ownUse) return it.bought;
     return listings(it).reduce(function (m, l) { return validDay(l.since) && (!m || l.since < m) ? l.since : m; }, null);
+  }
+  /* Diede 6-12: when an ad first went online. "Placed again today" moves l.since but keeps the first date in l.firstSince. */
+  function firstOnline(it) {
+    return listings(it).reduce(function (m, l) { var d = validDay(l.firstSince) ? l.firstSince : l.since; return validDay(d) && (!m || d < m) ? d : m; }, null);
   }
   function platformLabel(id) { var p = PLATFORMS.filter(function (x) { return x.id === id; })[0]; return p ? p.label : (id || "Other"); }
   function items() { return P.data ? P.data.items : []; }
@@ -509,6 +513,12 @@
   function colourRank(it) { return COLOURS[String(it.group || "").toLowerCase()] || (it.group ? 50 + (it.groupOrder || 0) : 99); }
   function overviewPanel(panel, forSale) {
     if (!forSale.length) { panel.append(el("p", { "class": "empty", text: "Nothing for sale right now." })); return; }
+    var sortRow = el("div", { "class": "subtabs", role: "group", "aria-label": "Sort" }, el("span", { "class": "small", text: "Sort:" }));
+    [["group", "By colour and type"], ["online", "Longest online first"]].forEach(function (o) {
+      sortRow.append(el("button", { type: "button", "class": "subtab", "aria-pressed": pui.saleSort === o[0] ? "true" : "false", onclick: function () { setUi("saleSort", o[0]); } }, o[1]));
+    });
+    panel.append(sortRow);
+    if (pui.saleSort === "online") { onlinePanel(panel, forSale); return; }
     var groups = [], byName = {};
     forSale.slice().sort(function (a, b) {
       return colourRank(a) - colourRank(b) || (a.sizeOrder || 0) - (b.sizeOrder || 0) || String(a.name).localeCompare(String(b.name));
@@ -532,6 +542,34 @@
       panel.append(sec);
     });
   }
+  /* Diede 6-12: one list, longest online first (a suit sold as suit and as loose jacket = two rows, each with its own ads).
+     Not online yet at the bottom, longest in stock first; sold-but-still-to-send rows on top. */
+  function onlinePanel(panel, forSale) {
+    var rows = [];
+    forSale.forEach(function (it) {
+      kindsOf(it).forEach(function (k) {
+        var v = viewAs(it, k), on = firstOnline(v);
+        rows.push({ it: it, kind: k, ship: !!(it.toShip && statusOf(it) === "sold"), on: on, start: saleStart(it) || "9999" });
+      });
+    });
+    rows.sort(function (a, b) {
+      return (b.ship - a.ship) || ((a.on ? 0 : 1) - (b.on ? 0 : 1)) || String(a.on || "").localeCompare(String(b.on || "")) ||
+        a.start.localeCompare(b.start) || colourRank(a.it) - colourRank(b.it) || (a.it.sizeOrder || 0) - (b.it.sizeOrder || 0);
+    });
+    var grp = el("div", { "class": "ogroup" });
+    rows.forEach(function (r) {
+      var kindName = (KINDS.filter(function (k) { return k[0] === r.kind; })[0] || [])[1];
+      grp.append(overviewRow(r.it, r.kind, [r.it.group, r.kind !== "other" ? kindName : null].filter(Boolean).join(" · ")));
+      if (openAds[r.it.id + r.kind] && statusOf(r.it) === "stock") grp.append(el("div", { "class": "oad" }, listingCard(viewAs(r.it, r.kind))));
+    });
+    panel.append(el("div", { "class": "osection" }, grp));
+  }
+  function onlineText(it) {
+    var on = firstOnline(it), d = daysSince(on);
+    if (d == null) return "not online yet";
+    return "online " + (d === 0 ? "since today" : d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
+  }
+
   /* the loose-jacket side of a suit: its own ad text and only its own listings */
   function isColbertListing(l) { return l.kind === "colbert"; }
   function viewAs(it, kind) {
@@ -544,7 +582,7 @@
   }
 
 
-  function overviewRow(it0, kind) {
+  function overviewRow(it0, kind, context) {
     var it = viewAs(it0, kind);
     if (it.toShip && statusOf(it) === "sold") {  /* sold, still to send: stays on the list until toShip is cleared */
       return el("article", { "class": "orow" }, el("div", { "class": "c-thumb" }, thumb(it)),
@@ -564,7 +602,8 @@
       el("div", { "class": "c-thumb" }, thumb(it)),
       el("div", { "class": "c-main" },
         el("button", { type: "button", "class": "title plain", text: (it._kind === "colbert" ? String(it.groupSize || it.name).replace(/^Pak\b/, "Colbert") : (it.groupSize || it.name)) + (left > 1 ? "  ×" + left : "") + (it.groupNote ? " (" + it.groupNote + ")" : ""),
-          title: it.name + (planText ? "\n" + planText : ""), onclick: function () { editItem(it); } })),
+          title: it.name + (planText ? "\n" + planText : ""), onclick: function () { editItem(it); } }),
+        el("div", { "class": "small" + (firstOnline(it) ? "" : " soon"), text: (context ? context + " · " : "") + onlineText(it) })),
       el("div", { "data-label": "Paid" }, el("div", { "class": "num", text: money2(per) }), el("div", { "class": "small", text: left > 1 ? "per piece" : "paid" })),
       el("div", { "data-label": "Online" }, siteChecks(it)),
       el("div", { "class": "c-actions" },
@@ -656,6 +695,7 @@
           change("Relisted " + (it.name || it.id) + " on " + platformLabel(l.platform), function (data) {
             var x = find(data, it.id), m = x && (x.listings || []).filter(function (y) { return y.id === l.id; })[0];
             if (!m) return false;
+            if (!validDay(m.firstSince)) m.firstSince = m.since;
             m.since = today(); m.relisted = (m.relisted || 0) + 1;
           }).then(function () { toast("Marked as placed again today."); }, function () {});
         } }),
