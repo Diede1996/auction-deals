@@ -2,7 +2,8 @@
 
 Reads the running auction list (/nl/auctions, never /search), keeps the NL/BE vehicle auctions (by auction name),
 reads their pages, keeps lots whose title names a wanted model (MODELS, a regular expression), and reads those lot
-pages for their specs (km, NAP, APK, BPM, margin...). Saved to the PRIVATE repository as lookups/cars-<date>.json:
+pages for their specs (km, NAP, APK, BPM, margin...), and for Dutch plates RDW's open data (odometer judgement,
+first registration in NL, APK, open recalls). Saved to the PRIVATE repository as lookups/cars-<date>.json:
 Troostwijk's terms forbid making their lots public, so this public log only shows counts.
 """
 from __future__ import annotations
@@ -10,6 +11,8 @@ from __future__ import annotations
 import os
 import re
 import sys
+
+import requests
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
@@ -24,6 +27,39 @@ DEFAULT_MODELS = (r"\barteon\b|superb|octavia|passat|\b[sv]60\b|\b[sv]90\b|\bxc4
                   r"kona electric|e-?niro|niro ev|\bev[369]\b|model [3ysx]\b|polestar|\bmg ?4\b|zs ev|\bzoe\b|"
                   r"e-tech|cupra born|e-?208|e-?2008|e-?c4|\bleaf\b|ex30|recharge|\bc40\b|bz4x|ariya|mach-e|"
                   r"\bi[34]\b|\bix[13]?\b|\beq[abce]\b|e-golf|e-up|elektrisch|electric|\bbev\b|kwh")
+
+
+RDW = "https://opendata.rdw.nl/resource/m9d7-ebf2.json"
+RDW_FIELDS = ("tellerstandoordeel", "jaar_laatste_registratie_tellerstand", "datum_eerste_toelating",
+              "datum_eerste_tenaamstelling_in_nederland", "datum_tenaamstelling", "vervaldatum_apk",
+              "export_indicator", "openstaande_terugroepactie_indicator", "taxi_indicator", "wam_verzekerd",
+              "catalogusprijs", "massa_rijklaar", "handelsbenaming", "inrichting")
+PLATE = re.compile(r"\b([A-Z0-9]{1,3}-[A-Z0-9]{1,3}-[A-Z0-9]{1,3})\b")
+
+
+def plate_of(rec: dict) -> str | None:
+    """The Dutch plate from the lot's attributes ("Kenteken") or its title, without dashes."""
+    for a in rec.get("attributes") or []:
+        if "kenteken" in str(a.get("name") or "").lower():
+            v = re.sub(r"[^A-Za-z0-9]", "", str(a.get("value") or "")).upper()
+            if 6 <= len(v) <= 8 and re.search(r"\d", v) and re.search(r"[A-Z]", v):
+                return v
+    m = PLATE.search((rec.get("title") or "").upper())
+    if m and len(m.group(1).replace("-", "")) == 6:
+        return m.group(1).replace("-", "")
+    return None
+
+
+def rdw(plate: str) -> dict | None:
+    """RDW open data (public): odometer judgement (NAP), dates, APK, recalls. None when RDW doesn't know it."""
+    try:
+        r = requests.get(RDW, params={"kenteken": plate}, timeout=20)
+        rows = r.json() if r.ok else []
+    except Exception:
+        return None
+    if not rows:
+        return None
+    return {k: rows[0].get(k) for k in RDW_FIELDS if rows[0].get(k) is not None}
 
 
 def main() -> int:
@@ -56,6 +92,10 @@ def main() -> int:
                 raise
             except Exception as e:
                 rec["error"] = type(e).__name__
+            plate = plate_of(rec)
+            if plate:
+                rec["plate"] = plate
+                rec["rdw"] = rdw(plate)
             if (i + 1) % 20 == 0:
                 print(f"{i + 1} lot pages read")
     except BlockedError as e:
@@ -66,6 +106,7 @@ def main() -> int:
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     data = {"read": datetime.now(timezone.utc).isoformat(), "auctions_read": auctions_read, "lots": found}
     ok = private_repo.put_json(f"lookups/cars-{day}.json", data, f"Car search {day}")
+    print(f"{sum(1 for r in found if r.get('rdw'))} of {len(found)} checked at RDW")
     print(f"saved {len(found)} lots to the private repository: {ok}")
     return 0 if ok else 1
 
