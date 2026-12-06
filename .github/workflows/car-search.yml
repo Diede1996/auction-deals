@@ -11,6 +11,10 @@ on:
         description: "Optional regular expression for lot titles (empty = default list)"
         required: false
         default: ""
+      rdw_only:
+        description: "Optional: only add RDW data to an earlier result, e.g. lookups/cars-2026-12-06.json"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -29,5 +33,6 @@ jobs:
       - name: Search
         env:
           MODELS: ${{ inputs.models }}
+          RDW_ONLY: ${{ inputs.rdw_only }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: python -m scanner.car_search

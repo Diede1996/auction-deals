@@ -62,7 +62,31 @@ def rdw(plate: str) -> dict | None:
     return {k: rows[0].get(k) for k in RDW_FIELDS if rows[0].get(k) is not None}
 
 
+def add_rdw_to_saved(path: str) -> int:
+    """Only add RDW data to an earlier saved search (no Troostwijk pages read)."""
+    import base64
+    import json
+    repo, tok = private_repo.repo_name(), private_repo.token()
+    r = requests.get(f"{private_repo.API}/repos/{repo}/contents/{path}", timeout=30,
+                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+    if not r.ok:
+        print(f"could not read {path}: {r.status_code}")
+        return 1
+    data = json.loads(base64.b64decode(r.json()["content"]))
+    for rec in data.get("lots") or []:
+        plate = plate_of(rec)
+        if plate:
+            rec["plate"] = plate
+            rec["rdw"] = rdw(plate)
+    n = sum(1 for x in data.get("lots") or [] if x.get("rdw"))
+    ok = private_repo.put_json(path, data, f"RDW data for {path}")
+    print(f"{n} of {len(data.get('lots') or [])} checked at RDW; saved: {ok}")
+    return 0 if ok else 1
+
+
 def main() -> int:
+    if os.environ.get("RDW_ONLY"):
+        return add_rdw_to_saved(os.environ["RDW_ONLY"].strip())
     models = re.compile(os.environ.get("MODELS") or DEFAULT_MODELS, re.I)
     reader = Reader(SimpleNamespace(http=None), 8.0)
     found: list[dict] = []
