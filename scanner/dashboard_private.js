@@ -567,7 +567,7 @@
   function onlineText(it) {
     var on = firstOnline(it), d = daysSince(on);
     if (d == null) return "not online yet";
-    return "online " + (d === 0 ? "since today" : d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
+    return d === 0 ? "online since today" : "online " + (d === 1 ? "1 day" : d + " days") + " (since " + showDay(on) + ")";
   }
 
   /* the loose-jacket side of a suit: its own ad text and only its own listings */
