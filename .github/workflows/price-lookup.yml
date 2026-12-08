@@ -15,7 +15,7 @@ permissions:
 jobs:
   lookup:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,23 +30,31 @@ jobs:
           python - <<'EOF'
           import os, html, statistics
           from scanner.http import Http
-          from scanner.marktplaats import search
-          q = os.environ["QUERY"]
-          rows = []
-          found = search(Http(), q)
-          for li in found[:3]:  # the fields Marktplaats sends, for checking filters (condition, seller)
-              print("FIELDS", sorted(li), "| attributes", li.get("attributes"), "| extended", li.get("extendedAttributes"),
-                    "| traits", li.get("traits"), "| seller keys", sorted(li.get("sellerInformation") or {}))
-          for li in found:
-              info = li.get("priceInfo") or {}
-              cents = info.get("priceCents") or 0
-              title = html.unescape(li.get("title") or "")
-              desc = html.unescape(li.get("description") or "")[:160].replace("\n", " ")
-              rows.append((cents / 100, info.get("priceType"), title, desc, li.get("date") or "", li.get("vipUrl") or ""))
-          rows.sort()
-          for p, t, title, desc, date, url in rows:
-              print(f"EUR {p:8.2f} | {t} | {date} | {title} | {desc} | {url}")
-          prices = [r[0] for r in rows if r[0] > 50]
-          if prices:
-              print(f"\n{len(prices)} priced listings, median EUR {statistics.median(prices):.0f}")
+          from scanner.marktplaats import search, is_business, bulk_sellers, condition_of
+          # Several searches in one run: separate them with ";". Each row is tagged PRIV or DEAL
+          # (same dealer filter as the scanner: shop names/text, Admarkt, 3+ listings per seller, refurbished/new).
+          for q in [x.strip() for x in os.environ["QUERY"].split(";") if x.strip()]:
+              print(f"\n===== {q} =====")
+              found = search(Http(), q, pages=2)
+              bulk = bulk_sellers(found)
+              rows = []
+              for li in found:
+                  info = li.get("priceInfo") or {}
+                  cents = info.get("priceCents") or 0
+                  title = html.unescape(li.get("title") or "")
+                  desc = html.unescape(li.get("description") or "")[:140].replace("\n", " ")
+                  seller = li.get("sellerInformation") or {}
+                  cond = condition_of(li)
+                  dealer = is_business(li) or seller.get("sellerId") in bulk or cond in ("refurbished", "nieuw")
+                  rows.append((cents / 100, "DEAL" if dealer else "PRIV", info.get("priceType"), cond, title, desc,
+                               seller.get("sellerName") or "", li.get("date") or ""))
+              rows.sort()
+              for p, tag, t, cond, title, desc, name, date in rows:
+                  print(f"EUR {p:8.2f} | {tag} | {t} | {cond} | {date} | {name} | {title} | {desc}")
+              priv = [r[0] for r in rows if r[0] > 20 and r[1] == "PRIV"]
+              allp = [r[0] for r in rows if r[0] > 20]
+              if priv:
+                  print(f"SUMMARY {q}: {len(priv)} private priced, median EUR {statistics.median(priv):.0f} (all: {len(allp)}, median {statistics.median(allp):.0f})")
+              else:
+                  print(f"SUMMARY {q}: no private priced listings (all: {len(allp)})")
           EOF
