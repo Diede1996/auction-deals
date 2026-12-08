@@ -27,7 +27,7 @@ jobs:
         env:
           QUERY: ${{ inputs.query }}
         run: |
-          if [[ "$QUERY" == DIAG-DEALERS* ]]; then python scripts/diag_dealers.py "${QUERY#DIAG-DEALERS }"; exit 0; fi
+          if [[ "$QUERY" == DIAG-DEALERS* ]]; then PYTHONPATH=. python scripts/diag_dealers.py "${QUERY#DIAG-DEALERS }"; exit 0; fi
           python - <<'EOF'
           import os, html, statistics
           from scanner.http import Http
