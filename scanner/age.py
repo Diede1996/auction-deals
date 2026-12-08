@@ -226,6 +226,11 @@ def _laptop_model_year(t: str) -> tuple[int, str] | None:
         c = int(m.group(4))
         return (min(2009 + c, 2019) if c >= 6 else 2020 + (c if m.group(1) == "xps" else max(c - 1, 0))), \
             f"Dell {m.group(1).upper() if m.group(1) == 'xps' else m.group(1).title()} {''.join(m.groups()[1:])}"
+    # Optiplex 3060 = 2018, 3070 = 2019, 3080 = 2020, 3090 = 2021 (same for 5xx0 and 7xx0); x010/x020 left out:
+    # 7010 is both a 2012 and a 2023 model (Diede, 8 Dec 2026: 3060/3070 lots slipped past the 2020 rule)
+    m = re.search(r"(?<![a-z0-9])optiplex (?:micro |mff |sff )?([357])0?([3-9])0(?![0-9])", t)
+    if m:
+        return 2012 + int(m.group(2)), f"Dell Optiplex {m.group(1)}0{m.group(2)}0"
     m = re.search(r"(?<![a-z0-9])surface (pro|laptop|book|go) ?(\d{1,2})(?![0-9])", t)
     if m:
         kind, n = m.group(1), int(m.group(2))
