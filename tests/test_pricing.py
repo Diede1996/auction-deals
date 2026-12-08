@@ -17,7 +17,7 @@ PS5_LISTINGS = [
     mp_listing("Sony PlayStation 5 Slim 1TB - Zo goed als nieuw", 0, "FAST_BID"),
     mp_listing("Playstation 5 slim digital edition 2 controllers", 56999, "MIN_BID"),
     mp_listing("Playstation 5 slim digital edition", 52999, "MIN_BID"),
-    mp_listing("PlayStation 5 slim digital | 6 maanden garantie", 53999),
+    mp_listing("PlayStation 5 slim digital | 6 maanden garantie", 53999),  # a shop's warranty: left out (8 Dec 2026)
     mp_listing("Zeernette Playstation 5 Slim Compleet lees goed", 48000),
     mp_listing("Sony PlayStation 5 Slim - Zo goed als nieuw", 45000, "MIN_BID"),
     mp_listing("PlayStation 5, Disc edition, Slim met 1 controller", 50000, "MIN_BID"),
@@ -38,9 +38,9 @@ def prices(found):
 
 def test_comparable_listings_filter_noise():
     found = marktplaats.comparable_listings(PS5_LISTINGS, PS5_SLIM, [])
-    assert prices(found) == [300.0, 450.0, 480.0, 500.0, 529.99, 539.99, 569.99]
+    assert prices(found) == [300.0, 450.0, 480.0, 500.0, 529.99, 569.99]
     est = marktplaats.summarize(found, "playstation 5 slim")
-    assert est.count == 6  # the cheap "met kuren" one is an outlier
+    assert est.count == 6  # with the shop left out, the cheap "met kuren" one is no outlier any more
     assert 480 <= est.median <= 530
     assert est.url == "https://www.marktplaats.nl/q/playstation+5+slim/"
 
@@ -295,6 +295,37 @@ def test_only_used_condition_counts():
         Rule([("probook",)], label="probook"), [])
     assert [x["price"] for x in found] == [400.0, 450.0]
     assert marktplaats.is_business({"itemId": "a1531206412"}) and not marktplaats.is_business({"itemId": "m2455407838"})
+
+
+def _seller(name, title="Dell OptiPlex 3060 Micro i5", desc="", sid=None, cents=14900):
+    return {"itemId": f"m{abs(hash((name, title, cents))) % 10**9}", "title": title, "description": desc,
+            "priceInfo": {"priceType": "FIXED", "priceCents": cents},
+            "sellerInformation": {"sellerName": name, "sellerId": sid or abs(hash(name)) % 10**8}}
+
+
+def test_dealers_posting_as_private_sellers():
+    """Diede, 8 Dec 2026: 8 of 18 Optiplex 3060 comparison listings came from refurbishers Marktplaats didn't mark."""
+    dealer = marktplaats.looks_like_dealer
+    for name in ["BeSa computers", "Rebuyit", "PC Magnaat", "Dealstunter Vof", "IT en meer", "Used Products Alkmaar",
+                 "Handelsbedrijf Otte", "ReMarkt.nl", "fdk-shop.nl", "Techmac Electronics", "Daans Magazijn"]:
+        assert dealer(_seller(name)), name
+    for desc in ["Wegens succes verlengd: eindejaar-deal", "Dit is een retourkansje! Beperkte voorraad.",
+                 "- direct leverbaar - a-grade - garantie: 6 maanden", "1 van 6 beschikbaar, staffelkorting",
+                 "Welkom bij ons! Graag bieden wij u aan", "1 jaar garantie! Merk: dell", "Prijs incl. btw"]:
+        assert dealer(_seller("Jan", desc=desc)), desc
+    assert dealer(_seller("mp8", title="Dell Optiplex 3080 Desktop [PC262] 2-12"))  # a stock code
+    for desc in ["Mooie boormachine, nog 1 jaar garantie, bon aanwezig", "geen garantie, werkt prima",
+                 "3 jaar garantie geregistreerd, loopt tot 2027", "Factuur aanwezig", "Snelle micro pc 8thgen i3"]:
+        assert not dealer(_seller("Kees", desc=desc)), desc
+    for name in ["Rik", "johan", "Remio", "maarten", "zachsamuels92", "Kingsley"]:
+        assert not dealer(_seller(name)), name
+
+
+def test_seller_with_a_stock_counts_as_dealer():
+    rule = Rule([("optiplex 3060",)], label="optiplex 3060")
+    stock = [_seller("Jan", title=f"Dell Optiplex 3060 Micro i5 nr {i}", sid=7, cents=15000 + i) for i in range(3)]
+    own = [_seller("Piet", sid=8, cents=12000), _seller("Klaas", sid=9, cents=13000)]
+    assert sorted(x["price"] for x in marktplaats.comparable_listings(stock + own, rule, [])) == [120.0, 130.0]
 
 
 # ---------------------------------------------------------------- 2dehands.be when Marktplaats has too few (2 Dec 2026)

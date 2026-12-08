@@ -1,44 +1,33 @@
-"""Which Optiplex comparison listings come from dealers? Prints seller, flags and description per listing.
-Run via Price lookup with query "DIAG-DEALERS model1,model2" (e.g. "DIAG-DEALERS 3060,3070,3080")."""
-import html, json, os, re, statistics, sys
-from collections import defaultdict
+"""How many listings does the dealer filter drop? Price lookup query "DIAG-DEALERS q1;q2;..." prints per search the
+listings flagged as dealer (name + title) and the count, so the filter can be checked on other categories."""
+import html, sys
 from scanner.http import Http
-from scanner.marktplaats import search, is_business, condition_of
+from scanner.marktplaats import search, looks_like_dealer, bulk_sellers, BUSINESS_TRAITS
 
-models = (sys.argv[1] if len(sys.argv) > 1 else "3060,3070,3080").split(",")
+queries = (sys.argv[1] if len(sys.argv) > 1 else "dell optiplex 3060").split(";")
 http = Http(delay=6.0, jitter=2.0)
-DEALER_WORDS = re.compile(r"garantie|refurb|factuur|btw|inkoop|voorraad|op voorraad|meerdere|webshop|winkel|bedrijf|"
-                          r"zakelijk|leasing|kvk|bezorg|verzending|showroom|\bpc\d{3}|\[pc|black friday|aanbieding|"
-                          r"keurmerk|getest|gereviseerd|geleverd|ophalen of verzenden", re.I)
-by_seller = defaultdict(set)
-rows = []
-for m in models:
-    for q in (f"dell optiplex {m}", f"optiplex {m} micro"):
-        try:
-            found = search(http, q, pages=2)
-        except Exception as e:
-            print("FAIL", q, e); continue
-        for li in found:
-            title = html.unescape(li.get("title") or "")
-            if m not in title:
-                continue
-            s = li.get("sellerInformation") or {}
-            sid = str(s.get("sellerId") or "")
-            iid = li.get("itemId")
-            by_seller[sid].add(iid)
-            rows.append((m, iid, li, s))
-seen = set()
-first = True
-for m, iid, li, s in rows:
-    if (m, iid) in seen:
-        continue
-    seen.add((m, iid))
-    if first:
-        print("SELLER KEYS", json.dumps(s)[:400]); first = False
-    title = html.unescape(li.get("title") or "")
-    desc = html.unescape(li.get("description") or "").replace("\n", " ")
-    price = ((li.get("priceInfo") or {}).get("priceCents") or 0) / 100
-    words = sorted({w.lower() for w in DEALER_WORDS.findall(title + " " + desc)})
-    print(f"ROW|{m}|{price:.0f}|{iid}|seller={s.get('sellerId')}:{s.get('sellerName')}|n_optiplex={len(by_seller[str(s.get('sellerId') or '')])}"
-          f"|biz={is_business(li)}|cond={condition_of(li)}|verified={s.get('isVerified')}|soi={s.get('showSoiUrl')}"
-          f"|prio={li.get('priorityProduct')}|traits={li.get('traits')}|words={','.join(words)}|{title}|{desc[:300]}|{li.get('vipUrl')}")
+
+
+def old_business(li):
+    s = li.get("sellerInformation") or {}
+    return bool(s.get("showWebsiteUrl") or (li.get("priorityProduct") or "NONE") != "NONE"
+                or str(li.get("itemId") or "").startswith("a") or BUSINESS_TRAITS & set(li.get("traits") or []))
+
+
+for q in queries:
+    try:
+        found = [li for li in search(http, q.strip()) if (li.get("priceInfo") or {}).get("priceCents")]
+    except Exception as e:
+        print("FAIL", q, e); continue
+    bulk = bulk_sellers(found)
+    old = new = 0
+    for li in found:
+        s = li.get("sellerInformation") or {}
+        o = old_business(li)
+        n = o or looks_like_dealer(li) or s.get("sellerId") in bulk
+        old += o; new += n
+        if n and not o:
+            why = "bulk" if s.get("sellerId") in bulk and not looks_like_dealer(li) else "dealer"
+            print(f"NEW|{q}|{why}|{s.get('sellerName')}|{li['priceInfo']['priceCents']/100:.0f}|"
+                  f"{html.unescape(li.get('title') or '')[:70]}|{html.unescape(li.get('description') or '')[:140]}")
+    print(f"SUM|{q}|{len(found)} priced|old business {old}|new {new}")
