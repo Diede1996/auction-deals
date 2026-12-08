@@ -56,13 +56,18 @@ def lot(title, description=""):
     ("Microsoft Surface Pro 7", 2018),
     ("Microsoft Surface Pro 7+", 2021),
     ("Surface Laptop 3", 2019),
+    ("Dell Optiplex 3060 MFF Desktop (5x)", 2018),
+    ("Dell Optiplex 3070 MFF Desktop (4x)", 2019),
+    ("Dell Optiplex 3080 Desktop (5x)", 2020),
+    ("Dell OptiPlex 7090 SFF", 2021),
 ])
 def test_release_year(title, year):
     assert release_year(title)[0] == year
 
 
 @pytest.mark.parametrize("title", ["MacBook Pro", "Laptop HP", "iPhone SE 64GB", "iPad Pro 11 inch", "Samsung Galaxy",
-                                   "Laptop met Office 2016", "Lenovo ThinkPad T14 Gen 2"])
+                                   "Laptop met Office 2016", "Lenovo ThinkPad T14 Gen 2",
+                                   "Dell Optiplex 7010", "Dell Pro Slim/Optiplex Desktop (4x)"])
 def test_unknown_age_stays(title):
     year = release_year(title)
     assert year is None or year[0] >= 2020

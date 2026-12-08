@@ -80,6 +80,38 @@ def search_url(text: str) -> str:
 BUSINESS_TRAITS = {"ADMARKT_CONSOLE", "PROFILE", "CONTACT_SALES_REPRESENTATIVES", "ETALAGE"}
 
 
+# Refurbishers often post from an ordinary account that Marktplaats doesn't mark as a business (Diede, 8 Dec 2026:
+# 8 of 18 Optiplex 3060 listings were dealers). Their seller name or sales text gives them away.
+_DEALER_NAME = re.compile(
+    r"(?<![a-z0-9])(?:computers?|computerwinkel|pc ?(?:shop|store|magazijn|magnaat|fee|service)|shop|store|webshop|"
+    r"winkel|magazijn|groothandel|handel|handelsbedrijf|handelsonderneming|trading|vof|v ?o ?f|b ?v|bv|holding|"
+    r"electronics?|elektronica|hardware|refurb\w*|resale|rebuy\w*|remarkt|used products|outlet|it en meer|"
+    r"it ?(?:service|solutions|resale)|ict|services?|solutions|tech|techniek|deals?|dealstunter|kings?)(?![a-z0-9])"
+    r"| (?:nl|com|be|eu)$")  # "ReMarkt.nl" -> "remarkt nl"
+_DEALER_TEXT = re.compile(
+    r"staffelkorting|op voorraad|ruime voorraad|beperkte voorraad|direct leverbaar|welkom bij|wij bieden|bieden wij|"
+    r"onze (?:web)?(?:winkel|shop|website|showroom|klanten)|openingstijden|incl(?:\.|usief)? btw|btw[- ]?factuur|"
+    r"factuur met btw|\bbtw\b|a[- ]grade|b[- ]grade|refurbished|gereviseerd|zakelijke? (?:leasing|klanten)|"
+    r"\d+ ?(?:maanden|mnd|jaar|j) garantie|garantie \d+ ?(?:maanden|mnd|jaar)|(?:met|incl|inclusief) (?:\d+ ?)?(?:maanden |mnd |jaar |j )?garantie|"
+    r"(?<![a-z0-9])pc\d{3}[a-z]?(?![a-z0-9])|meerdere (?:stuks )?(?:beschikbaar|op voorraad|op lager)|\d+ (?:stuks )?(?:beschikbaar|op voorraad)|"
+    r"\d+ van \d+ beschikbaar|black friday|eindejaar-?deal|wegens succes verlengd|retourkansje|"
+    r"binnen \d+ werkdagen|kvk")  # text after normalize(): no punctuation, "[PC262]" -> "pc262" (a stock code)
+# a private seller's own warranty: "nog 1 jaar garantie", "geen garantie", "3 jaar garantie geregistreerd, tot 2027"
+_NOT_DEALER = re.compile(r"(?:geen|zonder|nog|fabrieks\w*) (?:\d+ ?)?(?:maanden |mnd |jaar |j )?(?:fabrieks)?garantie"
+                         r"|(?:met |incl |inclusief )?(?:\d+ ?(?:maanden |mnd |jaar |j ))?garantie "
+                         r"(?:tot|t m|geregistreerd|nog|loopt|via|bij|bewijs|aanwezig)")
+
+
+def looks_like_dealer(li: dict) -> bool:
+    """A shop that posts as a private seller: a shop-like seller name or shop sales text."""
+    name = normalize((li.get("sellerInformation") or {}).get("sellerName") or "")
+    if name and _DEALER_NAME.search(name):
+        return True
+    text = normalize(html.unescape(f"{li.get('title') or ''} {li.get('description') or ''}"))
+    text = _NOT_DEALER.sub(" ", text)  # "nog 1 jaar garantie", "geen garantie": a private seller
+    return bool(_DEALER_TEXT.search(text))
+
+
 def is_business(li: dict) -> bool:
     seller = li.get("sellerInformation") or {}
     if seller.get("showWebsiteUrl"):
@@ -88,7 +120,19 @@ def is_business(li: dict) -> bool:
         return True
     if str(li.get("itemId") or "").startswith("a"):
         return True  # "a1531206412": an Admarkt (business) ad; private ones are "m2455..."
-    return bool(BUSINESS_TRAITS & set(li.get("traits") or []))
+    if BUSINESS_TRAITS & set(li.get("traits") or []):
+        return True
+    return looks_like_dealer(li)
+
+
+def bulk_sellers(listings: list[dict], at_least: int = 3) -> set:
+    """Sellers with several listings of the same search: a stock, not someone selling their own."""
+    count: dict = {}
+    for li in listings:
+        sid = (li.get("sellerInformation") or {}).get("sellerId")
+        if sid:
+            count[sid] = count.get(sid, 0) + 1
+    return {sid for sid, n in count.items() if n >= at_least}
 
 
 def condition_of(li: dict) -> str:
@@ -108,6 +152,7 @@ def comparable_listings(listings: list[dict], rule: Rule, exclude: list[str]) ->
     targets = (re.escape(first) + "|" if first else "") + _FOR_BRAND
     made_for = re.compile(rf"(?<![a-z0-9])(?:voor|for)(?: de| het| apple)? (?:{targets})(?![a-z0-9])")
     out, seen = [], set()
+    bulk = bulk_sellers(listings)
     for li in listings:
         info = li.get("priceInfo") or {}
         if info.get("priceType") not in PRICED_TYPES or not info.get("priceCents"):
@@ -117,7 +162,7 @@ def comparable_listings(listings: list[dict], rule: Rule, exclude: list[str]) ->
         if not rule.matches(norm) or any(token_in(x, norm) for x in excl) or (made_for and made_for.search(norm)):
             continue
         cond = condition_of(li)  # Diede compares with "Gebruikt" and "Zo goed als nieuw"
-        if is_business(li) or cond == "refurbished" or (cond == "nieuw" and not rule.new_ok) \
+        if is_business(li) or (li.get("sellerInformation") or {}).get("sellerId") in bulk or cond == "refurbished" or (cond == "nieuw" and not rule.new_ok) \
                 or (cond in ("niet werkend", "defect") and not rule.parts_ok):
             continue  # only private sellers count (Diede, 8 Nov 2026): a refurbisher's price is not what she gets
         if (not rule.parts_ok and is_part_listing(title, battery_ok=bool(rule.model))) or (not rule.new_ok and says_new(norm)):
