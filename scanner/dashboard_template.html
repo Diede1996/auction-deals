@@ -550,6 +550,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       <select id="site" aria-label="Site"><option value="">All sites</option></select>
       <select id="sort" aria-label="Sort by">
         <option value="closing">Closing soonest</option>
+        <option value="claude">Claude's verdict (kopen first)</option>
         <option value="headroom">Most room to bid</option>
         <option value="return">Highest margin now</option>
         <option value="maxbid">Highest max bid</option>
@@ -1364,12 +1365,20 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       "return": function (a, b) { return (b.c.returnNow != null ? b.c.returnNow : -far) - (a.c.returnNow != null ? a.c.returnNow : -far); },
       maxbid: function (a, b) { return (b.c.maxBid || -1) - (a.c.maxBid || -1); },
       distance: function (a, b) { return (a.lot.trip ? a.lot.trip.km : far) - (b.lot.trip ? b.lot.trip.km : far); },
-      "new": function (a, b) { return String(b.lot.firstSeen || "").localeCompare(String(a.lot.firstSeen || "")); }
+      "new": function (a, b) { return String(b.lot.firstSeen || "").localeCompare(String(a.lot.firstSeen || "")); },
+      /* Claude's verdict: kopen, twijfel, not checked yet, te duur, niet; closing soonest within each (Diede, 9 Dec 2026) */
+      claude: function (a, b) { return verdictRank(a.lot) - verdictRank(b.lot) || closesAt(a.lot, far) - closesAt(b.lot, far); }
     }[ui.sort] || function () { return 0; };
+  }
+  var VERDICT_RANK = { kopen: 0, twijfel: 1, "te duur": 3, niet: 4 };
+  function verdictRank(lot) {
+    var adv = ADVICE[lot.key], v = adv && adv.verdict;
+    return v in VERDICT_RANK ? VERDICT_RANK[v] : 2;  /* no verdict yet: between twijfel and te duur */
   }
   function sortRows(rows) {
     var by = sortBy();
-    /* lots that are new since the last scan always come first */
+    /* lots that are new since the last scan always come first, except when sorting by Claude's verdict (kopen on top) */
+    if (ui.sort === "claude") return rows.sort(by);
     return rows.sort(function (a, b) { return (b.lot.isNew ? 1 : 0) - (a.lot.isNew ? 1 : 0) || by(a, b); });
   }
 
