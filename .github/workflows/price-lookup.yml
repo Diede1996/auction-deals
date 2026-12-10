@@ -27,7 +27,7 @@ jobs:
         if: startsWith(inputs.query, 'DIAG-BIDS')
         env:
           QUERY: ${{ inputs.query }}
-        run: python scripts/diag_bids.py ${QUERY#DIAG-BIDS}
+        run: PYTHONPATH=. python scripts/diag_bids.py ${QUERY#DIAG-BIDS}
       - name: Search Marktplaats
         if: "!startsWith(inputs.query, 'DIAG-BIDS')"
         env:
