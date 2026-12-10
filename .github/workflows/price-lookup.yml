@@ -23,7 +23,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: DIAG bids
+        if: startsWith(inputs.query, 'DIAG-BIDS')
+        env:
+          QUERY: ${{ inputs.query }}
+        run: python scripts/diag_bids.py ${QUERY#DIAG-BIDS}
       - name: Search Marktplaats
+        if: "!startsWith(inputs.query, 'DIAG-BIDS')"
         env:
           QUERY: ${{ inputs.query }}
         run: |
