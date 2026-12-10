@@ -47,9 +47,17 @@ def test_far_pickup_with_too_few_lots_is_left_out_but_favorites_stay():
     tonight = MORNING + timedelta(hours=12)
     lots = [lot("t:1", "One lot far away", tonight, place="Groningen", minutes=80)]
     advice = {"lots": {"t:1": kopen()}}
-    assert morning_mail.pick([], lots, advice, None, SETTINGS, CONFIG["driving"], MORNING) == []
+    driving = dict(CONFIG["driving"], trip_rules=[[30, 1], [90, 3], [120, 6]])  # 1.5 h only for 3+ lots
+    assert morning_mail.pick([], lots, advice, None, SETTINGS, driving, MORNING) == []
     fav = [{"key": "t:1", "title": "One lot far away", "url": lots[0]["url"]}]
-    assert len(morning_mail.pick(fav, lots, advice, None, SETTINGS, CONFIG["driving"], MORNING)) == 1
+    assert len(morning_mail.pick(fav, lots, advice, None, SETTINGS, driving, MORNING)) == 1
+
+
+def test_one_lot_up_to_an_hour_and_a_half_is_worth_the_drive():
+    """Diede (10 Dec 2026): any lot up to 1.5 hours one way is fine."""
+    tonight = MORNING + timedelta(hours=12)
+    lots = [lot("t:1", "One lot 80 min away", tonight, place="Groningen", minutes=80)]
+    assert len(morning_mail.pick([], lots, {"lots": {"t:1": kopen()}}, None, SETTINGS, CONFIG["driving"], MORNING)) == 1
 
 
 def test_hidden_lots_and_wine_are_left_out():

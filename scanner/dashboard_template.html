@@ -1678,7 +1678,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       var hid = perHidden[ui.item], far = hid.filter(function (r) { return r.c.far && !hidden[r.lot.key]; }).length;
       var over = hid.filter(isOver).length, swiped = hid.length - far - over;
       var rule = (DRIVING.tripRules || [])[0];
-      var why = far ? "too far away for your trip rules" + (rule ? " (beyond " + duration(rule[0]) + " you need " + ((DRIVING.tripRules[1] || [0, 2])[1]) + "+ lots worth collecting at one address)" : "") : "";
+      var why = far ? "too far away for your trip rules" + (!rule ? "" : DRIVING.tripRules.length === 1
+        ? " (further than " + duration(rule[0]) + " to drive)"
+        : " (beyond " + duration(rule[0]) + " you need " + ((DRIVING.tripRules[1] || [0, 2])[1]) + "+ lots worth collecting at one address)") : "";
       empty.append(hid.length + (hid.length === 1 ? " " + ui.item + " lot is" : " " + ui.item + " lots are") + " hidden: " +
         (far === hid.length ? why : [far ? far + " " + why : "", over ? over + " above your max bid or not profitable" : "",
           swiped ? swiped + " swiped away" : ""].filter(Boolean).join(", ")) + ". ",

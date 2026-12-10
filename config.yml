@@ -209,7 +209,8 @@ outside_watchlist:
   enabled: true
   min_resale: 300               # Claude's rough resale value of the whole lot, at least (EUR)
   max_bid: 1000                 # hide once the current bid is above this (EUR)
-  max_minutes: 120              # hide when the pickup is further than this (one way, minutes); unknown = shown
+  max_minutes: 90               # hide when the pickup is further than this (one way, minutes); unknown = shown
+                                # (90 since 10 Dec 2026: Diede, further than 1.5 hours is too far)
   confidence: [middel, hoog]    # how sure Claude must be ("laag" picks were mostly noise in the test)
   batch_size: 120               # titles per question
 marktplaats:
@@ -248,10 +249,10 @@ driving:
   # address on the same pickup day. Further than the last rule: transport (below), or never when that's off.
   # Lots that don't make it are hidden on the dashboard ("Show hidden" shows them) and left out of the
   # morning summary; favorites always show.
+  # Diede (10 Dec 2026): any lot up to 1.5 hours is fine (likes driving); further than 1.5 hours is too far.
+  # Was: 30 min for 1 lot, 1.5 h for 3+, 2 h for 6+.
   trip_rules:
-    - [30, 1]      # up to 30 min: worth it for a single lot
-    - [90, 3]      # up to 1.5 hours: at least 3 lots
-    - [120, 6]     # up to 2 hours: more than 5 lots
+    - [90, 1]      # up to 1.5 hours: worth it for a single lot
   # Pickup addresses at most this many km apart (straight line) on the same pickup day count as one drive
   # past all of them: their lots together count for the trip rules, and the morning summary lists the
   # drive under "One drive, several pickups". 0 = off.
