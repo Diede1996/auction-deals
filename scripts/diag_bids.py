@@ -1,32 +1,18 @@
-"""DIAG (10 Dec 2026): can the bot read the bids on Marktplaats listings from robots-allowed pages?
-Prints robots.txt rules, then for a few listing pages: whether bids appear in the page and in which form."""
+"""DIAG (10 Dec 2026): bids on Marktplaats listing pages (/v/..., allowed by robots.txt)."""
 import json, re, sys
 from scanner.http import Http
 
-urls = sys.argv[1:]
 http = Http(delay=5.0, jitter=2.0)
-robots = http.get("https://www.marktplaats.nl/robots.txt").text
-print("===== robots.txt (User-agent * part) =====")
-part, on = [], False
-for line in robots.splitlines():
-    l = line.strip()
-    if l.lower().startswith("user-agent:"):
-        on = l.split(":", 1)[1].strip() == "*"
-    elif on and l:
-        part.append(l)
-print("\n".join(part[:120]))
-for u in urls:
-    print(f"\n===== {u} =====")
+for u in sys.argv[1:]:
     try:
         t = http.get(u).text
     except Exception as e:
-        print("error", e); continue
-    print("length", len(t))
-    for kw in ["bids", "bidsInfo", "biddingInfo", "currentMinimumBid", "highestBid", "bod", "Biedingen", "isBiddingAllowed", "/bids"]:
-        idx = [m.start() for m in re.finditer(re.escape(kw), t)][:3]
-        for i in idx:
-            print(f"[{kw}] ...{t[max(0,i-150):i+250]!r}")
-    for m in re.finditer(r'"(/[a-z0-9/_-]*api[a-z0-9/_-]*)"', t):
-        pass
-    apis = sorted(set(re.findall(r'(/[A-Za-z0-9_\-/]*api/[A-Za-z0-9_\-/{}]*)', t)))
-    print("api paths in page:", apis[:40])
+        print("ERR", u, e); continue
+    m = re.search(r'"bidsInfo":(\{.*?\]\})', t)
+    p = re.search(r'"priceInfo":\{"priceCents":(\d+),"priceType":"(\w+)"', t)
+    acct = re.search(r'"SellerAccountType","scopeLevel":\d,"value":"(\w+)"', t)
+    bids = json.loads(m.group(1))["bids"] if m else None
+    top = max((b["value"] for b in bids), default=None) if bids else None
+    print(f"ROW ask={int(p.group(1))/100 if p else None} {p.group(2) if p else ''} acct={acct.group(1) if acct else None} "
+          f"nbids={len(bids) if bids is not None else 'NA'} top={top/100 if top else None} "
+          f"dates={[b['date'][:10] for b in bids] if bids else []} | {u.split('/')[-1]}")
