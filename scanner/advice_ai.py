@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote_plus, urlparse
 
 from . import advice, claude_check, private_repo
-from .identify import battery_kit, kit_compares, listing_kit
+from .identify import battery_kit, kit_compares, listing_kit, specs_compare, specs_from_text
 
 log = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ SYSTEM = """You check auction lots for a Dutch reseller who buys at auctions and
 You get one lot and numbered second-hand listings a bot found for it. Decide which listings are REALLY the same
 thing as the lot, so the reseller's price is right. Be strict, when in doubt leave a listing out:
 - exactly the same model and version: the type number must match (Kärcher BR 30/1 is not BR 35/12; K5 home model is
-  not an HD professional machine; Makita DHR243 is not DHR242), same storage/memory for laptops and phones, same
+  not an HD professional machine; Makita DHR243 is not DHR242), same storage/memory for laptops and phones (500 GB = 512 GB; 1 TB or 2 TB is NOT the same as 512 GB), same
   year or chip for Apple;
 - the whole device in working order: not only a battery, charger, case, attachment or part; not a set with other
   machines; not "defect" or "for parts";
@@ -107,6 +107,26 @@ def drop_wrong_kit(j: dict, lot: dict, listings: list[dict]) -> dict:
         what = "zonder accu" if kit == "bare" else "met accu"
         j["reason"] = (j.get("reason") or "").rstrip() + f" [Bot: kavel is {what}; advertenties met het andere " \
             f"pakket weggelaten, {len(keep)} over.]"
+    return j
+
+
+def drop_wrong_specs(j: dict, lot: dict, listings: list[dict]) -> dict:
+    """Claude kept a laptop listing with other memory or storage than the lot (16 GB / 512 GB lot, 1 TB listing):
+    drop it (Diede, 10 Dec 2026: MacBook Pro 16 M1 Pro 500 GB compared with 1 TB and 2 TB listings)."""
+    specs = specs_from_text(lot.get("title") or "", lot.get("item") or "", str(lot.get("description") or ""))
+    if not specs or not j.get("keep"):
+        return j
+    keep = [i for i in j["keep"] if not (isinstance(i, int) and 0 <= i < len(listings))
+            or specs_compare(specs, listings[i].get("title") or "", listings[i].get("desc") or "")]
+    if len(keep) < len(j["keep"]):
+        j["keep"] = keep
+        if len(keep) < 2 and j.get("verdict") == "kopen":
+            j["verdict"] = "twijfel"
+        what = " / ".join(x for x in (f"{specs[0]} GB" if specs[0] else None,
+                                      (f"{int(specs[1]) // 1024} TB" if int(specs[1]) >= 1024 else f"{specs[1]} GB")
+                                      if specs[1] else None) if x)
+        j["reason"] = (j.get("reason") or "").rstrip() + f" [Bot: kavel is {what}; advertenties met ander " \
+            f"geheugen of andere opslag weggelaten, {len(keep)} over.]"
     return j
 
 
@@ -216,6 +236,7 @@ def judge(root: Path, private: Path, now: datetime, client, http=None) -> dict:
         j = ask(client, prompt(lot, mp.get("listings") or [], mp.get("notShown") or 0))
         if j:
             j = drop_wrong_kit(j, lot, mp.get("listings") or [])
+            j = drop_wrong_specs(j, lot, mp.get("listings") or [])
             j["source"] = "marktplaats"
             judgments[entry["key"]] = j
     judgments = {k: j for k, j in judgments.items() if not j.get("sameAs") or j["sameAs"] in judgments}
@@ -241,6 +262,7 @@ def judge(root: Path, private: Path, now: datetime, client, http=None) -> dict:
         if not j:
             continue
         j = drop_wrong_kit(j, lot, found)
+        j = drop_wrong_specs(j, lot, found)
         keep = {i for i in j.get("keep") or [] if isinstance(i, int) and 0 <= i < len(found)}
         j["listings"] = [found[i] for i in sorted(keep)]
         j["keep"] = []

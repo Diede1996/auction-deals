@@ -15,7 +15,8 @@ from dataclasses import dataclass, field
 from urllib.parse import quote
 
 from .matching import printed_matter
-from .identify import BRANDS, MULTI_BRANDS, Rule, is_part_listing, kit_compares, listing_kit, quantity, says_new
+from .identify import (BRANDS, MULTI_BRANDS, Rule, is_part_listing, kit_compares, listing_kit, quantity, says_new,
+                       specs_compare)
 from .util import normalize, token_in
 
 log = logging.getLogger(__name__)
@@ -86,7 +87,8 @@ _DEALER_NAME = re.compile(
     r"(?<![a-z0-9])(?:computers?|computerwinkel|pc ?(?:shop|store|magazijn|magnaat|fee|service)|shop|store|webshop|"
     r"winkel|magazijn|groothandel|handel|handelsbedrijf|handelsonderneming|trading|vof|v ?o ?f|b ?v|bv|holding|"
     r"electronics?|elektronica|hardware|refurb\w*|resale|rebuy\w*|remarkt|used products|outlet|it en meer|"
-    r"it ?(?:service|solutions|resale)|ict|services?|solutions|tech|techniek|deals?|dealstunter|kings?)(?![a-z0-9])"
+    r"it ?(?:service|solutions|resale)|ict|services?|solutions|tech|techniek|deals?|dealstunter|kings?|macs|"
+    r"[a-z]+handel|[a-z]{3,}pc)(?![a-z0-9])"
     r"| (?:nl|com|be|eu)$")  # "ReMarkt.nl" -> "remarkt nl"
 _DEALER_TEXT = re.compile(
     r"staffelkorting|op voorraad|ruime voorraad|beperkte voorraad|direct leverbaar|welkom bij|wij bieden|bieden wij|"
@@ -171,6 +173,8 @@ def comparable_listings(listings: list[dict], rule: Rule, exclude: list[str]) ->
             continue  # a book or manual about it ("Fotograferen met de Nikon D7000")
         if rule.kit and not kit_compares(rule.kit, listing_kit(title, li.get("description") or "")):
             continue  # "zonder accu" lot vs a listing with batteries, or the other way round
+        if rule.specs and not specs_compare(rule.specs, title, html.unescape(li.get("description") or "")):
+            continue  # a 16 GB / 512 GB laptop vs a listing with 1 TB or 32 GB
         vip = li.get("vipUrl") or ""
         site = li.get("_site") or "marktplaats"
         key = (li.get("itemId") or vip, title, info.get("priceCents"))

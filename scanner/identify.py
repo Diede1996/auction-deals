@@ -134,6 +134,7 @@ class Rule:
     parts_ok: bool = False  # the lot is a battery, charger or keyboard itself: such listings count
     new_ok: bool = False  # the lot is new itself: new (shop) listings count
     kit: str | None = None  # cordless tool: "bare" (zonder accu) or "battery" (met accu); see battery_kit()
+    specs: tuple | None = None  # a laptop's (memory GB, storage GB): listings that name other ones don't count
 
     def matches(self, title_norm: str) -> bool:
         if self.gen_norm:
@@ -884,8 +885,9 @@ def plan_for(item: WatchItem, lot: Lot, extra_words: int = 3) -> SearchPlan | No
         others = tuple(w for b, words in _PRODUCT_LINES.items() if b in toks for w in words if w not in toks
                        and not (w == "one" and "play" in toks))  # "Play One" is the Play:1
         kit = battery_kit(lot.title, item.name) or battery_kit(getattr(lot, "description", "") or "", item.name)
+        specs = lot_specs(lot, item)
         for rule in plan.rules:
-            rule.parts_ok, rule.new_ok, rule.kit = parts_ok, new_ok, kit
+            rule.parts_ok, rule.new_ok, rule.kit, rule.specs = parts_ok, new_ok, kit, specs
             if others:  # "Sonos One": no "Play One", "One SL" or "2x One + Sub" bundle
                 rule.without = tuple(dict.fromkeys(tuple(rule.without) + others))
     return plan
@@ -958,6 +960,67 @@ def ram_gb(text_norm: str) -> str | None:
         return str(said[0])
     rest = [v for v, kind in values if kind == "" and v in _RAM_SIZES]
     return str(rest[0]) if rest else None
+
+
+# Laptops and Macs: a listing that names other memory or storage than the lot is another machine (Diede, 10 Dec
+# 2026: a MacBook Pro 16 M1 Pro 16 GB / 500 GB was compared with 1 TB and 2 TB listings). "500 GB" and "512 GB" are
+# the same disk, so storage is rounded to the size it is sold as; 1 TB = 1024 GB.
+_DISK_SIZES = (128, 256, 512, 1024, 2048, 4096, 8192)
+_TB_RE = re.compile(r"(?<![0-9])([1248]) ?tb(?![a-z0-9])")
+
+
+def _disk_size(gb: int) -> int | None:
+    for size in _DISK_SIZES:
+        if size * 0.9 <= gb <= size * 1.05:
+            return size
+    return None
+
+
+def laptop_specs(text_norm: str) -> tuple[str | None, str | None]:
+    """("16", "512") for "16 GB RAM, 500 GB NVMe", ("16", "2048") for "16GB 2TB", (None, None) when it says nothing.
+    A side is None when the text names two different values ("8GB / 16GB")."""
+    rams, disks = set(), set()
+    for v, kind in _gb_values(text_norm):
+        if kind in ("ram", "mem") and v in _RAM_SIZES:
+            rams.add(v)
+        elif kind == "disk" or (kind == "" and v >= 120):
+            size = _disk_size(v)
+            if size:
+                disks.add(size)
+        elif kind == "" and v in _RAM_SIZES:
+            rams.add(v)
+    for m in _TB_RE.finditer(text_norm):
+        disks.add(int(m.group(1)) * 1024)
+    return (str(rams.pop()) if len(rams) == 1 else None), (str(disks.pop()) if len(disks) == 1 else None)
+
+
+def lot_specs(lot: Lot, item: WatchItem | None = None) -> tuple | None:
+    """The lot's (memory, storage) for a laptop or Mac, from its title or else its own description; None otherwise."""
+    from .condition import lot_text
+    kinds = f"{normalize(matched_keyword(item, lot.title))} {normalize(item.name)}" if item else ""
+    return specs_from_text(lot.title, kinds, lot_text(getattr(lot, "description", "") or "", 300))
+
+
+def specs_from_text(title: str, kinds: str = "", desc: str = "") -> tuple | None:
+    """specs for a lot given as text (the advice step has the lot as a dict)."""
+    if not _RAM_KIND.search(normalize(f"{kinds} {title}")):
+        return None
+    ram, disk = laptop_specs(normalize(title))
+    if not (ram and disk) and desc:
+        r2, d2 = laptop_specs(normalize(desc[:300]))
+        ram, disk = ram or r2, disk or d2
+    return (ram, disk) if ram or disk else None
+
+
+def specs_compare(lot: tuple | None, title: str, desc: str = "") -> bool:
+    """False when the listing names other memory or storage than the lot (in its title, or else its description)."""
+    if not lot:
+        return True
+    ram, disk = laptop_specs(normalize(title))
+    if desc and not (ram and disk):
+        r2, d2 = laptop_specs(normalize(desc))
+        ram, disk = ram or r2, disk or d2
+    return not ((lot[0] and ram and ram != lot[0]) or (lot[1] and disk and disk != lot[1]))
 
 
 def lot_options(lot: Lot, item: WatchItem | None = None) -> tuple[str, ...]:

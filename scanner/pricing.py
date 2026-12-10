@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 
 # Bump when what counts as a comparable listing changes: saved prices from older rules are checked again
 # (and still shown as a fallback until they are).
-RULES_VERSION = 10
+RULES_VERSION = 11
 
 
 def result_kind(plan: SearchPlan, rule_groups: list) -> str:
@@ -133,7 +133,9 @@ class PriceFinder:
     def for_plan(self, item: WatchItem, plan: SearchPlan, lookup: bool = True, prefix: str = "") -> PriceEstimate | None:
         """The price for a ready search plan (also one Claude made: prefix "ai", kept apart in the saved prices)."""
         kit = next((r.kit for r in plan.rules if r.kit), None)  # bare and with-battery lots: separate prices
-        key = marktplaats.cache_key(f"{prefix}{plan.kind}{':' + kit if kit else ''}:{plan.searches[0]}", item.exclude)
+        specs = next((r.specs for r in plan.rules if r.specs), None)  # 16 GB / 512 GB vs 16 GB / 1 TB: separate
+        tag = (":" + kit if kit else "") + (":" + "/".join(x or "" for x in specs) if specs else "")
+        key = marktplaats.cache_key(f"{prefix}{plan.kind}{tag}:{plan.searches[0]}", item.exclude)
         entry = self.cache.get(key)
         days = self.cache_days if entry and entry.get("est") else self.unpriced_days
         if entry and self._age(entry) <= timedelta(days=days) and entry.get("v") == RULES_VERSION \

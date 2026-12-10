@@ -232,6 +232,16 @@ def price_from(lot: dict, judgment: dict) -> tuple[float | None, int, int]:
     return (round(statistics.median(prices), 2) if prices else None), len(prices), len(shown) + len(rest)
 
 
+def kept_urls(lot: dict, judgment: dict) -> list[str] | None:
+    """The links of the Marktplaats listings Claude counted, so the dashboard lists those and not all the bot found
+    (Diede, 10 Dec 2026). None for a price from Claude's own lookup (no bot listings)."""
+    if judgment.get("listings"):
+        return None
+    shown = (lot.get("mp") or {}).get("listings") or []
+    keep = {int(i) for i in judgment.get("keep") or [] if str(i).lstrip("-").isdigit()}
+    return [li.get("url") for i, li in enumerate(shown) if i in keep and li.get("url")]
+
+
 def label(verdict: str | None, room: bool | None, price: float | None) -> str:
     v = (verdict or "").lower()
     if v.startswith("niet"):
@@ -279,6 +289,7 @@ def apply(root: Path, private: Path, judgments: dict, now: datetime, daily: bool
             "confidence": j.get("confidence"), "model": j.get("model"),
             "reason": str(j.get("reason") or "")[:400], "risks": str(j.get("risks") or "")[:300],
             "price": price, "used": used, "seen": seen, "botPrice": (lot.get("mp") or {}).get("median"),
+            "kept": kept_urls(lot, j),
             "botMaxBid": lot.get("maxBid"), "maxBid": mx, "nextBid": nb,
             "asOf": (lot.get("mp") or {}).get("asOf"), "closes": lot.get("closes") or (
                 lot["closesDay"] + "T22:59:00+00:00" if lot.get("closesDay") else None),

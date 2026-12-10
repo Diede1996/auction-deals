@@ -1130,8 +1130,28 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     return chart;
   }
 
+  /* the listings Claude counted for this lot (advice "kept": their links), or null when Claude didn't pick */
+  function keptByClaude(lot) {
+    var a = ADVICE[lot.key];
+    if (!a || !Array.isArray(a.kept) || a.source !== "marktplaats") return null;
+    var urls = {};
+    a.kept.forEach(function (u) { urls[u] = 1; });
+    var all = (lot.mp && lot.mp.listings) || [];
+    return { kept: all.filter(function (l) { return urls[l.url]; }), dropped: all.filter(function (l) { return !urls[l.url]; }) };
+  }
+
   function spreadPanel(lot, c) {
     var mp = lot.mp, prices = mp.prices.slice().sort(function (a, b) { return a - b; });
+    var claude = keptByClaude(lot), adv = ADVICE[lot.key];
+    if (claude && adv && adv.price != null) {
+      /* Claude's pick: the chart and list show only the listings it counted (plus the dearer ones the bot didn't list,
+         when Claude counted those too), not the 1 TB or shop listings it left out */
+      var extra = adv.used - claude.kept.length;
+      var unseen = (mp.prices || []).slice().sort(function (a, b) { return a - b; }).slice((mp.listings || []).length);
+      prices = claude.kept.map(function (l) { return l.price; }).concat(extra > 0 ? unseen.slice(0, extra) : []).sort(function (a, b) { return a - b; });
+      mp = Object.assign({}, mp, { median: adv.price, low: prices[Math.floor((prices.length - 1) / 4)], high: prices[Math.ceil((prices.length - 1) * 3 / 4)] });
+    }
+    if (!prices.length) prices = mp.prices.slice().sort(function (a, b) { return a - b; });
     var sale = c.resale != null ? c.resale + (DATA.settings.selling_costs || 0) : null;
     var tip = el("div", { "class": "tip", role: "tooltip" }); tip.hidden = true;
     var mpUrl = safeUrl(mp.url);
@@ -1142,7 +1162,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       el("button", { type: "button", "class": "btn-link close", text: "Close", onclick: function () { delete openSpread[lot.key]; render(); } }));
 
     var chartCol = el("div", null,
-      el("p", { "class": "spread-stats num", text: prices.length + " comparable listings" +
+      el("p", { "class": "spread-stats num", text: prices.length + (claude ? " listings Claude counted" : " comparable listings") +
         (mp.be ? " (" + mp.be + " on 2dehands.be)" : "") + " · median " + money(mp.median) +
         " · middle half " + money(mp.low) + "–" + money(mp.high) + " · cheapest " + money(prices[0]) +
         (mp.asOf ? " · checked " + shortDate(new Date(mp.asOf)) : "") }));
@@ -1166,9 +1186,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     }
 
     var listCol = el("div", null);
-    var rows = (mp.listings || []);
+    var rows = claude ? claude.kept : (mp.listings || []);
     if (rows.length) {
-      var table = el("table", { "class": "listings" }, el("caption", { text: "Cheapest listings" }));
+      var table = el("table", { "class": "listings" }, el("caption", { text: claude ? "Listings Claude counted" : "Cheapest listings" }));
       var body = el("tbody");
       var limit = openSpread[lot.key] === "all" ? rows.length : 8;
       rows.slice(0, limit).forEach(function (l) {
@@ -1186,6 +1206,17 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
           onclick: function () { openSpread[lot.key] = "all"; render(); } }));
       }
       if (sale != null) listCol.append(el("p", { "class": "small", text: "▼ asks less than you expect to sell for" }));
+    }
+    if (claude && claude.dropped.length) {
+      /* what Claude left out (other storage, a shop, another model), folded away for a spot-check */
+      var out = el("details", { "class": "small" }, el("summary", { text: "Left out by Claude (" + claude.dropped.length + ")" }));
+      var ot = el("table", { "class": "listings" }), ob = el("tbody");
+      claude.dropped.forEach(function (l) {
+        var u = safeUrl(l.url);
+        ob.append(el("tr", null, el("td", { "class": "price", text: money(l.price) }),
+          el("td", null, u ? el("a", { href: u, target: "_blank", rel: "noopener", text: l.title }) : l.title)));
+      });
+      ot.append(ob); out.append(ot); listCol.append(out);
     }
     return el("div", { "class": "spread", role: "region", "aria-label": "Price spread for " + lot.title },
       head, el("div", { "class": "spread-body" }, chartCol, listCol), tip);
