@@ -738,6 +738,11 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
                 isTransport(lot) && Math.max(market ? market * S.factor / 100 : 0, lot._value || 0) >= TRANSPORT_MIN);
     if (market) {
       resale = market * S.factor / 100 - (DATA.settings.selling_costs || 0);
+      /* bids on the listings Claude counted (scanner/bids.py, Diede 10 Dec 2026): the sale is the lower of the two */
+      if (source === "claude" && adv && adv.bidPrice != null) {
+        var byBids = adv.bidPrice * Math.max(1, lot.units || 1) - (DATA.settings.selling_costs || 0);
+        if (byBids < resale) { resale = byBids; var fromBids = true; }
+      }
       caps.push(resale / (1 + Math.max(0, minMargin) / 100));
       var minProfit = lot.itemMinProfit != null ? lot.itemMinProfit : MIN_PROFIT;
       var floor = Math.max(minProfit * Math.max(1, lot.units || 1), DATA.settings.min_lot_profit || 0);  /* min_lot_profit: per lot */
@@ -747,7 +752,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var out = { market: market, source: source, costNow: costNow, resale: resale, trip: trip,
                 profitNow: resale != null ? resale - costNow : null,
                 returnNow: resale != null && costNow > 0 ? (resale - costNow) / costNow : null,
-                maxBid: null, status: "noprice", headroom: -Infinity };
+                maxBid: null, status: "noprice", headroom: -Infinity, fromBids: !!fromBids };
     if (claudeNo || unchecked) { out.status = "never"; out.claudeNo = claudeNo; out.unchecked = unchecked; return out; }
     if (adv && adv.source) out.claudeSource = adv.source;
     /* Claude doubts it (type unknown, mixed lot, few comparisons): left out of the list like a "no" (Diede, 23 Nov 2026:
@@ -1142,7 +1147,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
 
   function spreadPanel(lot, c) {
     var mp = lot.mp, prices = mp.prices.slice().sort(function (a, b) { return a - b; });
-    var claude = keptByClaude(lot), adv = ADVICE[lot.key];
+    var claude = keptByClaude(lot), adv = ADVICE[lot.key], bidOn = {};
+    ((adv && adv.bids) || []).forEach(function (b) { if (b.top) bidOn[b.url] = b.top; });
     if (claude && adv && adv.price != null) {
       /* Claude's pick: the chart and list show only the listings it counted (plus the dearer ones the bot didn't list,
          when Claude counted those too), not the 1 TB or shop listings it left out */
@@ -1195,7 +1201,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         var u = safeUrl(l.url);
         body.append(el("tr", { "class": sale != null && l.price < sale ? "below" : null },
           el("td", { "class": "price", text: money(l.price), title: l.of ? l.of + " for " + money(l.total) : null }),
-          el("td", { "class": "kind", text: (l.kind === "bid" ? "bieden vanaf" : "vraagprijs") + (l.of ? " · each of " + l.of : "") +
+          el("td", { "class": "kind", text: (l.kind === "bid" ? "bieden vanaf" : "vraagprijs") + (bidOn[l.url] ? " · hoogste bod " + money(bidOn[l.url]) : "") + (l.of ? " · each of " + l.of : "") +
             (l.site === "2dehands" ? " · 2dehands" : "") }),
           el("td", null, u ? el("a", { href: u, target: "_blank", rel: "noopener", text: l.title }) : l.title)));
       });
@@ -1271,6 +1277,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     else if (a.botPrice != null) nums.push("bot zei " + money(a.botPrice) + ", te weinig echte vergelijkingen");
     /* the max bid as this page works it out now (your drive split over the lots you collect there), not the stored one */
     var mb = c && c.source === "claude" && c.maxBid != null ? c.maxBid : a.maxBid;
+    if (a.bidPrice != null) nums.push("biedingen: " + (a.bids || []).filter(function (b) { return b.top; }).map(function (b) { return money(b.top); }).join(", ") +
+      " → verkoop ± " + money(a.bidPrice) + (c && c.fromBids ? " (telt)" : " (hoger dan vraagprijzen × " + S.factor + "%, telt niet)"));
+    else if (a.bidsRead) nums.push("geen recente biedingen op " + a.bidsRead + " advertenties");
     if (mb != null) nums.push("max bod " + money(mb));
     return el("div", { "class": "advice", title: "Claude checked which Marktplaats listings really compare" + (a.judgedAt ? " on " + new Date(a.judgedAt).toLocaleDateString("nl-NL") : "") },
       el("span", { "class": "lbl " + String(a.label || "").replace(/\s+/g, "-"), text: ADVICE_LABEL[a.label] || ("Claude: " + a.label) }),

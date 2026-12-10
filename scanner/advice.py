@@ -173,11 +173,13 @@ def _margin(lot: dict, settings: dict, sale_each: float | None, sale_total: floa
     return float(settings.get("min_margin", 0.25))
 
 
-def _caps(lot: dict, settings: dict, market: float) -> float | None:
+def _caps(lot: dict, settings: dict, market: float, bid_each: float | None = None) -> float | None:
     units = max(1, int(lot.get("units") or 1))
     factor = float(settings.get("resale_factor", 0.75))
-    resale = market * factor - float(settings.get("selling_costs") or 0)
-    margin = _margin(lot, settings, market / units * factor, market * factor)
+    # bids on the comparable listings (bids.py): the expected sale is the lower of the two, never higher
+    sale = min(market * factor, bid_each * units) if bid_each else market * factor
+    resale = sale - float(settings.get("selling_costs") or 0)
+    margin = _margin(lot, settings, sale / units, sale)
     caps = [resale / (1 + max(0.0, margin))]
     min_profit = lot.get("itemMinProfit")
     min_profit = float(min_profit if min_profit is not None else settings.get("min_profit") or 0)
@@ -205,9 +207,9 @@ def trip_share(lot: dict, settings: dict) -> float:
     return float((lot.get("trip") or {}).get("cost") or 0)
 
 
-def max_bid(lot: dict, settings: dict, market: float) -> int:
+def max_bid(lot: dict, settings: dict, market: float, bid_each: float | None = None) -> int:
     premium, vat, fixed = _rates(lot)
-    cap = _caps(lot, settings, market)
+    cap = _caps(lot, settings, market, bid_each)
     if cap is None:
         return 0
     return max(0, math.floor(((cap - trip_share(lot, settings)) / (1 + vat) - fixed) / (1 + premium)))
@@ -268,7 +270,7 @@ def apply(root: Path, private: Path, judgments: dict, now: datetime, daily: bool
             continue
         if lot and a.get("price") is not None:
             units = max(1, int(lot.get("units") or 1))
-            a["maxBid"] = max_bid(lot, settings, a["price"] * units)
+            a["maxBid"] = max_bid(lot, settings, a["price"] * units, a.get("bidPrice"))
             nb = next_bid(lot)
             a["nextBid"] = nb
             a["label"] = label(a.get("verdict"), None if nb is None else nb <= a["maxBid"], a["price"])
@@ -294,8 +296,14 @@ def apply(root: Path, private: Path, judgments: dict, now: datetime, daily: bool
             "asOf": (lot.get("mp") or {}).get("asOf"), "closes": lot.get("closes") or (
                 lot["closesDay"] + "T22:59:00+00:00" if lot.get("closesDay") else None),
             "judgedAt": now.isoformat(), "title": lot.get("title"),
+            **{f: old[key][f] for f in ("bids", "bidsRead", "bidsAt", "bidsFor", "bidPrice")
+               if key in old and f in old[key] and old[key].get("bidsFor") == kept_urls(lot, j)},
             "source": j.get("source") or ("lookup" if j.get("listings") else "marktplaats"),
         }
+        if out[key].get("bidPrice") and price is not None:  # bids read earlier on the same listings
+            mx = max_bid(lot, settings, price * units, out[key]["bidPrice"])
+            out[key]["maxBid"] = mx
+            out[key]["label"] = label(j.get("verdict"), None if nb is None else nb <= mx, price)
     # daily: the bot checks every promising lot each day (advice_ai.py), so the dashboard lists only checked lots
     result = {"generated": now.isoformat(), "daily": bool(advice.get("daily")) if daily is None else daily, "lots": out}
     (private / "data").mkdir(parents=True, exist_ok=True)

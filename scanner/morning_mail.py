@@ -45,7 +45,7 @@ def _claude(lot: dict, a: dict | None, settings: dict) -> tuple[str | None, floa
     if not a or a.get("price") is None or str(a.get("verdict") or "").lower().startswith("niet"):
         return None, None
     units = max(1, int(lot.get("units") or 1))
-    mx = adv_mod.max_bid(lot, settings, float(a["price"]) * units)
+    mx = adv_mod.max_bid(lot, settings, float(a["price"]) * units, a.get("bidPrice"))
     nb = adv_mod.next_bid(lot)
     if mx <= 0 or nb is None or nb > mx:
         return None, mx

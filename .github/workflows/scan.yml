@@ -90,7 +90,7 @@ jobs:
         # 2dehands listings really compare) and saves the advice to the private repository (scanner/advice_ai.py)
         if: always()
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 40
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$PRIVATE_REPO_TOKEN" ]; then echo "no API key: skipped"; exit 0; fi
           git clone -q --depth 1 "https://x-access-token:${PRIVATE_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/auction-private" ../auction-private

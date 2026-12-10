@@ -272,6 +272,50 @@ def judge(root: Path, private: Path, now: datetime, client, http=None) -> dict:
     return judgments
 
 
+def add_bids(root: Path, private: Path, result: dict, now: datetime, http=None) -> int:
+    """Read the bids on the listings Claude counted for the lots it would buy (bids.py) and lower their max bid when
+    the bids say the sale will be lower. Lots closing soonest first; bids read in the last days are reused.
+    Returns the number of listing pages read."""
+    from . import bids as bids_mod
+    from .http import BlockedError
+    data, lots = advice.all_lots(root, private)
+    settings = data.get("settings") or {}
+    by_key = {lot.get("key"): lot for lot in lots}
+    todo = [(k, a) for k, a in (result.get("lots") or {}).items()
+            if a.get("label") in ("kopen", "twijfel") and a.get("price") is not None and a.get("kept")
+            and k in by_key and (not a.get("closes") or datetime.fromisoformat(a["closes"]) > now)]
+    todo.sort(key=lambda x: x[1].get("closes") or "9999")
+    if http is None:
+        from .http import Http
+        http = Http(delay=5.0, jitter=3.0)
+    pages = 0
+    for key, a in todo:
+        lot = by_key[key]
+        fresh = a.get("bidsAt") and now - datetime.fromisoformat(a["bidsAt"]) < timedelta(days=bids_mod.REFRESH_DAYS) \
+            and a.get("bidsFor") == a.get("kept")
+        if not fresh:
+            if pages >= bids_mod.PER_RUN:
+                continue
+            by_url = {li.get("url"): li for li in (lot.get("mp") or {}).get("listings") or []}
+            urls = sorted(a["kept"], key=lambda u: (by_url.get(u, {}).get("kind") != "bid", by_url.get(u, {}).get("price") or 0))
+            urls = urls[:min(bids_mod.PER_LOT, bids_mod.PER_RUN - pages)]
+            try:
+                rows = bids_mod.read(http, urls, now)
+            except BlockedError as e:
+                log.warning("advice: Marktplaats blocked the bid check: %s", e)
+                break
+            pages += len(urls)
+            a["bids"] = [{"url": r["url"], "top": r["top"], "n": r["n"]} for r in rows if r["n"]]
+            a["bidsRead"] = len(rows)
+            a["bidsAt"], a["bidsFor"] = now.isoformat(), a.get("kept")
+            a["bidPrice"] = bids_mod.bid_price(rows)
+        units = max(1, int(lot.get("units") or 1))
+        a["maxBid"] = advice.max_bid(lot, settings, a["price"] * units, a.get("bidPrice"))
+        nb = advice.next_bid(lot)
+        a["label"] = advice.label(a.get("verdict"), None if nb is None else nb <= a["maxBid"], a["price"])
+    return pages
+
+
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     ap = argparse.ArgumentParser()
@@ -292,6 +336,12 @@ def main(argv=None) -> int:
     started = time.time()
     judgments = judge(root, private, now, client)
     res = advice.apply(root, private, judgments, now, daily=True)
+    try:
+        pages = add_bids(root, private, res, now)
+        print(f"Marktplaats bids: read {pages} listing pages; "
+              f"{sum(1 for x in res['lots'].values() if x.get('bidPrice'))} lots have a bid price")
+    except Exception as e:  # the bids are extra: the advice is saved without them
+        log.warning("advice: bid check failed: %s", e)
     counts: dict[str, int] = {}
     for x in res["lots"].values():
         counts[x["label"]] = counts.get(x["label"], 0) + 1
