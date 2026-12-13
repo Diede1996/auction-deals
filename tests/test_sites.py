@@ -253,9 +253,43 @@ def test_troostwijk_only_this_weeks_auctions_and_fresh_bids():
     c.now = NOW + timedelta(days=2)
     assert len(troostwijk.fetch_lots(c, session)) == 1
     session.asked.clear()
-    c.now = NOW + timedelta(days=3)  # the next day: read again for the current bids
+    c.now = NOW + timedelta(days=3)  # the next day, still days before closing: the earlier read is kept
+    assert len(troostwijk.fetch_lots(c, session)) == 1
+    assert session.asked == ["/nl/auctions"]
+    c.now = NOW + timedelta(days=7, hours=12)  # closing day: read again for the current bids
     troostwijk.fetch_lots(c, session)
     assert "/nl/a/faillissement-fulfilment-magazijn-A1-50096" in session.asked
+
+
+def test_troostwijk_new_auctions_before_bid_refresh():
+    """Diede (11 Dec 2026): auctions not read yet come before reading known ones again, so lots show days ahead."""
+    from datetime import timedelta
+    session = FakeSession(TW_PAGES)
+    c = ctx(FakeHttp([]), search_terms=["thinkpad"],
+            settings={"countries": ["nl"], "delay_seconds": 0, "window_days": 14})
+    troostwijk.fetch_lots(c, session)
+    fulfilment = "/nl/a/faillissement-fulfilment-magazijn-A1-50096"
+    virtulan = "/nl/a/audiovisueel-en-horeca-materiaal-wegens-faillissement-virtulan-bv-A1-49861"
+    assert fulfilment in session.asked and virtulan in session.asked
+    # a week later the fulfilment auction closes today; with only 1 page for it besides the list, the refresh
+    # budget (0 here) keeps it from eating the pages: nothing is read again
+    session.asked.clear()
+    c.now = NOW + timedelta(days=7, hours=12)
+    c.settings["refresh_max_pages"] = 0
+    assert [l.lot_id for l in troostwijk.fetch_lots(c, session)] == ["A1-50096-100091"]
+    assert session.asked == ["/nl/auctions"]
+
+
+def test_troostwijk_shows_earlier_reads_when_the_list_is_refused():
+    session = FakeSession(TW_PAGES)
+    c = ctx(FakeHttp([]), search_terms=["thinkpad"], settings={"countries": ["nl"], "delay_seconds": 0,
+                                                                "window_days": 10})
+    assert len(troostwijk.fetch_lots(c, session)) == 1
+    refused = FakeSession({"/nl/auctions": (403, "Forbidden")})
+    lots = troostwijk.fetch_lots(c, refused)
+    assert [l.lot_id for l in lots] == ["A1-50096-100091"]
+    assert lots[0].auction_title == "Faillissement fulfilment magazijn" and lots[0].location == "Purmerend"
+    assert refused.asked == ["/nl/auctions"] and c.cache["refused"]
 
 
 def test_troostwijk_keeps_what_it_read_when_refused_halfway():

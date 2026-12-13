@@ -115,12 +115,14 @@ def candidates(data: dict, lots: list[dict], advice: dict, now: datetime,
         if mp.get("listings"):
             if prev and prev.get("asOf") == mp.get("asOf"):
                 continue  # judged before on the same listings: apply() reuses it with today's bid
-            priced.append((not fav, closes, lot))
+            # Diede (11 Dec 2026): lots Claude never judged before ones judged on older listings, so new lots
+            # are judged (and shown) the day they're found instead of only once they close soonest
+            priced.append((not fav, prev is not None, closes, lot))
         elif fav and (not prev or prev.get("price") is None):  # again while a favorite still has no price
             unpriced.append((closes, lot))
-    priced.sort(key=lambda t: (t[0], t[1]))
+    priced.sort(key=lambda t: t[:3])
     unpriced.sort(key=lambda t: t[0])
-    return [t[2] for t in priced[:max_judge]], [t[1] for t in unpriced[:MAX_UNPRICED]]
+    return [t[3] for t in priced[:max_judge]], [t[1] for t in unpriced[:MAX_UNPRICED]]
 
 
 def _brief(lot: dict) -> dict:

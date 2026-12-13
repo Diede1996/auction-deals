@@ -55,3 +55,15 @@ def test_apply_writes_advice_and_copies_same_as(tmp_path):
 
 def test_nothing_kept_means_no_price():
     assert advice.price_from(lot(), {"keep": []})[0] is None
+
+
+def test_new_lots_are_judged_before_old_ones_again():
+    """Diede (11 Dec 2026): lots never judged come first, even when an earlier-judged lot closes sooner."""
+    now = datetime(2026, 11, 10, 8, 0, tzinfo=timezone.utc)
+    old = lot(key="s:old", maxBid=100.0, closes="2026-11-10T18:00:00+00:00")
+    new = lot(key="s:new", maxBid=100.0, closes="2026-11-15T18:00:00+00:00", mp={**lot()["mp"], "asOf": "y"})
+    judged = {"lots": {"s:old": {"asOf": "older listings"}}}
+    picked, _ = advice.candidates({}, [old, new], judged, now, max_judge=1)
+    assert [l["key"] for l in picked] == ["s:new"]
+    picked, _ = advice.candidates({}, [old, new], judged, now, max_judge=5)
+    assert [l["key"] for l in picked] == ["s:new", "s:old"]

@@ -26,7 +26,8 @@ from .identify import battery_kit, kit_compares, listing_kit, specs_compare, spe
 log = logging.getLogger(__name__)
 
 MODEL = claude_check.MODEL
-MAX_JUDGE = 150  # lots per day; ones judged before on the same listings are skipped, so a normal day has far fewer
+MAX_JUDGE = 300  # lots per day; ones judged before on the same listings are skipped, so a normal day has far fewer
+                 # (300 since 11 Dec 2026, Diede: on 10 Dec 150 left 297 lots unjudged, and unjudged lots never show)
 MAX_2DEHANDS = 30  # 2dehands searches per day for lots Marktplaats couldn't price
 
 SYSTEM = """You check auction lots for a Dutch reseller who buys at auctions and resells on Marktplaats/2dehands.

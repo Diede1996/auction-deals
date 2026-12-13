@@ -10,8 +10,9 @@ So this reader:
    (from their pickup places): all of them with `all_auctions: true`, else those that pass the same auction
    filter as the other sites.
 2. Of the auctions that close within `window_days` (7: this week's), reads their own pages (/nl/a/<slug>?page=N,
-   48 lots a page) every scan for the current bids, and keeps the lots whose title contains a watchlist phrase;
-   at most `max_pages` pages a run, the auctions closing soonest first.
+   48 lots a page) once, and keeps the lots whose title contains a watchlist phrase; on their closing day the
+   auctions with watchlist lots are read again for the current bids. At most `max_pages` pages a run (see
+   fetch_lots for the order).
 It identifies itself honestly as a bot, waits a few seconds between pages and stops at the first refusal.
 Never the search page.
 """
@@ -195,11 +196,22 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
     phrases = [normalize(t) for t in ctx.search_terms if normalize(t)]
     window = float(s.get("window_days", 7))
     reread = float(s.get("reread_hours", 20))
+    refresh_within = float(s.get("refresh_hours_before_close", 24))
+    refresh_pages = int(s.get("refresh_max_pages", 40))
     cache = ctx.cache.setdefault("auctions", {})  # displayId -> {read: iso, lots: [records of watchlist lots]}
     now = ctx.now
 
     auctions = []
-    listed = list_auctions(reader, int(s.get("list_pages", 15)))
+    try:
+        listed = list_auctions(reader, int(s.get("list_pages", 15)))
+    except BlockedError:
+        # refused on the auction list: show what earlier scans read (bids from then) instead of no Troostwijk at all
+        lots = cached_lots(cache, countries, now)
+        if not lots:
+            raise
+        ctx.cache["refused"] = {"at": now.isoformat(), "after_pages": reader.pages}
+        log.warning("troostwijk refused the bot on the auction list: %d watchlist lots from earlier scans", len(lots))
+        return lots
     ctx.auctions_seen = len(listed)  # for the scan health: 0 means the auction list couldn't be read
     if listed and not any(countries_of(a) & countries for a in listed):
         log.warning("troostwijk: %d auctions listed but none with a pickup in %s; auction structure: %s",
@@ -218,47 +230,76 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
             continue
         auctions.append((a, auction))
     ctx.auctions_read = len(auctions)
-    # closing soonest first: their bids matter most, and new auctions are read before they close
-    auctions.sort(key=lambda p: p[1].closes_at or now + timedelta(days=365))
     running = {auction.auction_id for _, auction in auctions}
     for gone in [k for k in cache if k not in running]:
         del cache[gone]
 
-    lots: list[Lot] = []
-    read = skipped = 0
-    refused = False
+    # Which auctions to read this scan (Diede, 11 Dec 2026). The page budget can't cover every auction of the week
+    # each day (10 Dec: 164 auctions, 29 read), and reading the soonest-closing ones again every day meant the bot
+    # only ever saw the auctions closing today. Now:
+    #   1. auctions never read (or only partly) that close within `refresh_hours_before_close`: last chance;
+    #   2. on their closing day, auctions with watchlist lots read again for the current bids (at most
+    #      `refresh_max_pages` pages, so new auctions keep most of the budget);
+    #   3. the other auctions never read, closing soonest first: their lots show days before they close.
+    # Auctions read before and not closing yet keep their lots from that read (bids from then).
+    later = now + timedelta(days=365)
+    order = []
     for a, auction in auctions:
         entry = cache.get(auction.auction_id)
-        # every scan reads the auctions of this week again, for the current bids (once per `reread_hours`)
-        fresh = entry and entry.get("complete") and datetime.fromisoformat(entry["read"]) > now - timedelta(hours=reread)
-        if not fresh:
-            pages_left = max_pages - reader.pages
-            records = None
-            if pages_left <= 0 or refused:
+        closes = auction.closes_at or later
+        soon = closes <= now + timedelta(hours=refresh_within)
+        if not entry or not entry.get("complete"):
+            order.append((0 if soon else 2, closes, a, auction))
+        elif soon and entry.get("lots") and datetime.fromisoformat(entry["read"]) <= now - timedelta(hours=reread):
+            order.append((1, closes, a, auction))
+    order.sort(key=lambda t: (t[0], t[1]))
+
+    read = refreshed = skipped = 0
+    refresh_used = 0
+    refused = False
+    for rank, _, a, auction in order:
+        pages_left = max_pages - reader.pages
+        if rank == 1:
+            pages_left = min(pages_left, refresh_pages - refresh_used)
+        if pages_left <= 0 or refused:
+            skipped += 1
+            continue
+        before = reader.pages
+        try:
+            records, complete = read_auction(reader, a.get("urlSlug", ""), pages_left)
+        except BlockedError:
+            # Troostwijk said no for now: stop reading (never retry or work around it) and keep what this scan
+            # read so far and the earlier reads of other auctions
+            refused = True
+            ctx.cache["refused"] = {"at": now.isoformat(), "after_pages": reader.pages}
+            log.warning("troostwijk refused the bot after %d pages: no more pages this scan", reader.pages)
+            skipped += 1
+            continue
+        if rank == 1:
+            refresh_used += reader.pages - before
+            if not complete:  # ran out of refresh pages halfway: keep the full earlier read
                 skipped += 1
-            else:
-                try:
-                    records, complete = read_auction(reader, a.get("urlSlug", ""), pages_left)
-                except BlockedError:
-                    # Troostwijk said no for now: stop reading (never retry or work around it) and keep what
-                    # this scan read so far and the earlier reads of other auctions
-                    refused = True
-                    ctx.cache["refused"] = {"at": now.isoformat(), "after_pages": reader.pages}
-                    log.warning("troostwijk refused the bot after %d pages: no more pages this scan", reader.pages)
-                    skipped += 1
-            if records is not None:
-                entry = cache[auction.auction_id] = {
-                    "read": now.isoformat(), "complete": complete,
-                    "lots": [r for r in records if r["open"] and r["title"] and wanted(r["title"], phrases)]}
-                read += 1
-                # the other lots of this auction: only for the "outside your watchlist" screen, never cached
-                town = town_of(a, countries)
-                for rec in records:
-                    if (rec["open"] and rec["title"] and not wanted(rec["title"], phrases)
-                            and not (rec.get("country") and rec["country"] not in countries)):
-                        lot = to_lot(rec, auction.title, auction.title in ctx.regular)
-                        lot.location = lot.location or town or None
-                        ctx.outside.append(lot)
+                continue
+            refreshed += 1
+        else:
+            read += 1
+        town = town_of(a, countries)
+        regular = auction.title in ctx.regular
+        cache[auction.auction_id] = {
+            "read": now.isoformat(), "complete": complete, "title": auction.title, "town": town,
+            "regular": regular,
+            "lots": [r for r in records if r["open"] and r["title"] and wanted(r["title"], phrases)]}
+        # the other lots of this auction: only for the "outside your watchlist" screen, never cached
+        for rec in records:
+            if (rec["open"] and rec["title"] and not wanted(rec["title"], phrases)
+                    and not (rec.get("country") and rec["country"] not in countries)):
+                lot = to_lot(rec, auction.title, regular)
+                lot.location = lot.location or town or None
+                ctx.outside.append(lot)
+
+    lots: list[Lot] = []
+    for a, auction in auctions:
+        entry = cache.get(auction.auction_id)
         if not entry:
             continue
         regular = auction.title in ctx.regular
@@ -269,6 +310,27 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
             lot = to_lot(rec, auction.title, regular)
             lot.location = lot.location or town or None
             lots.append(lot)
-    log.info("troostwijk: %d auctions listed, %d in %s, %d read now (%d pages), %d left for the next scan, %d watchlist lots",
-             len(listed), len(auctions), "/".join(sorted(countries)), read, reader.pages, skipped, len(lots))
+    known = sum(1 for _, auction in auctions if auction.auction_id in cache)
+    log.info("troostwijk: %d auctions listed, %d in %s, %d new read now, %d read again for bids (%d pages), "
+             "%d known, %d left for the next scan, %d watchlist lots",
+             len(listed), len(auctions), "/".join(sorted(countries)), read, refreshed, reader.pages, known,
+             len(auctions) - known, len(lots))
     return lots
+
+
+def cached_lots(cache: dict, countries: set[str], now: datetime) -> list[Lot]:
+    """The watchlist lots of earlier reads that are still open (when Troostwijk refuses the auction list)."""
+    out = []
+    for entry in cache.values():
+        if not isinstance(entry, dict) or "title" not in entry:
+            continue  # read before the auction name was remembered
+        for rec in entry.get("lots") or []:
+            if rec.get("country") and rec["country"] not in countries:
+                continue
+            closes = from_epoch(rec.get("end"))
+            if closes and closes < now:
+                continue
+            lot = to_lot(rec, entry["title"], bool(entry.get("regular")))
+            lot.location = lot.location or entry.get("town") or None
+            out.append(lot)
+    return out
