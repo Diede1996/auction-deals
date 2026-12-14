@@ -203,7 +203,9 @@
   /* REAL profit (Diede, 2026-11-22): per purchase (one invoice, else the lot a piece was split from, else the item) a sale only
      makes profit once the whole purchase has been paid back; a loss counts once nothing of it is left for sale. Pieces you
      kept count only for what you sold of them (their value is under Saved). Same as scanner/finance_summary.py. */
+  /* Diede 2026-12-14: profitPerPiece items (the 2-12 tool lots) count per machine, not per invoice */
   function lotKey(it) {
+    if (it.profitPerPiece) return "id:" + it.id;
     var inv = String(it.invoice || "").trim();
     return inv ? "inv:" + inv : it.lotOf && it.lotOf.id ? "lot:" + it.lotOf.id : "id:" + it.id;
   }

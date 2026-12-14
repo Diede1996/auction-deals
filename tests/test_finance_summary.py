@@ -83,6 +83,17 @@ def test_loss_counts_once_nothing_is_left():
     assert summarize(data, NOW)["earned"] == -120
 
 
+def test_profit_per_piece_skips_break_even():
+    """Diede 2026-12-14: tool lots marked profitPerPiece make profit per machine, not after the whole invoice"""
+    data = {"items": [
+        {"id": "a", "status": "sold", "paid": 100, "invoice": "T", "profitPerPiece": True, "sales": [{"price": 160, "date": "2026-12-14"}]},
+        {"id": "b", "status": "stock", "paid": 170, "invoice": "T", "profitPerPiece": True},
+    ]}
+    assert summarize(data, NOW)["earned"] == 60
+    del data["items"][0]["profitPerPiece"], data["items"][1]["profitPerPiece"]
+    assert summarize(data, NOW)["earned"] == 0
+
+
 def test_capital_counts_real_profit_only():
     """Diede 2026-12-06: money that still repays an open purchase is not profit yet, so not in working capital"""
     lot = {"id": "l", "name": "L"}

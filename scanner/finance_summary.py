@@ -101,7 +101,11 @@ def _by_month(items):
 
 
 def _lot_key(it):
-    """one purchase: the invoice, else the lot the piece was split from, else the item itself"""
+    """one purchase: the invoice, else the lot the piece was split from, else the item itself.
+    Diede 2026-12-14: profitPerPiece items (the 2-12 tool lots) are their own purchase, so each machine makes
+    profit as soon as it sells above what it cost, not only once the whole invoice is back"""
+    if it.get("profitPerPiece"):
+        return "id:" + str(it.get("id") or id(it))
     inv = str(it.get("invoice") or "").strip()
     if inv:
         return "inv:" + inv
