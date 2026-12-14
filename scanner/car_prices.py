@@ -113,6 +113,8 @@ def main() -> int:
                 closed += 1
     except BlockedError as e:
         print(f"stopped: {e}")
+    except requests.RequestException as e:  # a slow or failed Troostwijk page: keep what was read, next run goes on
+        print(f"stopped after a network error: {type(e).__name__}")
     state["last_run"] = datetime.now(timezone.utc).isoformat()
     ok = private_repo.put_json(PATH, state, "Car prices")
     with_final = sum(1 for r in lots.values() if r.get("final_bid") is not None)
