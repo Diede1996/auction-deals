@@ -257,7 +257,7 @@ def ibood_deals(fetch, known: set, now: datetime) -> list[dict]:
 # opened (no clicks, no tracking): title and price come from the mail itself. Mails are never stored.
 _PRICE = re.compile(r"€\s?(\d{1,5}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+),?-?")
 _NOT_DEAL_PRICE = re.compile(r"(?:verzend|bezorg|shipping|levering|korting|bespaar|save|t\.w\.v|twv)[^€]{0,20}€", re.I)
-_MAIL_JUNK = re.compile(r"^(?:bekijk|shop|koop|ontdek|bestel|naar|meer|lees|klik|bekijk deal|view|buy|afmelden|uitschrijven"
+_MAIL_JUNK = re.compile(r"^(?:bekijken|bekijk|pak ze|shop|koop|ontdek|bestel|naar|meer|lees|klik|bekijk deal|view|buy|afmelden|uitschrijven"
                         r"|voorkeuren|privacy|webversie|online bekijken|app)\b", re.I)
 
 
