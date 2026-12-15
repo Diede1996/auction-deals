@@ -1,0 +1,200 @@
+"""Trial (Diede, 15 Dec 2026): are NEW products on sale at webshops worth buying to resell?
+
+Twice a day the bot reads Pepper.com's public "heet" RSS feed (deals the community votes up; robots.txt allows
+/rss for every user agent), keeps the deals whose title names a brand and a type number, and compares the deal
+price with what private sellers ask on Marktplaats for the same model (same rules as for auction lots, but new
+listings count too, because the deal is new). Every deal checked is kept for 30 days in the private repository
+(data/webshop-deals.json), so after two weeks the numbers say whether this is worth it.
+
+Only the RSS feed is read: no shop pages, no Pepper deal pages, no search pages. The feed's text is not sent to
+Claude/Haiku (Pepper's robots.txt keeps AI crawlers out), the matching is the bot's own.
+"""
+from __future__ import annotations
+
+import html
+import logging
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
+
+from .identify import Rule, SearchPlan, brand_in, plan_for
+from .models import Lot, WatchItem
+from .pricing import PriceFinder
+from .util import normalize
+
+log = logging.getLogger(__name__)
+
+FEEDS = {"heet": "https://nl.pepper.com/rss/hot"}
+PEPPER_NS = "{http://www.pepper.com/rss}"
+SELL_SHARE = 0.85  # what you get of the median asking price (Vinted/Marktplaats: 80-90%, selling-speed analysis Dec 2026)
+MIN_PROFIT = 25.0  # a hit: at least this much left after buying (Diede's minimum per item)
+MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
+KEEP_DAYS = 30
+# not a product you can resell: subscriptions, vouchers, food, games codes, clothing sizes etc.
+_SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|gratis|korting|kortingscode|code|voucher|cadeaukaart|giftcard|tegoed"
+                   r"|cashback|punten|maand|maanden|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
+                   r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
+                   r"|vakantie|hotel|vlucht|reis)(?![a-z0-9])")
+_TEMP = re.compile(r"^\s*-?\d+°\s*-\s*")  # "121° - Knipex ...": Pepper's vote temperature
+_LEGO = re.compile(r"(?<![a-z0-9])lego(?![a-z0-9]).*?(?<![0-9])(\d{5})(?![0-9])")
+
+
+def price_of(text: str | None) -> float | None:
+    """ "€17,19" / "€1.305,62" / "17.19" -> 17.19"""
+    if not text:
+        return None
+    m = re.search(r"\d[\d.]*(?:,\d{1,2})?", text.replace(" ", " "))
+    if not m:
+        return None
+    s = m.group(0)
+    s = s.replace(".", "").replace(",", ".") if "," in s else (s if re.fullmatch(r"\d+\.\d{1,2}", s) else s.replace(".", ""))
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def parse_feed(xml_text: str, feed: str = "heet") -> list[dict]:
+    """The deals in one RSS feed: {id, title, price, shop, url, category, published, feed}."""
+    out = []
+    root = ET.fromstring(xml_text)
+    for item in root.iter("item"):
+        title = _TEMP.sub("", html.unescape((item.findtext("title") or "").strip()))
+        merchant = item.find(f"{PEPPER_NS}merchant")
+        shop = merchant.get("name") if merchant is not None else None
+        price = price_of(merchant.get("price")) if merchant is not None else None
+        guid = (item.findtext("guid") or item.findtext("link") or "").strip()
+        when = item.findtext("pubDate")
+        try:
+            published = parsedate_to_datetime(when).isoformat() if when else None
+        except (TypeError, ValueError):
+            published = None
+        if not guid or not title:
+            continue
+        out.append({"id": guid, "title": title, "price": price, "shop": shop, "url": guid,
+                    "category": (item.findtext("category") or "").strip(), "published": published, "feed": feed})
+    return out
+
+
+def plan(title: str) -> SearchPlan | None:
+    """An exact Marktplaats comparison, or None: only deals that name a brand and a type number are compared
+    (a rough comparison of "Knipex tang" or "Marshall speaker" says too little about a new product's value)."""
+    lego = _LEGO.search(normalize(title))
+    if lego:
+        code = lego.group(1)
+        return SearchPlan("custom", [f"lego {code}"], [Rule([("lego",), (code,)], label=f"lego {code}", new_ok=True)],
+                          model=code, brand="lego")
+    brand = brand_in(title) or (normalize(title).split() or [""])[0]
+    if not brand or not brand.isalpha() or len(brand) < 3:
+        return None
+    p = plan_for(WatchItem(name="Webshop deal", keywords=[brand]), Lot("pepper", "x", title, "", None, None))
+    if not p or p.kind != "exact" or not p.rules:
+        return None
+    for rule in p.rules:
+        rule.new_ok = True  # the deal is new: new listings by private sellers compare too
+    return p
+
+
+def judge(deal: dict, finder: PriceFinder) -> dict:
+    """Adds status / resale / profit to the deal."""
+    norm = normalize(deal["title"])
+    if deal.get("price") is None or deal["price"] < MIN_PRICE:
+        return {**deal, "status": "goedkoop"}
+    if _SKIP.search(norm):
+        return {**deal, "status": "geen product"}
+    p = plan(deal["title"])
+    if not p:
+        return {**deal, "status": "geen typenummer"}
+    item = WatchItem(name="Webshop deal", keywords=[p.brand or "x"])
+    est = finder.for_plan(item, p, prefix="webshop")
+    out = {**deal, "model": p.model, "search": p.searches[0]}
+    if not est:
+        return {**out, "status": "te weinig op Marktplaats"}
+    resale = round(est.median * SELL_SHARE, 2)
+    profit = round(resale - deal["price"], 2)
+    return {**out, "status": "hit" if profit >= MIN_PROFIT else "te weinig marge", "median": est.median,
+            "count": est.count, "resale": resale, "profit": profit, "mp": est.url,
+            "examples": [{"price": x["price"], "title": x["title"], "url": x.get("url")} for x in est.listings[:5]]}
+
+
+USER_AGENT = "auction-deals/1.0 (private RSS reader; github.com/Diede1996/auction-deals)"
+
+
+def fetch_feed(url: str) -> str:
+    """The feed with plain requests and an honest user agent (not the browser-like client used elsewhere)."""
+    import requests
+    r = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml"},
+                     timeout=30)
+    r.raise_for_status()
+    return r.text
+
+
+def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder) -> dict:
+    """Read the feeds (fetch(url) -> text), judge deals not seen before, and return the new saved state."""
+    saved = saved or {}
+    deals = {d["id"]: d for d in saved.get("deals") or [] if isinstance(d, dict) and d.get("id")}
+    fetched = 0
+    for feed, url in FEEDS.items():
+        try:
+            items = parse_feed(fetch(url), feed)
+        except Exception as e:  # feed down or changed: try again next run
+            log.warning("webshop deals: %s feed: %s", feed, e)
+            continue
+        fetched += len(items)
+        for d in items:
+            if d["id"] in deals:
+                continue
+            deals[d["id"]] = {**judge(d, finder), "checked": now.isoformat()}
+    cutoff = now - timedelta(days=KEEP_DAYS)
+    kept = [d for d in deals.values() if datetime.fromisoformat(d["checked"]) >= cutoff]
+    kept.sort(key=lambda d: d["checked"], reverse=True)
+    runs = (saved.get("runs") or [])[-60:] + [{"at": now.isoformat(), "feed_items": fetched,
+                                               "lookups": finder.lookups}]
+    started = saved.get("started") or now.isoformat()
+    return {"generated": now.isoformat(), "started": started, "deals": kept, "runs": runs,
+            "rules": {"sell_share": SELL_SHARE, "min_profit": MIN_PROFIT, "min_price": MIN_PRICE}}
+
+
+def summary(state: dict, since: datetime | None = None) -> dict:
+    """Counts per status (and the hits) since a moment, for the mail and the evaluation."""
+    deals = [d for d in state.get("deals") or []
+             if not since or datetime.fromisoformat(d["checked"]) >= since]
+    counts: dict[str, int] = {}
+    for d in deals:
+        counts[d["status"]] = counts.get(d["status"], 0) + 1
+    hits = sorted((d for d in deals if d["status"] == "hit"), key=lambda d: -d.get("profit", 0))
+    compared = [d for d in deals if "profit" in d]
+    return {"total": len(deals), "counts": counts, "hits": hits, "compared": len(compared),
+            "best": sorted(compared, key=lambda d: -d["profit"])[:5]}
+
+
+def main(root, now: datetime, dry_run: bool = False) -> int:
+    import json
+    from pathlib import Path
+
+    from . import private_repo
+    from .http import Http
+    from .storage import load_yaml
+
+    config = load_yaml(Path(root) / "config.yml")
+    local = Path(root).resolve().parent / "auction-private" / "data" / "webshop-deals.json"  # cloned by the workflow
+    saved = json.loads(local.read_text()) if local.exists() else {}
+    http = Http(delay=float((config.get("http") or {}).get("delay_seconds") or 1.5))
+    finder = PriceFinder(http, saved.get("prices") or {}, now, max_lookups=120)
+    state = run(fetch_feed, saved, now, finder)
+    finder.prune()
+    state["prices"] = finder.cache
+    s = summary(state, now - timedelta(hours=1))
+    log.info("webshop deals: %d new, %s", s["total"], s["counts"])
+    for d in s["hits"]:
+        log.info("HIT %s | €%.2f at %s | Marktplaats median €%.0f (%d) | profit €%.0f", d["title"][:70], d["price"],
+                 d.get("shop"), d["median"], d["count"], d["profit"])
+    for d in s["best"]:
+        log.info("best %s | €%.2f | median €%.0f | profit €%.0f", d["title"][:70], d["price"], d["median"], d["profit"])
+    if dry_run:
+        return 0
+    if not private_repo.put_json("data/webshop-deals.json", state, "Webshop deals trial [skip ci]", config):
+        log.error("webshop deals: couldn't save to the private repository")
+        return 1
+    return 0

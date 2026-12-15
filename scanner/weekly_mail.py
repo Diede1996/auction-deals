@@ -80,9 +80,30 @@ def outside_top(picks: list[dict], now: datetime, n: int = 5) -> list[dict]:
     return [p for _, p in out[:n]]
 
 
+def webshop_lines(state: dict | None, now: datetime) -> list[str]:
+    """The webshop deals trial (Diede, 15 Dec 2026): deals of the past 7 days with room to resell."""
+    if not state:
+        return []
+    from .webshop_deals import summary
+    s = summary(state, now - timedelta(days=7))
+    if not s["total"]:
+        return []
+    hits = s["hits"]
+    lines = [f"🛒 <b>Proef webshop-deals: {len(hits)} hit{'s' if len(hits) != 1 else ''} van {s['total']} deals deze week</b>"]
+    for d in hits[:8]:
+        lines.append(f'• <a href="{attr(d.get("url") or "")}">{esc(d["title"][:80])}</a>\n'
+                     f"   {fmt_eur(d['price'])} bij {esc(d.get('shop') or '?')} · Marktplaats {fmt_eur(d['median'])} "
+                     f"({d['count']}x) · winst ±{fmt_eur(d['profit'])}")
+    c = s["counts"]
+    lines.append(f"Vergeleken: {s['compared']} · geen typenummer: {c.get('geen typenummer', 0)} · "
+                 f"te weinig op Marktplaats: {c.get('te weinig op Marktplaats', 0)} · te weinig marge: {c.get('te weinig marge', 0)}")
+    lines += ["Winst = 85% van de Marktplaats-mediaan min de dealprijs, zonder verzending en tijd.", ""]
+    return lines
+
+
 def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str], now: datetime,
             url: str | None = None, geo: dict | None = None, with_map: bool = False,
-            outside: list[dict] | None = None) -> str:
+            outside: list[dict] | None = None, webshop: dict | None = None) -> str:
     """geo: the scan's address cache (address -> {"lat", "lon"}); addresses found there get a number that
     matches their pin on the map (with_map: the image is attached to the mail as cid:map)."""
     groups = _groups(favs, lots_by_key, now)
@@ -153,6 +174,8 @@ def message(favs: list[dict], lots_by_key: dict[str, dict], problems: list[str],
                          + " · ".join(bits) + (f"\n   {esc(p['why'][:140])}" if p.get("why") else ""))
         lines += ["Claude's bedrag is een schatting op basis van de titel, geen Marktplaats-prijs. "
                   "Alles staat ingeklapt onder de kavellijst op het dashboard.", ""]
+
+    lines += webshop_lines(webshop, now)
 
     if problems:
         lines.append(f"🩺 <b>Bot check: {len(problems)} ding{'en' if len(problems) != 1 else ''} werkt niet</b>")
