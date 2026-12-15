@@ -255,7 +255,7 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
     order.sort(key=lambda t: (t[0], t[1]))
 
     read = refreshed = skipped = 0
-    refresh_used = 0
+    refresh_used = empty = empty_pages = 0
     refused = False
     for rank, _, a, auction in order:
         pages_left = max_pages - reader.pages
@@ -289,11 +289,9 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
             "read": now.isoformat(), "complete": complete, "title": auction.title, "town": town,
             "regular": regular, "pages": reader.pages - before,
             "lots": [r for r in records if r["open"] and r["title"] and wanted(r["title"], phrases)]}
-        # one line per auction read, to see which auction names never hold a watchlist lot (Diede asked 15 Dec
-        # 2026 whether a filter on the auction name would save pages)
-        log.info("troostwijk auction read: %d pages, %d lots, %d watchlist | %s",
-                 reader.pages - before, len(records), len(cache[auction.auction_id]["lots"]),
-                 " ".join(auction.title.split())[:120])
+        if not cache[auction.auction_id]["lots"]:
+            empty_pages += reader.pages - before
+            empty += 1
         # the other lots of this auction: only for the "outside your watchlist" screen, never cached
         for rec in records:
             if (rec["open"] and rec["title"] and not wanted(rec["title"], phrases)
@@ -320,7 +318,17 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
              "%d known, %d left for the next scan, %d watchlist lots",
              len(listed), len(auctions), "/".join(sorted(countries)), read, refreshed, reader.pages, known,
              len(auctions) - known, len(lots))
+    # names stay out of this public log (Troostwijk's terms); per auction: auction_stats(), saved privately
+    log.info("troostwijk: %d of the auctions read now had no watchlist lot (%d pages)", empty, empty_pages)
     return lots
+
+
+def auction_stats(cache: dict) -> list[dict]:
+    """Per auction read: name, pages and watchlist lots (Diede asked 15 Dec 2026 whether a filter on the auction
+    name would save pages). Goes to the private repository with the lots, never to the public log."""
+    return [{"title": e.get("title"), "read": e.get("read"), "pages": e.get("pages"),
+             "watchlist": len(e.get("lots") or []), "complete": e.get("complete")}
+            for e in (cache.get("auctions") or {}).values() if isinstance(e, dict) and e.get("title")]
 
 
 def cached_lots(cache: dict, countries: set[str], now: datetime) -> list[Lot]:

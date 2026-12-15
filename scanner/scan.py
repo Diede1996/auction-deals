@@ -31,6 +31,7 @@ from .models import Lot, WatchItem
 from .pricing import PriceFinder
 from .routes import Combo, combined_pickups
 from .sites import SITE_NAMES, SITES
+from .sites.troostwijk import auction_stats
 from .sites.base import SiteContext
 from .storage import dashboard_url, load_json, load_yaml, save_json
 from .mailer import notifier
@@ -1098,7 +1099,8 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
     data, private_lots = split_private(data)
     if private_lots is not None:
         saved = False if dry_run else private_repo.put_json(
-            "data/troostwijk-lots.json", {"generated": now.isoformat(), "lots": private_lots},
+            "data/troostwijk-lots.json", {"generated": now.isoformat(), "lots": private_lots,
+                                          "auctions": auction_stats((state.get("site_cache") or {}).get("troostwijk") or {})},
             "Troostwijk lots", config)
         for site in data["sites"]:
             if site["id"] == "troostwijk":

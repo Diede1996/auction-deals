@@ -302,3 +302,14 @@ def test_troostwijk_keeps_what_it_read_when_refused_halfway():
     assert [l.lot_id for l in lots] == ["A1-50096-100091"]
     assert c.cache["refused"]["after_pages"] == 4
     assert session.asked[-1].startswith("/nl/a/audiovisueel")  # nothing asked after the refusal
+
+
+def test_troostwijk_auction_stats_for_the_private_repo():
+    session = FakeSession(TW_PAGES)
+    c = ctx(FakeHttp([]), search_terms=["thinkpad"], settings={"countries": ["nl"], "delay_seconds": 0,
+                                                                "window_days": 14})
+    troostwijk.fetch_lots(c, session)
+    stats = {s["title"]: s for s in troostwijk.auction_stats(c.cache)}
+    assert stats["Faillissement fulfilment magazijn"]["pages"] == 2
+    assert stats["Faillissement fulfilment magazijn"]["watchlist"] == 1
+    assert [s["watchlist"] for t, s in stats.items() if "Virtulan" in t] == [0]
