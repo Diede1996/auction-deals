@@ -1,13 +1,13 @@
 name: Webshop deals (trial)
 
 # Trial from 15 Dec 2026 (Diede): are new products on sale at webshops worth reselling? Reads Pepper.com's RSS feed
-# twice a day, compares each deal with Marktplaats and saves the results privately (data/webshop-deals.json in
+# three times a day, compares each deal with Marktplaats and saves the results privately (data/webshop-deals.json in
 # auction-private). The Sunday mail lists the hits. Remove this file to stop the trial.
 
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "23 7,17 * * *"   # about 08:23 and 18:23 Dutch time (GitHub often starts later)
+    - cron: "23 7,15,23 * * *"   # about 08:23, 16:23 and 00:23 Dutch time (the "nieuw" feed covers ~9 h)
 
 permissions:
   contents: read

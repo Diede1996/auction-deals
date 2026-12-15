@@ -1,6 +1,6 @@
 """Trial (Diede, 15 Dec 2026): are NEW products on sale at webshops worth buying to resell?
 
-Twice a day the bot reads Pepper.com's public "heet" RSS feed (deals the community votes up; robots.txt allows
+Three times a day the bot reads Pepper.com's public RSS feeds "heet" (voted up) and "nieuw" (robots.txt allows
 /rss for every user agent), keeps the deals whose title names a brand and a type number, and compares the deal
 price with what private sellers ask on Marktplaats for the same model (same rules as for auction lots, but new
 listings count too, because the deal is new). Every deal checked is kept for 30 days in the private repository
@@ -25,7 +25,7 @@ from .util import normalize
 
 log = logging.getLogger(__name__)
 
-FEEDS = {"heet": "https://nl.pepper.com/rss/hot"}
+FEEDS = {"heet": "https://nl.pepper.com/rss/hot", "nieuw": "https://nl.pepper.com/rss/nieuw"}  # nieuw: ~30 deals per ~9 h
 PEPPER_NS = "{http://www.pepper.com/rss}"
 SELL_SHARE = 0.85  # what you get of the median asking price (Vinted/Marktplaats: 80-90%, selling-speed analysis Dec 2026)
 MIN_PROFIT = 25.0  # a hit: at least this much left after buying (Diede's minimum per item)
