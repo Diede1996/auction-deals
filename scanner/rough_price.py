@@ -52,9 +52,7 @@ so it has no market price. Give a ROUGH estimate from what you know, and be hone
 From the lot text and photo, give:
 - product: what it is, brand and type number as precisely as the lot says (Dutch, short).
 - newPrice: the current new price in EUR in the Netherlands of ONE piece (street price at a normal shop, not the
-  list price), or null when you don't know the model. When you have web search: search ONCE for the exact model's
-  price at a Dutch shop or price comparison site (Tweakers Pricewatch, Coolblue, Bol, a brand dealer) and use that.
-  Don't search when the lot doesn't say which model it is. If the model is no longer sold, use its last new price.
+  list price), or null when you don't know the model. If the model is no longer sold, use its last new price.
 - newPriceSource: the shop or site (and its link) where you found the new price, or null when it's from memory.
 - year: the year this model came on the market, or null.
 - condition: "nieuw" (new, in box), "zo goed als nieuw", "gebruikerssporen" (normal wear, scratches, dirt),
@@ -144,17 +142,22 @@ def fetch_image(http, url: str | None) -> dict | None:
 
 
 WEB_SEARCH = {"type": "web_search_20260318", "name": "web_search", "max_uses": 1}
+# on the first test run (15 Dec 2026) Claude answered all 24 lots from memory when web search was only offered
+SEARCH_NOTE = ("\n\nFIRST use web search once: look up the current new price of this exact model in the Netherlands "
+               "(a Dutch shop, the brand's dealer, or Tweakers Pricewatch / Kieskeurig), then answer with that price "
+               "and its link in newPriceSource. Only skip the search when the lot doesn't say which model it is.")
 
 
 def ask(client, lot: dict, image: dict | None, search: bool = False) -> dict | None:
     """Claude's estimate for one lot. search: Claude may look the new price up on the web (one search, $0.01).
     A photo the API refuses, or a search that goes wrong, is retried without it."""
-    content = ([image] if image else []) + [{"type": "text", "text": lot_prompt(lot)}]
+    content = ([image] if image else []) + [{"type": "text", "text": lot_prompt(lot) + (SEARCH_NOTE if search else "")}]
     kw = {"tools": [WEB_SEARCH]} if search else {}
     try:
         r = client.messages.create(
-            model=MODEL, max_tokens=4000, system=SYSTEM,
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+            model=MODEL, max_tokens=6000, system=SYSTEM,
+            output_config={"effort": "medium" if search else "low",
+                           "format": {"type": "json_schema", "schema": SCHEMA}},
             messages=[{"role": "user", "content": content}], **kw)
     except Exception as e:  # anthropic.APIError, a photo the API refused, network trouble
         log.warning("rough price: Claude call failed%s%s: %s", " (with photo)" if image else "",
@@ -181,6 +184,7 @@ def ask(client, lot: dict, image: dict | None, search: bool = False) -> dict | N
         return None
     j["low"], j["high"] = low, high
     j["photo"] = bool(image)
+    j["searchTried"] = search
     used = getattr(getattr(getattr(r, "usage", None), "server_tool_use", None), "web_search_requests", None)
     j["searched"] = bool(used) if used is not None else any(
         getattr(b, "type", "") == "server_tool_use" for b in r.content)
@@ -198,7 +202,7 @@ def entry_for(lot: dict, j: dict, now: datetime) -> dict:
     return {"hash": text_hash(lot), "at": now.isoformat(),
             "product": str(j.get("product") or "")[:120], "newPrice": j.get("newPrice"),
             "newPriceSource": str(j.get("newPriceSource") or "")[:200] or None, "searched": j.get("searched"),
-            "year": j.get("year"),
+            "searchTried": bool(j.get("searchTried")), "year": j.get("year"),
             "condition": j.get("condition"), "low": j["low"], "high": j["high"],
             "confidence": j.get("confidence"), "reason": str(j.get("reason") or "")[:300], "photo": j.get("photo")}
 
@@ -238,7 +242,7 @@ def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, c
         prev = old.get(lot["key"])
         if not (prev and prev.get("hash") == h) and h in by_hash:  # the same lot title as one asked before
             prev = by_hash[h]
-        if prev and prev.get("hash") == h:
+        if prev and prev.get("hash") == h and (max_search <= 0 or prev.get("searchTried")):
             out[lot["key"]] = refresh(dict(prev), lot, settings)
         elif h in same:  # ten identical lots in this run: one question
             same[h].append(lot)
@@ -254,10 +258,12 @@ def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, c
             with lock:
                 image = fetch_image(http, lot.get("image"))
             return ask(client, lot, image, search)
+        flags = [i < max_search for i in range(len(todo))]
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-            answers = list(pool.map(one, [(lot, i < max_search) for i, lot in enumerate(todo)]))
-        for lot, j in zip(todo, answers):
+            answers = list(pool.map(one, zip(todo, flags)))
+        for lot, j, flag in zip(todo, answers, flags):
             if j:
+                j["searchTried"] = flag  # also when the search failed and Claude answered from memory: not every day again
                 asked += 1
                 searched += bool(j.get("searched"))
                 entry = entry_for(lot, j, now)
@@ -270,8 +276,7 @@ def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, c
         closes = prev.get("closes")
         if closes and now - timedelta(hours=KEEP_HOURS) < datetime.fromisoformat(closes) < now:
             out[key] = prev
-    open_keys = {lot["key"] for lot in lots}
-    counts = {"candidates": sum(1 for k in out if k in open_keys), "asked": asked, "searched": searched,
+    counts = {"candidates": len(found), "asked": asked, "searched": searched,
               "failed": len(todo) - asked if client else 0,
               "shown": sum(1 for e in out.values() if e.get("room") and e.get("confidence") in ("hoog", "middel"))}
     return out, counts
