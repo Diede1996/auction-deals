@@ -210,6 +210,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .advice .lbl.niet { background: var(--critical-bg); color: var(--critical-text); }
 .pill.good { background: var(--good-bg); color: var(--good-text); }
 .pill.critical { background: var(--critical-bg); color: var(--critical-text); }
+.pill.warn { background: var(--warning-bg); color: var(--warning-text); }
 .pill.neutral { background: var(--neutral-bg); color: var(--text-2); }
 .actions { display: flex; gap: 12px; align-items: center; }
 .hide-btn, .fav-btn { border: 0; background: none; padding: 2px 0; color: var(--text-3); cursor: pointer; font-size: 12.5px; min-height: 24px; }
@@ -575,6 +576,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     <div id="rows"></div>
     <p class="empty" id="empty" hidden></p>
     <details class="rejected lots-only" id="rejected" hidden><summary id="rejected-sum"></summary><p class="rej-note">Kavels die Claude heeft bekeken maar niet aanraadt, met de reden. Kijk hier af en toe of je het met Claude eens bent; denk je dat een kavel wél goed is, maak hem dan favoriet.</p><div id="rejected-rows"></div></details>
+    <details class="rejected lots-only" id="rough" hidden><summary id="rough-sum"></summary><p class="rej-note">⚠ Kavels zonder Marktplaats-prijs (te weinig vergelijkbare advertenties van particulieren). Claude zoekt de nieuwprijs op internet op en schat daaruit een <b>ruwe</b> vraagprijs per stuk, met de leeftijd en de staat op tekst en foto. Hoe snel zoiets in waarde daalt is Claude's inschatting: dit is geen marktprijs. Het voorzichtige max bod rekent vanaf de lage kant van de schatting, met je gewone regels (75%, marge, minimale winst per stuk en per kavel, rijden). Alleen kavels waar Claude redelijk zeker is en het bod nu nog onder dat max bod ligt. Check zelf (eBay sold, Marktplaats) voordat je biedt; interesse? Maak hem favoriet.</p><div id="rough-rows"></div></details>
     <details class="rejected lots-only" id="outside" hidden><summary id="outside-sum"></summary><p class="rej-note">Kavels die niet op je watchlist staan, maar die Claude opvielen toen het de titels las. Het bedrag is Claude's ruwe schatting van wat het hele kavel tweedehands opbrengt, op basis van alleen de titel: geen Marktplaats-prijs. Check zelf voordat je biedt; interesse? Maak hem favoriet.</p><div id="outside-rows"></div></details>
   </section>
 
@@ -980,6 +982,9 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
         : plan && plan.kind === "unknown" ? "Model unknown: the title doesn't say which one, so no price"
         : "No Marktplaats price";
       cell.append(el("div", { "class": "small", text: why }));
+      var rough = roughFor({ lot: lot });
+      if (rough) cell.append(el("div", { "class": "small", title: "Geen marktprijs: Claude's ruwe schatting uit nieuwprijs, leeftijd en staat" + (rough.reason ? ". " + rough.reason : "") },
+        "⚠ " + roughLine(rough) + " · voorzichtig max bod " + money(rough.maxBid) + " (zekerheid " + rough.confidence + ")"));
       var ebay = ebaySoldUrl(search);
       cell.append(el("div", { "class": "small" }, search ? el("a", { href: search, target: "_blank", rel: "noopener" }, "Search ↗") : null, search ? " · " : null,
         ebay ? el("a", { href: ebay, target: "_blank", rel: "noopener", title: "Sold, used, on eBay.de: real sale prices, for you to check by hand (the bot does not read eBay)" }, "eBay sold ↗") : null,
@@ -1553,6 +1558,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
 
   function render() {
     document.getElementById("rejected").hidden = true;  /* renderRejected shows it again on the Lots tab */
+    document.getElementById("rough").hidden = true;
     document.getElementById("outside").hidden = true;  /* renderOutside shows it again on the Lots tab */
     if (renderNav()) { if (window.__ADP) window.__ADP.render(ui.view); return; }
     lots.forEach(function (l) { delete l._share; delete l._shareN; delete l._value; });
@@ -1667,6 +1673,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       return !q || (r.lot.title + " " + r.lot.auction + " " + r.lot.item + " " + (r.lot.pickup || r.lot.location || "")).toLowerCase().indexOf(q) >= 0;
     }));
     renderOutside(q);
+    renderRough(q, all);
     shown.forEach(function (r) {
       box.append(row(r));
       if (openSpread[r.lot.key] && r.lot.mp && r.lot.mp.prices && r.lot.mp.prices.length) box.append(spreadPanel(r.lot, r.c));
@@ -1727,6 +1734,70 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
   document.getElementById("rejected").addEventListener("toggle", function (e) {
     if (e.target.open === rejOpen) return;
     rejOpen = e.target.open; drawRejected();
+  });
+
+  /* Watchlist lots without any price: Claude's rough range from new price, age and condition, and the careful max
+     bid from its low end (scanner/rough_price.py, Diede 15 Dec 2026), from your private repository; collapsed. */
+  var ROUGH = {}, ROUGH_CONF = ["middel", "hoog"], roughOpen = false, roughList = [];
+  function roughLine(e) {
+    var bits = [e.newPrice ? "nieuw " + money(e.newPrice) + (e.searched ? "" : " uit Claude's geheugen") : null, e.year ? "uit " + e.year : null,
+                e.condition && e.condition !== "onbekend" ? e.condition : null].filter(Boolean).join(", ");
+    return "Claude schat " + money(e.low) + "–" + money(e.high) + ((e.units || 1) > 1 ? " per stuk" : "") + (bits ? " (" + bits + ")" : "");
+  }
+  function roughFor(r) {  /* the estimate for a row that still has no price of its own; null otherwise */
+    var e = ROUGH[r.lot.key];
+    if (!e || values[r.lot.key] != null || r.lot.mp || r.lot.market) return null;
+    if (ADVICE[r.lot.key] && ADVICE[r.lot.key].price != null) return null;
+    return e;
+  }
+  function renderRough(q, all) {
+    var box = document.getElementById("rough");
+    if (!box) return;
+    var byKey = {};
+    all.forEach(function (r) { byKey[r.lot.key] = r; });
+    roughList = ui.view !== "all" ? [] : Object.keys(ROUGH).map(function (k) {
+      var e = ROUGH[k], r = byKey[k];
+      if (!r || favs[k] || hidden[k] || r.c.far || !stillOpen(r.lot) || !roughFor(r)) return null;
+      if (ROUGH_CONF.indexOf(e.confidence) < 0 || !(e.maxBid > 0)) return null;
+      var bid = r.lot.nextBid != null ? r.lot.nextBid : (r.lot.bid || 0);
+      if (bid > e.maxBid) return null;
+      if (ui.item && r.lot.item !== ui.item) return null;
+      if (ui.site && r.lot.site !== ui.site) return null;
+      if (q && (r.lot.title + " " + r.lot.auction + " " + r.lot.item + " " + (e.product || "") + " " + (r.lot.pickup || r.lot.location || "")).toLowerCase().indexOf(q) < 0) return null;
+      return { r: r, e: e, bid: bid };
+    }).filter(Boolean);
+    roughList.sort(function (a, b) { return closesAt(a.r.lot, 8.64e15) - closesAt(b.r.lot, 8.64e15); });
+    box.hidden = !roughList.length;
+    document.getElementById("rough-sum").textContent = "⚠ Ruwe schatting, geen Marktplaats-prijs (" + roughList.length + ")";
+    if (box.open !== roughOpen) box.open = roughOpen;
+    drawRough();
+  }
+  function drawRough() {
+    var body = document.getElementById("rough-rows");
+    body.textContent = "";
+    if (!roughOpen) return;
+    roughList.forEach(function (x) {
+      var l = x.r.lot, e = x.e;
+      var left = l.closes ? timeLeft(Date.parse(l.closes) - Date.now()) : null;
+      var trip = l.trip && l.trip.minutes != null ? Math.round(l.trip.minutes) + " min rijden" : null;
+      var meta = [l.siteName || l.site, l.item, l.auction, l.pickup || l.location, trip].filter(Boolean).join(" · ");
+      var link = safeUrl(l.url), mp = safeUrl((l.mpPlan && l.mpPlan.search) || l.mpSearch), ebay = ebaySoldUrl(mp);
+      var srcUrl = safeUrl(((/https?:\/\/[^\s)\]]+/.exec(e.newPriceSource || "") || [])[0]) || null);
+      body.append(el("div", { "class": "out-row" },
+        link ? el("a", { "class": "out-title", href: link, target: "_blank", rel: "noopener", text: l.title }) : el("span", { "class": "out-title", text: l.title }),
+        el("div", { "class": "out-meta", text: meta }),
+        el("div", {}, el("span", { "class": "pill warn", text: "⚠ ruwe schatting" }), " " + roughLine(e) + " · zekerheid: " + e.confidence),
+        el("div", { text: "Voorzichtig max bod " + money(e.maxBid) + " · bod nu " + money(x.bid) + (left ? " · sluit over " + left : "") }),
+        e.reason ? el("div", { "class": "out-why", text: (e.product ? e.product + ": " : "") + e.reason + (e.photo ? "" : " (zonder foto beoordeeld)") }) : null,
+        el("div", { "class": "out-links" }, favButton(l, x.r.c),
+          mp ? el("a", { href: mp, target: "_blank", rel: "noopener", text: "Zoek op Marktplaats" }) : null,
+          ebay ? el("a", { href: ebay, target: "_blank", rel: "noopener", title: "Verkocht, gebruikt, op eBay.de: echte verkoopprijzen, om zelf te checken" }, "eBay sold ↗") : null,
+          srcUrl ? el("a", { href: srcUrl, target: "_blank", rel: "noopener", title: e.newPriceSource }, "Nieuwprijs ↗") : null)));
+    });
+  }
+  document.getElementById("rough").addEventListener("toggle", function (e) {
+    if (e.target.open === roughOpen) return;
+    roughOpen = e.target.open; drawRough();
   });
 
   /* Lots NOT on the watchlist that Claude picked from their titles (scanner/outside.py, Diede 3 Dec 2026), from your
@@ -2198,6 +2269,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
                   setAdvice: function (map, daily) { ADVICE = map || {}; CLAUDE_ONLY = !!daily; if (!PRIVATE_VIEWS[ui.view]) render(); },
                   /* Claude's picks outside the watchlist: [{key, title, url, bid, resale, why, ...}] */
                   setOutside: function (list) { OUTSIDE = (list || []).filter(function (l) { return l && l.key && l.title; }); if (!PRIVATE_VIEWS[ui.view]) render(); },
+                  /* Claude's rough estimates for lots without a price: { key: {...} } */
+                  setRough: function (map, conf) { ROUGH = map || {}; if (conf && conf.length) ROUGH_CONF = conf; if (!PRIVATE_VIEWS[ui.view]) render(); },
                   favorites: function () { return Object.keys(favs).map(function (k) { return favs[k]; }); } };
 })();
 </script>

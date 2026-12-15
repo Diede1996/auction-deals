@@ -1975,6 +1975,15 @@
     }).then(function (text) { var d = JSON.parse(text || "{}") || {}; AD.setOutside(d.lots || []); }, function () { /* none yet */ });
   }
   loadOutside();
+  /* rough estimates for lots without a price (scanner/rough_price.py) */
+  function loadRough() {
+    if (!P.token || !AD.setRough) return;
+    gh(filePath("data/rough-prices.json")).then(function (f) {
+      if (f.content) return fromB64(f.content);
+      return gh("/repos/" + P.repo + "/git/blobs/" + f.sha).then(function (b) { return fromB64(b.content); });
+    }).then(function (text) { var d = JSON.parse(text || "{}") || {}; AD.setRough(d.lots || {}, d.confidence); }, function () { /* none yet */ });
+  }
+  loadRough();
   if (P.token) load().then(function () { counts(); if (VIEWS[view]) draw(); }, function () { counts(); });
   if (VIEWS[AD.view()]) { view = AD.view(); draw(); }
 })();

@@ -300,6 +300,16 @@ def main(argv=None) -> int:
     if not private_repo.put_json(advice.ADVICE_PATH, res, "Claude advice (daily)"):
         print("could not save the advice to the private repository", file=sys.stderr)
         return 1
+    # lots still without any price: Claude's rough estimate from new price, age and condition (Diede, 15 Dec 2026)
+    try:
+        from . import rough_price
+        import yaml
+        config = yaml.safe_load((root / "config.yml").read_text(encoding="utf-8")) or {}
+        rough = rough_price.main_step(root, private, now, client, config=config)
+        if rough is not None and not private_repo.put_json(rough_price.PATH, rough, "Rough prices (daily)", config):
+            print("could not save the rough prices to the private repository", file=sys.stderr)
+    except Exception as e:  # an extra: the advice above is saved already
+        log.warning("rough price step failed: %s: %s", type(e).__name__, e)
     return 0
 
 

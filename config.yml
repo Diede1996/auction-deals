@@ -217,6 +217,20 @@ outside_watchlist:
                                 # (90 since 10 Dec 2026: Diede, further than 1.5 hours is too far)
   confidence: [middel, hoog]    # how sure Claude must be ("laag" picks were mostly noise in the test)
   batch_size: 120               # titles per question
+# Lots that still have no price after all that: Claude (Haiku) gives a ROUGH range from the new price, the age and
+# the condition it sees in the text and photo (Diede, 15 Dec 2026; scanner/rough_price.py), once a day after
+# Claude's buy advice. The careful max bid counts from the LOW end of the range with your usual rules. Shown in a
+# collapsed, clearly marked section under the Lots list (private repository). Each lot title is asked about once.
+# Claude looks the new price up on the web (Diede, 15 Dec 2026): one search per lot, about $0.011 per lot with
+# Haiku; at most web_searches_per_run new lots a day (soonest closing first, the rest the next day), so at most
+# about $0.28 a day. Never a Marktplaats price: check before you bid.
+rough_price:
+  enabled: true
+  photo: true                   # also send the lot's first photo (wear and condition)
+  confidence: [middel, hoog]    # shown when Claude is at least this sure
+  max_lots_per_run: 200         # new lots asked about per day (without web search)
+  web_searches_per_run: 25      # new lots a day that get a web search for their new price ($10 per 1000 searches);
+                                # 0 = no web search, Claude's own knowledge only (then up to max_lots_per_run)
 marktplaats:
   enabled: true
   cache_days: 3                 # reuse a lot's Marktplaats price for this many days (1 = check daily)

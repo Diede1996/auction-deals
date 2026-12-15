@@ -1094,6 +1094,16 @@ def run_scan(root: Path, now: datetime, dry_run: bool = False, only: list[str] |
     data = dashboard_data(rows, report, config, settings, site_fees, new_keys, seen, now, items,
                           trips=trips, driving=driving, favorites={"issue": store.issue, "items": favs},
                           max_units=max_units, combos=combos, plans=ai_plans)
+    # the descriptions of lots without a Marktplaats price, for Claude's rough estimate after the scan
+    # (scanner/rough_price.py, Diede 15 Dec 2026); private repository only, the public data stays as it was
+    if not dry_run and not only and (config.get("rough_price") or {}).get("enabled", True) is not False:
+        texts = {lot.key: " ".join((lot.description or "").split())[:600] for item, lot, v, est in rows
+                 if est is None and lot.description and item.price_check}
+        try:
+            private_repo.put_json("data/lot-texts.json", {"generated": now.isoformat(), "lots": texts},
+                                  "Descriptions of lots without a price", config)
+        except Exception as e:  # an extra: never stop the scan
+            log.warning("could not save the lot descriptions: %s: %s", type(e).__name__, e)
     # Troostwijk's terms don't allow making their lots publicly accessible (deeplinks included), and this
     # repository and its dashboard are public: their lots go to your private repository, where the page reads them
     data, private_lots = split_private(data)
