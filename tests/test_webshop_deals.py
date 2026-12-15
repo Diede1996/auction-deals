@@ -110,3 +110,51 @@ def test_ibood():
     deals = w.ibood_deals(lambda u: pages[u], set(), NOW)
     assert len(deals) == 1
     assert w.ibood_deals(lambda u: pages[u], {urls[0]}, NOW) == []
+
+
+MAIL = """<html><body><table>
+<tr><td><a href="https://click.ibood.com/x1"><img src="a.jpg" alt="Makita DHP484Z accu klopboormachine"></a>
+<p>Adviesprijs € 129,95</p><p>Nu € 79,95</p><p>Verzendkosten € 5,95</p></td></tr>
+<tr><td><a href="https://click.ibood.com/x2">Bekijk alle deals</a></td></tr>
+<tr><td><a href="https://click.ibood.com/x3">Philips Hue White Ambiance starterkit E27</a> <b>€ 89,-</b></td></tr>
+</table></body></html>"""
+
+
+class FakeMailbox:
+    def __init__(self, msgs):
+        self.msgs = msgs
+
+    def messages(self, since, limit=60):
+        return self.msgs
+
+
+def test_ibood_mail():
+    deals = w.ibood_mail_deals(MAIL, NOW)
+    assert [(d["title"], d["price"]) for d in deals] == [("Makita DHP484Z accu klopboormachine", 79.95),
+                                                         ("Philips Hue White Ambiance starterkit E27", 89.0)]
+    from email.message import EmailMessage
+    ib, other = EmailMessage(), EmailMessage()
+    ib["From"], other["From"] = "iBOOD <deals@ibood.com>", "Troostwijk <info@troostwijk.com>"
+    ib.set_content(MAIL, subtype="html")
+    other.set_content(MAIL, subtype="html")
+    assert len(w.ibood_mail(FakeMailbox([ib, other]), NOW)) == 2
+    state = w.run(lambda url: FEED, {}, NOW, FakeFinder(200), mailbox=FakeMailbox([ib]))
+    assert any(d["feed"] == "ibood-mail" and d["status"] == "hit" for d in state["deals"])
+
+
+VV_MAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.vakantieveilingen.nl/veilingen/producten/elektronica/ooqe-pro-hx9-koptelefoon-korting</loc></url>
+<url><loc>https://www.vakantieveilingen.nl/veilingen/vakanties/stedentrips/retourvlucht-korting</loc></url>
+</urlset>"""
+VV_PAGE = """<html><head><meta property="og:title" content="OOQE PRO HX9 koptelefoon | VakantieVeilingen"></head>
+<body><h1>OOQE PRO HX9 koptelefoon</h1><div>Koop hem direct</div><div>€ 36,94</div><p>incl. veilingkosten</p></body></html>"""
+
+
+def test_vakantieveilingen():
+    urls = w.vv_urls(VV_MAP)
+    assert urls == ["https://www.vakantieveilingen.nl/veilingen/producten/elektronica/ooqe-pro-hx9-koptelefoon-korting"]
+    d = w.vv_deal(urls[0], VV_PAGE)
+    assert d["title"] == "OOQE PRO HX9 koptelefoon" and d["price"] == 36.94
+    pages = {w.VV_SITEMAP: VV_MAP, urls[0]: VV_PAGE}
+    assert len(w.vv_deals(lambda u: pages[u], set())) == 1

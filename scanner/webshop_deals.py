@@ -6,8 +6,9 @@ price with what private sellers ask on Marktplaats for the same model (same rule
 listings count too, because the deal is new). Every deal checked is kept for 30 days in the private repository
 (data/webshop-deals.json), so after two weeks the numbers say whether this is worth it.
 
-Since 15 Dec 2026 also iBOOD (Diede): new Dutch offer pages from its sitemap (see ibood_deals). Otherwise only the
-RSS feeds are read: no other shop pages, no Pepper deal pages, no search pages. The feed's text is not sent to
+Since 15 Dec 2026 also (Diede): iBOOD's daily deal mail in the bot's mailbox (its site blocks the reader) and
+VakantieVeilingen's new product auctions ("koop direct" price). No other shop pages, no Pepper deal pages, no
+search pages. The feed's text is not sent to
 Claude/Haiku (Pepper's robots.txt keeps AI crawlers out), the matching is the bot's own.
 """
 from __future__ import annotations
@@ -247,8 +248,122 @@ def ibood_deals(fetch, known: set, now: datetime) -> list[dict]:
     return out
 
 
-# iBOOD answers 403 to this honest reader from GitHub (15 Dec 2026): off; no tricks to get past a block
-def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bool = False) -> dict:
+# ---------------------------------------------------------------- iBOOD's newsletter (Diede, 15 Dec 2026)
+# iBOOD's site answers 403 to the reader from GitHub, so its daily deal mail is read instead, from the bot's
+# alerts mailbox (ALERTS_EMAIL, like the Troostwijk mails). Only mails from iBOOD are used; no link in them is
+# opened (no clicks, no tracking): title and price come from the mail itself. Mails are never stored.
+_PRICE = re.compile(r"€\s?(\d{1,5}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+),?-?")
+_NOT_DEAL_PRICE = re.compile(r"(?:verzend|bezorg|shipping|levering|korting|bespaar|save|t\.w\.v|twv)[^€]{0,20}€", re.I)
+_MAIL_JUNK = re.compile(r"^(?:bekijk|shop|koop|ontdek|bestel|naar|meer|lees|klik|bekijk deal|view|buy|afmelden|uitschrijven"
+                        r"|voorkeuren|privacy|webversie|online bekijken|app)\b", re.I)
+
+
+def ibood_mail_deals(html_text: str, sent: datetime | None) -> list[dict]:
+    """Deals in one iBOOD newsletter: for each link with a product name (its text or its image's alt text), the
+    lowest euro amount in the block around it ("van € 129,95 voor € 59,95": 59,95; shipping costs left out)."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html_text, "html.parser")
+    out, seen = [], set()
+    for a in soup.find_all("a"):
+        img = a.find("img")
+        title = " ".join(a.get_text(" ", strip=True).split()) or (img.get("alt", "").strip() if img else "")
+        if len(title) < 8 or _MAIL_JUNK.match(title) or "€" in title or normalize(title) in seen:
+            continue
+        block = a
+        price = None
+        for _ in range(6):  # climb to the cell or table that also holds the price
+            block = block.parent
+            if block is None:
+                break
+            text = " ".join(block.get_text(" ", strip=True).split())
+            text = _NOT_DEAL_PRICE.sub(" ", text)
+            amounts = [price_of(m.group(0)) for m in _PRICE.finditer(text)]
+            amounts = [x for x in amounts if x]
+            if amounts:
+                price = min(amounts)
+                break
+        if price is None:
+            continue
+        seen.add(normalize(title))
+        key = "ibood-mail:" + normalize(title)
+        out.append({"id": key, "title": title, "price": price, "shop": "iBOOD (mail)", "url": "https://www.ibood.com/nl/s-nl/",
+                    "category": "", "published": sent.isoformat() if sent else None, "feed": "ibood-mail"})
+    return out
+
+
+def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
+    from .mail_alerts import html_of
+    out = []
+    try:
+        messages = mailbox.messages(now - timedelta(days=days), limit=80)
+    except Exception as e:
+        log.warning("webshop deals: alerts mailbox: %s", e)
+        return out
+    mails = 0
+    for msg in messages:
+        sender = (msg.get("From") or "") + " " + (msg.get("Reply-To") or "")
+        if "ibood" not in sender.lower():
+            continue
+        mails += 1
+        try:
+            sent = parsedate_to_datetime(msg.get("Date")) if msg.get("Date") else None
+        except (TypeError, ValueError):
+            sent = None
+        out += ibood_mail_deals(html_of(msg), sent)
+    log.info("webshop deals: %d iBOOD mail%s, %d deals in them", mails, "" if mails == 1 else "s", len(out))
+    return out
+
+
+# ---------------------------------------------------------------- VakantieVeilingen (Diede, 15 Dec 2026)
+# robots.txt allows everything but /boeken/ and /checkout/; the terms (Dec 2024) only ban bid robots. Its
+# "auctions-new" sitemap lists new auctions; product ones (/producten/) are read once. The deal price is the
+# "Koop hem direct" price (auction and shipping costs included): what you would pay without bidding. No bids.
+VV_SITEMAP = "https://www.vakantieveilingen.nl/sitemaps/auctions-new.xml"
+VV_MAX = 40
+_VV_DIRECT = re.compile(r"direct[^€]{0,60}€\s?(\d{1,5}(?:\.\d{3})*(?:,\d{1,2})?)", re.I)
+
+
+def vv_urls(xml_text: str) -> list[str]:
+    return [loc for u in ET.fromstring(xml_text).iter(f"{_SITEMAP_NS}url")
+            if "/producten/" in (loc := (u.findtext(f"{_SITEMAP_NS}loc") or "").strip())]
+
+
+def vv_deal(url: str, page: str) -> dict | None:
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(page, "html.parser")
+    meta = soup.find("meta", attrs={"property": "og:title"})
+    h1 = soup.find("h1")
+    title = (h1.get_text(" ", strip=True) if h1 else "") or (meta.get("content", "") if meta else "")
+    m = _VV_DIRECT.search(" ".join(soup.get_text(" ", strip=True).split()))
+    if not title:
+        return None
+    return {"id": url, "title": html.unescape(title).strip(), "price": price_of(m.group(1)) if m else None,
+            "shop": "VakantieVeilingen (koop direct)", "url": url, "category": "", "published": None, "feed": "vakantieveilingen"}
+
+
+def vv_deals(fetch, known: set) -> list[dict]:
+    out = []
+    try:
+        urls = [u for u in vv_urls(fetch(VV_SITEMAP)) if u not in known][:VV_MAX]
+    except Exception as e:
+        log.warning("webshop deals: VakantieVeilingen sitemap: %s", e)
+        return out
+    for url in urls:
+        try:
+            d = vv_deal(url, fetch(url))
+        except Exception as e:
+            log.warning("webshop deals: VakantieVeilingen %s: %s", url.rsplit("/", 1)[-1], e)
+            continue
+        if d:
+            out.append(d)
+    log.info("webshop deals: VakantieVeilingen %d new product auctions read, %d with a direct price", len(urls),
+             sum(1 for d in out if d["price"]))
+    return out
+
+
+# iBOOD's site answers 403 to this honest reader from GitHub (15 Dec 2026): off; no tricks to get past a block
+def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bool = False, mailbox=None,
+        vakantieveilingen: bool = True) -> dict:
     """Read the feeds (fetch(url) -> text), judge deals not seen before, and return the new saved state."""
     saved = saved or {}
     deals = {d["id"]: d for d in saved.get("deals") or [] if isinstance(d, dict) and d.get("id")}
@@ -265,8 +380,9 @@ def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bo
                 continue
             old = deals.get(d["id"]) or {}
             deals[d["id"]] = {**judge(d, finder), "checked": old.get("checked") or now.isoformat(), "v": VERSION}
-    if ibood:
-        items = ibood_deals(fetch, set(deals), now)
+    items = (ibood_deals(fetch, set(deals), now) if ibood else []) + (ibood_mail(mailbox, now) if mailbox else []) \
+        + (vv_deals(fetch, set(deals)) if vakantieveilingen else [])
+    if items:
         fetched += len(items)
         for d in items:
             if d["id"] in deals and deals[d["id"]].get("v") == VERSION:
@@ -313,7 +429,8 @@ def main(root, now: datetime, dry_run: bool = False) -> int:
     saved = json.loads(local.read_text()) if local.exists() else {}
     http = Http(delay=float((config.get("http") or {}).get("delay_seconds") or 1.5))
     finder = PriceFinder(http, saved.get("prices") or {}, now, max_lookups=120)
-    state = run(fetch_feed, saved, now, finder)
+    from .mail_alerts import Mailbox
+    state = run(fetch_feed, saved, now, finder, mailbox=Mailbox.from_env())
     finder.prune()
     state["prices"] = finder.cache
     s = summary(state, now - timedelta(hours=1))
