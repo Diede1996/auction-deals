@@ -33,7 +33,7 @@ MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
 KEEP_DAYS = 30
 # not a product you can resell: subscriptions, vouchers, food, game codes, travel ("na cashback", "2+1 gratis" and
 # "met code" are fine: they only say how the price comes about)
-VERSION = 2  # bump when the judging changes: saved deals are judged again
+VERSION = 3  # bump when the judging changes: saved deals are judged again
 _SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|jaarabonnement|voucher|cadeaukaart|giftcard|tegoed"
                    r"|punten|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
                    r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
@@ -93,6 +93,8 @@ def plan(title: str) -> SearchPlan | None:
     p = plan_for(WatchItem(name="Webshop deal", keywords=[brand]), Lot("pepper", "x", title, "", None, None))
     if not p or p.kind != "exact" or not p.rules:
         return None
+    if re.search(r"(?<![a-z])tab(?![a-z])", normalize(title)) and "tab" not in p.searches[0].split():
+        return None  # "Galaxy Tab A11+" was looked up as the Galaxy A11 phone
     for rule in p.rules:
         rule.new_ok = True  # the deal is new: new listings by private sellers compare too
     return p

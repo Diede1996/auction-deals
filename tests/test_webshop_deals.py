@@ -43,6 +43,8 @@ def test_plan_needs_a_type_number():
     p = w.plan("Braun MultiQuick 9 MQ9135XI staafmixerset")
     assert p and p.kind == "exact" and all(r.new_ok for r in p.rules)
     assert w.plan("Knipex Platspitse Tang met Zijsnijder (Radiotang) | 160 mm") is None
+    tab = w.plan("Samsung Galaxy Tab A11+ 128GB (grijs) - na cashback")
+    assert tab is None or "tab" in tab.searches[0]
     lego = w.plan("LEGO Editions Voetbal 43019")
     assert lego and lego.searches == ["lego 43019"]
 
