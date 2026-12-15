@@ -157,3 +157,10 @@ def test_search_trouble_keeps_the_own_estimate_and_is_not_retried():
     n = len(client.calls)
     rough_price.run([lot("a", "Honda HRB 475")], {}, out, SETTINGS, NOW, client, max_search=5)
     assert len(client.calls) == n
+
+
+def test_a_lot_without_a_type_number_is_never_fairly_sure():
+    client = SearchClient(ANSWER)
+    out, _ = rough_price.run([lot("a", "Sloophamer HILTI"), lot("b", "Bosch GBH 2-26")], {}, {}, SETTINGS, NOW, client)
+    assert out["a"]["confidence"] == "laag" and out["b"]["confidence"] == "middel"
+    assert rough_price.has_type_number("iPhone 13 128GB") and not rough_price.has_type_number("Beamer Epson 2021")

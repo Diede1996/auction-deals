@@ -30,6 +30,7 @@ import base64
 import hashlib
 import json
 import logging
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -115,6 +116,16 @@ def candidates(lots: list[dict], adv: dict, now: datetime) -> list[dict]:
     return out
 
 
+TYPE_NUMBER = re.compile(r"\b(?=[a-z0-9./-]*\d)(?=[a-z0-9./-]*[a-z])[a-z0-9][a-z0-9./-]{1,}\b|\b\d{2,}\b|\b\d+-\d+\b", re.I)
+NOT_A_TYPE = re.compile(r"^\d+([.,]\d+)?(x|st|stuks|gb|tb|mm|cm|m|kg|w|kw|v|ah|l|inch|bar|pk|cc)$|^(19|20)\d\d$", re.I)
+
+
+def has_type_number(text: str) -> bool:
+    """A type number in the lot text ("HRX476", "GBH 2-26", "455 G9", "FAB28LB1"); counts, sizes, units and years
+    ("10x", "18V", "5.5", "2021") don't count."""
+    return any(not NOT_A_TYPE.match(m.group(0)) for m in TYPE_NUMBER.finditer(text or ""))
+
+
 def lot_prompt(lot: dict) -> str:
     lines = [f"LOT: {lot.get('title')}", f"Category: {lot.get('item')}"]
     if lot.get("units") and int(lot["units"]) > 1:
@@ -174,6 +185,7 @@ def ask(client, lot: dict, image: dict | None, search: bool = False) -> dict | N
             return ask(client, lot, None, False)
         return None
     if r.stop_reason != "end_turn":
+        log.info("rough price: Claude stopped (%s)%s", r.stop_reason, " with web search" if search else "")
         return ask(client, lot, image, False) if search else None
     texts = [b.text for b in r.content if getattr(b, "type", "") == "text" and getattr(b, "text", "").strip()]
     try:
@@ -181,14 +193,18 @@ def ask(client, lot: dict, image: dict | None, search: bool = False) -> dict | N
     except json.JSONDecodeError:
         j = None
     if not isinstance(j, dict):
+        log.info("rough price: no readable answer%s", " with web search" if search else "")
         return ask(client, lot, image, False) if search else None
     try:
         low, high = int(j.get("low") or 0), int(j.get("high") or 0)
     except (TypeError, ValueError):
         return None
     if low <= 0 or high < low:
+        log.info("rough price: no usable range (%s-%s)", low, high)
         return None
     j["low"], j["high"] = low, high
+    if j.get("confidence") != "laag" and not has_type_number(f"{lot.get('title')} {lot.get('description') or ''}"):
+        j["confidence"] = "laag"  # "Sloophamer HILTI": a brand and a kind of machine is no model (test 15 Dec 2026)
     j["photo"] = bool(image)
     j["searchTried"] = search
     used = getattr(getattr(getattr(r, "usage", None), "server_tool_use", None), "web_search_requests", None)
@@ -217,6 +233,8 @@ def entry_for(lot: dict, j: dict, now: datetime) -> dict:
 def refresh(entry: dict, lot: dict, settings: dict) -> dict:
     """Today's bid, careful max bid and the lot's details for the dashboard (Troostwijk lots aren't in the public
     data, so their title and link are kept here, in the private repository)."""
+    if entry.get("confidence") != "laag" and not has_type_number(f"{lot.get('title')} {lot.get('description') or ''}"):
+        entry["confidence"] = "laag"  # also for estimates saved before this rule
     mx = careful_max_bid(lot, settings, float(entry["low"]))
     nb = advice.next_bid(lot)
     units = max(1, int(lot.get("units") or 1))
@@ -340,7 +358,7 @@ def main_step(root, private, now: datetime, client, http=None, config: dict | No
                       http if cfg.get("photo", True) is not False else None,
                       max_ask=int(cfg.get("max_lots_per_run", MAX_ASK)), texts=texts,
                       max_search=int(cfg.get("web_searches_per_run", 0)))
-    log.info("rough price: %d lots without a price, %d asked now (%d with a web search, %d failed), "
-             "%d fairly sure with room to bid", counts["candidates"], counts["asked"], counts["searched"],
-             counts["failed"], counts["shown"])
+    log.info("rough price: %d lots without a price, %d asked now (%d failed), %d searched on the web (%d unsure of "
+             "the new price in all), %d fairly sure with room to bid", counts["candidates"], counts["asked"],
+             counts["failed"], counts["searched"], counts["wanted"], counts["shown"])
     return {"generated": now.isoformat(), "confidence": cfg.get("confidence") or ["middel", "hoog"], "lots": est}
