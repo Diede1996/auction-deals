@@ -8,10 +8,12 @@ the age, wear and new price", so Diede decides.
 How it works, once a day after Claude's buy advice (advice_ai.py):
 - lots without a Marktplaats price and without a price from Claude's advice, closing within 7 days, not wine,
   spirits, mixed lots or clothing (Vinted is the channel there), not always shown (Dyson);
-- Claude (Haiku) reads the title, the description and the lot's first photo, looks the new price up on the web
-  (one search per lot, Diede: "Ik wil wel dat het opgezocht wordt op internet, de nieuwprijs"), and names the
-  product, its new price and where it found it, the year it came out, the visible condition and a range of what private sellers ASK for it on Marktplaats
+- Claude (Haiku) reads the title, the description and the lot's first photo, and names the product, its new
+  price, the year it came out, the visible condition and a range of what private sellers ASK for it on Marktplaats
   (low-high, per piece), with how sure it is. Claude never sees the bid;
+- when Claude isn't sure of the new price (a model it doesn't know, or one from 2025 on), it is asked again with one
+  web search for the current Dutch new price, with the link (Diede: first own knowledge, search only when unsure;
+  about $0.01 a search, at most rough_price.web_searches_per_run a day);
 - the bot works out a careful max bid from the LOW end of that range, with Diede's usual rules (75% of the asking
   price, margin, EUR 25 per item / EUR 50 electronics, EUR 40 per lot, the drive);
 - each lot title is asked about once (saved under a hash of title and count); identical lots share one question;
@@ -54,6 +56,9 @@ From the lot text and photo, give:
 - newPrice: the current new price in EUR in the Netherlands of ONE piece (street price at a normal shop, not the
   list price), or null when you don't know the model. If the model is no longer sold, use its last new price.
 - newPriceSource: the shop or site (and its link) where you found the new price, or null when it's from memory.
+- newPriceSure: true only when you know this exact model and its current Dutch new price well (within ~15%) from
+  your own knowledge or a search. false when you are unsure, the model is new to you, or it may be a recent model
+  (2025 or later) whose price you can't know. The bot looks the price up on the web when this is false.
 - year: the year this model came on the market, or null.
 - condition: "nieuw" (new, in box), "zo goed als nieuw", "gebruikerssporen" (normal wear, scratches, dirt),
   "veel gebruikt" (heavy wear, rust, damage) or "onbekend". Judge from the photo and the text.
@@ -73,6 +78,7 @@ SCHEMA = {
         "product": {"type": "string"},
         "newPrice": {"type": ["integer", "null"]},
         "newPriceSource": {"type": ["string", "null"]},
+        "newPriceSure": {"type": "boolean"},
         "year": {"type": ["integer", "null"]},
         "condition": {"type": "string",
                       "enum": ["nieuw", "zo goed als nieuw", "gebruikerssporen", "veel gebruikt", "onbekend"]},
@@ -81,7 +87,7 @@ SCHEMA = {
         "confidence": {"type": "string", "enum": ["hoog", "middel", "laag"]},
         "reason": {"type": "string"},
     },
-    "required": ["product", "newPrice", "newPriceSource", "year", "condition", "low", "high", "confidence", "reason"],
+    "required": ["product", "newPrice", "newPriceSource", "newPriceSure", "year", "condition", "low", "high", "confidence", "reason"],
     "additionalProperties": False,
 }
 
@@ -202,7 +208,8 @@ def entry_for(lot: dict, j: dict, now: datetime) -> dict:
     return {"hash": text_hash(lot), "at": now.isoformat(),
             "product": str(j.get("product") or "")[:120], "newPrice": j.get("newPrice"),
             "newPriceSource": str(j.get("newPriceSource") or "")[:200] or None, "searched": j.get("searched"),
-            "searchTried": bool(j.get("searchTried")), "year": j.get("year"),
+            "searchTried": bool(j.get("searchTried")), "searchWanted": bool(j.get("searchWanted")),
+            "newPriceSure": j.get("newPriceSure"), "v": VERSION, "year": j.get("year"),
             "condition": j.get("condition"), "low": j["low"], "high": j["high"],
             "confidence": j.get("confidence"), "reason": str(j.get("reason") or "")[:300], "photo": j.get("photo")}
 
@@ -224,17 +231,29 @@ def refresh(entry: dict, lot: dict, settings: dict) -> dict:
     return entry
 
 
+VERSION = 2  # 2 (15 Dec 2026): own knowledge first, web search only when Claude isn't sure of the new price
+
+
+def needs_search(j: dict) -> bool:
+    """Look the new price up on the web (Diede, 15 Dec 2026: "eerst eigen kennis, alleen opzoeken als hij het model
+    niet kent of twijfelt"): Claude isn't sure of it, doesn't know it, or the model is from 2025 on (after what
+    Claude learned). Not for lots that don't say which model they are: a search can't find their price either."""
+    if j.get("confidence") == "laag" and not j.get("newPrice"):
+        return False
+    return not j.get("newPriceSure") or not j.get("newPrice") or (j.get("year") or 0) >= 2025
+
+
 def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, client, http=None,
         max_ask: int = MAX_ASK, workers: int = 4, texts: dict | None = None,
         max_search: int = 0) -> tuple[dict, dict]:
     """(estimates per lot key, counts). Lots asked about before on the same title keep their estimate.
+    First Claude answers from its own knowledge; lots where it isn't sure of the new price get a second question
+    with one web search, at most max_search a run (closing soonest first; the rest the next run).
     texts: lot descriptions saved by the scan (data/lot-texts.json in the private repository)."""
     if texts:
         lots = [{**lot, "description": texts[lot["key"]]} if texts.get(lot.get("key")) and not lot.get("description")
                 else lot for lot in lots]
-    if max_search > 0:  # with web search: only as many new lots as searches, the rest waits a day (soonest first)
-        max_ask = min(max_ask, max_search)
-    todo, out, same = [], {}, {}
+    todo, out, same, wait = [], {}, {}, []
     by_hash = {p["hash"]: p for p in old.values() if isinstance(p, dict) and p.get("hash")}
     found = sorted(candidates(lots, adv, now), key=lambda lot: advice._closes(lot))  # closing soonest first
     for lot in found:
@@ -242,33 +261,55 @@ def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, c
         prev = old.get(lot["key"])
         if not (prev and prev.get("hash") == h) and h in by_hash:  # the same lot title as one asked before
             prev = by_hash[h]
-        if prev and prev.get("hash") == h and (max_search <= 0 or prev.get("searchTried")):
-            out[lot["key"]] = refresh(dict(prev), lot, settings)
-        elif h in same:  # ten identical lots in this run: one question
+        if h in same:  # ten identical lots in this run: one question
             same[h].append(lot)
+        elif prev and prev.get("hash") == h and prev.get("v") == VERSION:
+            out[lot["key"]] = refresh(dict(prev), lot, settings)
+            if prev.get("searchWanted") and not prev.get("searchTried"):  # no search left last time
+                same[h] = [lot]
+                wait.append(lot)
         elif len(todo) < max_ask:
             same[h] = [lot]
             todo.append(lot)
     asked = searched = 0
-    if client and todo:
-        lock = threading.Lock()  # the photos one at a time (the bot's polite pace per site), Claude in parallel
+    lock = threading.Lock()  # the photos one at a time (the bot's polite pace per site), Claude in parallel
+    images: dict[str, dict | None] = {}
 
-        def one(args):
-            lot, search = args
-            with lock:
-                image = fetch_image(http, lot.get("image"))
-            return ask(client, lot, image, search)
-        flags = [i < max_search for i in range(len(todo))]
+    def one(args):
+        lot, search = args
+        with lock:
+            if lot["key"] not in images:
+                images[lot["key"]] = fetch_image(http, lot.get("image"))
+        return ask(client, lot, images[lot["key"]], search)
+
+    def save(lot, j):
+        entry = entry_for(lot, j, now)
+        for twin in same[text_hash(lot)]:
+            out[twin["key"]] = refresh(dict(entry), twin, settings)
+
+    if client and todo:
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-            answers = list(pool.map(one, zip(todo, flags)))
-        for lot, j, flag in zip(todo, answers, flags):
+            answers = list(pool.map(one, [(lot, False) for lot in todo]))
+        for lot, j in zip(todo, answers):
             if j:
-                j["searchTried"] = flag  # also when the search failed and Claude answered from memory: not every day again
                 asked += 1
-                searched += bool(j.get("searched"))
-                entry = entry_for(lot, j, now)
-                for twin in same[text_hash(lot)]:
-                    out[twin["key"]] = refresh(dict(entry), twin, settings)
+                j["searchWanted"] = needs_search(j)
+                save(lot, j)
+                if j["searchWanted"]:
+                    wait.append(lot)
+    if client and wait and max_search > 0:
+        wait.sort(key=lambda lot: advice._closes(lot))
+        go = wait[:max_search]
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            answers = list(pool.map(one, [(lot, True) for lot in go]))
+        for lot, j in zip(go, answers):
+            if j and j.get("searched"):
+                j["searchWanted"] = True
+                save(lot, j)
+                searched += 1
+            for twin in same[text_hash(lot)]:  # tried: not again tomorrow, even when the search found nothing
+                if twin["key"] in out:
+                    out[twin["key"]]["searchTried"] = True
     # lots that got a price since, or closed: keep closed ones a little while (the extension window)
     for key, prev in old.items():
         if key in out or not isinstance(prev, dict):
@@ -277,6 +318,7 @@ def run(lots: list[dict], adv: dict, old: dict, settings: dict, now: datetime, c
         if closes and now - timedelta(hours=KEEP_HOURS) < datetime.fromisoformat(closes) < now:
             out[key] = prev
     counts = {"candidates": len(found), "asked": asked, "searched": searched,
+              "wanted": sum(1 for e in out.values() if e.get("searchWanted")),
               "failed": len(todo) - asked if client else 0,
               "shown": sum(1 for e in out.values() if e.get("room") and e.get("confidence") in ("hoog", "middel"))}
     return out, counts

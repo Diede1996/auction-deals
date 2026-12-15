@@ -95,35 +95,65 @@ def test_bad_answers_are_dropped_and_closed_lots_kept_briefly():
     assert set(out) == {"gone"}
 
 
-def test_web_search_budget_and_identical_lots_share_one_question():
-    class SearchClient(Client):
-        def create(self, **kw):
-            self.calls.append(kw)
-            searched = bool(kw.get("tools"))
-            return NS(stop_reason="end_turn",
-                      content=([NS(type="server_tool_use")] if searched else []) +
-                              [NS(type="text", text="Ik zoek even."), NS(type="text", text=json.dumps(self.answer))],
-                      usage=NS(server_tool_use=NS(web_search_requests=1 if searched else 0)))
-    client = SearchClient(ANSWER)
+class SearchClient(Client):
+    """Unsure of the new price without a search for titles in `unsure`; with a search: sure, with a link."""
+    def __init__(self, answer, unsure=()):
+        super().__init__(answer)
+        self.unsure = unsure
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        searched = bool(kw.get("tools"))
+        text = kw["messages"][0]["content"][-1]["text"]
+        a = dict(self.answer, newPriceSure=searched or not any(u in text for u in self.unsure))
+        if searched:
+            a["newPriceSource"] = "Coolblue https://www.coolblue.nl/x"
+        return NS(stop_reason="end_turn",
+                  content=([NS(type="server_tool_use")] if searched else []) +
+                          [NS(type="text", text="Ik zoek even."), NS(type="text", text=json.dumps(a))],
+                  usage=NS(server_tool_use=NS(web_search_requests=1 if searched else 0)))
+
+
+def test_own_knowledge_first_search_only_when_unsure_within_budget():
+    client = SearchClient(ANSWER, unsure=("Samsung", "Honda", "Stihl"))
     lots = [lot("a", "Samsung S34C652UA", days=1), lot("b", "Samsung S34C652UA", days=1),
-            lot("c", "Honda HRB 475", days=2), lot("d", "Stihl FS 55", days=3)]
+            lot("c", "Honda HRB 475", days=2), lot("d", "Stihl FS 55", days=3), lot("e", "Makita DHR243", days=3)]
     out, counts = rough_price.run(lots, {}, {}, SETTINGS, NOW, client, max_search=2)
-    assert set(out) == {"a", "b", "c"}  # d waits a day: only 2 searches
-    assert len(client.calls) == 2 and all(c["tools"][0]["type"].startswith("web_search") for c in client.calls)
-    assert counts["searched"] == 2 and out["a"]["searched"] is True
-    # next day: d is asked, a/b/c keep theirs; a new lot with the same title as a reuses it
-    lots.append(lot("e", "Samsung S34C652UA", days=4))
+    assert set(out) == {"a", "b", "c", "d", "e"}  # everyone gets an estimate from Claude's own knowledge
+    plain = [c for c in client.calls if not c.get("tools")]
+    search = [c for c in client.calls if c.get("tools")]
+    assert len(plain) == 4 and len(search) == 2  # identical a/b asked once; Makita known: no search
+    assert out["a"]["searched"] and out["b"]["newPriceSource"].startswith("Coolblue") and out["c"]["searched"]
+    assert out["d"]["searchWanted"] and not out["d"]["searched"] and not out["e"]["searchWanted"]
+    assert counts["searched"] == 2
+    # the next run: only d's search, nothing asked again; a new lot with a known title reuses it
+    lots.append(lot("f", "Samsung S34C652UA", days=4))
+    n = len(client.calls)
     out2, counts = rough_price.run(lots, {}, out, SETTINGS, NOW, client, max_search=2)
-    assert set(out2) == {"a", "b", "c", "d", "e"} and len(client.calls) == 3
+    assert len(client.calls) == n + 1 and client.calls[-1].get("tools")
+    assert out2["d"]["searched"] and out2["f"]["searched"] and counts["asked"] == 0
+    # and after that: nothing at all
+    n = len(client.calls)
+    rough_price.run(lots, {}, out2, SETTINGS, NOW, client, max_search=2)
+    assert len(client.calls) == n
 
 
-def test_search_trouble_falls_back_to_own_knowledge():
-    class Picky(Client):
+def test_no_search_for_lots_without_a_model():
+    client = SearchClient({**ANSWER, "confidence": "laag", "newPrice": None}, unsure=("Grasmaaier",))
+    out, counts = rough_price.run([lot("a", "Grasmaaier Honda")], {}, {}, SETTINGS, NOW, client, max_search=5)
+    assert not out["a"]["searchWanted"] and len(client.calls) == 1
+
+
+def test_search_trouble_keeps_the_own_estimate_and_is_not_retried():
+    class Picky(SearchClient):
         def create(self, **kw):
             if kw.get("tools"):
                 self.calls.append(kw)
                 raise RuntimeError("web search is not enabled for this organization")
             return super().create(**kw)
-    client = Picky(ANSWER)
+    client = Picky(ANSWER, unsure=("Honda",))
     out, counts = rough_price.run([lot("a", "Honda HRB 475")], {}, {}, SETTINGS, NOW, client, max_search=5)
-    assert out["a"]["low"] == 120 and out["a"]["searched"] is False and counts["searched"] == 0
+    assert out["a"]["low"] == 120 and not out["a"]["searched"] and out["a"]["searchTried"]
+    n = len(client.calls)
+    rough_price.run([lot("a", "Honda HRB 475")], {}, out, SETTINGS, NOW, client, max_search=5)
+    assert len(client.calls) == n
