@@ -31,9 +31,11 @@ SELL_SHARE = 0.85  # what you get of the median asking price (Vinted/Marktplaats
 MIN_PROFIT = 25.0  # a hit: at least this much left after buying (Diede's minimum per item)
 MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
 KEEP_DAYS = 30
-# not a product you can resell: subscriptions, vouchers, food, games codes, clothing sizes etc.
-_SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|gratis|korting|kortingscode|code|voucher|cadeaukaart|giftcard|tegoed"
-                   r"|cashback|punten|maand|maanden|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
+# not a product you can resell: subscriptions, vouchers, food, game codes, travel ("na cashback", "2+1 gratis" and
+# "met code" are fine: they only say how the price comes about)
+VERSION = 2  # bump when the judging changes: saved deals are judged again
+_SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|jaarabonnement|voucher|cadeaukaart|giftcard|tegoed"
+                   r"|punten|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
                    r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
                    r"|vakantie|hotel|vlucht|reis)(?![a-z0-9])")
 _TEMP = re.compile(r"^\s*-?\d+°\s*-\s*")  # "121° - Knipex ...": Pepper's vote temperature
@@ -143,9 +145,10 @@ def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder) -> dict:
             continue
         fetched += len(items)
         for d in items:
-            if d["id"] in deals:
+            if d["id"] in deals and deals[d["id"]].get("v") == VERSION:
                 continue
-            deals[d["id"]] = {**judge(d, finder), "checked": now.isoformat()}
+            old = deals.get(d["id"]) or {}
+            deals[d["id"]] = {**judge(d, finder), "checked": old.get("checked") or now.isoformat(), "v": VERSION}
     cutoff = now - timedelta(days=KEEP_DAYS)
     kept = [d for d in deals.values() if datetime.fromisoformat(d["checked"]) >= cutoff]
     kept.sort(key=lambda d: d["checked"], reverse=True)
