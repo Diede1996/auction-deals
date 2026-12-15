@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-from .identify import Rule, SearchPlan, brand_in, plan_for
+from .identify import Rule, SearchPlan, brand_in, plan_for, quantity
 from .models import Lot, WatchItem
 from .pricing import PriceFinder
 from .util import normalize
@@ -35,7 +35,7 @@ MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
 KEEP_DAYS = 30
 # not a product you can resell: subscriptions, vouchers, food, game codes, travel ("na cashback", "2+1 gratis" and
 # "met code" are fine: they only say how the price comes about)
-VERSION = 5  # bump when the judging changes: saved deals are judged again
+VERSION = 6  # bump when the judging changes: saved deals are judged again
 _SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|jaarabonnement|voucher|cadeaukaart|giftcard|tegoed"
                    r"|punten|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
                    r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
@@ -134,7 +134,10 @@ def judge(deal: dict, finder: PriceFinder) -> dict:
     if est.kind != "exact":
         out["rough"] = True  # no type number: compared by brand and product words (est.search says which)
         out["search"] = est.search or out["search"]
-    resale = round(est.median * SELL_SHARE, 2)
+    count = quantity(clean_title(deal["title"]))  # "12x Björn Borg boxershort": the deal is 12 pieces
+    resale = round(est.median * SELL_SHARE * count, 2)
+    if count > 1:
+        out["pieces"] = count
     profit = round(resale - deal["price"], 2)
     return {**out, "status": "hit" if profit >= MIN_PROFIT else "te weinig marge", "median": est.median,
             "count": est.count, "resale": resale, "profit": profit, "mp": est.url,
@@ -258,16 +261,20 @@ _MAIL_JUNK = re.compile(r"^(?:bekijk|shop|koop|ontdek|bestel|naar|meer|lees|klik
                         r"|voorkeuren|privacy|webversie|online bekijken|app)\b", re.I)
 
 
+_NU = re.compile(r"\bNu!?\s*(?:€\s?)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+(?:,-)?)", re.I)
+
+
 def ibood_mail_deals(html_text: str, sent: datetime | None) -> list[dict]:
-    """Deals in one iBOOD newsletter: for each link with a product name (its text or its image's alt text), the
-    lowest euro amount in the block around it ("van € 129,95 voor € 59,95": 59,95; shipping costs left out)."""
+    """Deals in one iBOOD newsletter. Each deal block reads "<name> Adviesprijs 399,00 55% Nu! 179,00" (no € sign):
+    the name is the link text, the price the amount after "Nu!" (or else the lowest euro amount in the block)."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html_text, "html.parser")
     out, seen = [], set()
     for a in soup.find_all("a"):
         img = a.find("img")
         title = " ".join(a.get_text(" ", strip=True).split()) or (img.get("alt", "").strip() if img else "")
-        if len(title) < 8 or _MAIL_JUNK.match(title) or "€" in title or normalize(title) in seen:
+        if len(title) < 8 or _MAIL_JUNK.match(title) or "€" in title or "@" in title or normalize(title) in seen \
+                or title.lower() in ("product image",):
             continue
         block = a
         price = None
@@ -276,37 +283,23 @@ def ibood_mail_deals(html_text: str, sent: datetime | None) -> list[dict]:
             if block is None:
                 break
             text = " ".join(block.get_text(" ", strip=True).split())
-            text = _NOT_DEAL_PRICE.sub(" ", text)
-            amounts = [price_of(m.group(0)) for m in _PRICE.finditer(text)]
-            amounts = [x for x in amounts if x]
+            if len(text) > 600:
+                break  # past this deal's own block
+            m = _NU.search(text)
+            if m:
+                price = price_of(m.group(1))
+                break
+            amounts = [x for x in (price_of(m.group(0)) for m in _PRICE.finditer(_NOT_DEAL_PRICE.sub(" ", text))) if x]
             if amounts:
                 price = min(amounts)
                 break
-        if price is None:
+        if not price:
             continue
         seen.add(normalize(title))
-        key = "ibood-mail:" + normalize(title)
-        out.append({"id": key, "title": title, "price": price, "shop": "iBOOD (mail)", "url": "https://www.ibood.com/nl/s-nl/",
-                    "category": "", "published": sent.isoformat() if sent else None, "feed": "ibood-mail"})
+        out.append({"id": "ibood-mail:" + normalize(title), "title": title, "price": price, "shop": "iBOOD (mail)",
+                    "url": "https://www.ibood.com/nl/s-nl/", "category": "", "published": sent.isoformat() if sent else None,
+                    "feed": "ibood-mail"})
     return out
-
-
-def _diag_mail(body: str) -> None:
-    """TEMPORARY (15 Dec 2026): an iBOOD mail gave no deals; save its link structure privately to fix the reader."""
-    from bs4 import BeautifulSoup
-
-    from . import private_repo
-    soup = BeautifulSoup(body, "html.parser")
-    rows = []
-    for a in soup.find_all("a")[:120]:
-        img = a.find("img")
-        parent = a.parent.parent if a.parent is not None and a.parent.parent is not None else a.parent
-        rows.append({"text": a.get_text(" ", strip=True)[:120], "alt": (img.get("alt") if img else None),
-                     "host": (a.get("href") or "")[:40], "around": " ".join((parent.get_text(" ", strip=True) if parent else "").split())[:300]})
-    text = " ".join(soup.get_text(" ", strip=True).split())
-    euros = [m.start() for m in re.finditer("€", text)][:40]
-    private_repo.put_json("diag/ibood-mail.json", {"links": rows, "euro_snippets": [text[max(0, i - 120):i + 30] for i in euros],
-                                                     "length": len(body)}, "iBOOD mail structure (temporary) [skip ci]")
 
 
 def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
@@ -331,10 +324,7 @@ def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
             sent = parsedate_to_datetime(msg.get("Date")) if msg.get("Date") else None
         except (TypeError, ValueError):
             sent = None
-        found = ibood_mail_deals(body, sent)
-        if not found:
-            _diag_mail(body)
-        out += found
+        out += ibood_mail_deals(body, sent)
     log.info("webshop deals: %d iBOOD mail%s, %d deals in them", mails, "" if mails == 1 else "s", len(out))
     return out
 

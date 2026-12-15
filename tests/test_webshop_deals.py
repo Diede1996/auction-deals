@@ -128,6 +128,18 @@ class FakeMailbox:
         return self.msgs
 
 
+REAL_MAIL = """<table><tr><td><a href="https://u1.ct.sendgrid.net/x"><img alt="Product Image"></a></td>
+<td><a href="https://u1.ct.sendgrid.net/y">Bissell CrossWave Hydroscrub Select Stofzuiger met Dweilfunctie 4284N</a>
+<p>Adviesprijs 399,00</p><p>55%</p><p>Nu! 179,00</p></td></tr>
+<tr><td><a href="https://u1.ct.sendgrid.net/z">Apple iPhone 18 Pro 1 TB</a> Adviesprijs 2.229,00 10% Nu! 1.999,00</td></tr>
+<tr><td><a href="mailto:ibood@mail.ibood.com">ibood@mail.ibood.com</a></td></tr></table>"""
+
+
+def test_ibood_real_mail_layout():
+    deals = w.ibood_mail_deals(REAL_MAIL, NOW)
+    assert [(d["title"][:7], d["price"]) for d in deals] == [("Bissell", 179.0), ("Apple i", 1999.0)]
+
+
 def test_ibood_mail():
     deals = w.ibood_mail_deals(MAIL, NOW)
     assert [(d["title"], d["price"]) for d in deals] == [("Makita DHP484Z accu klopboormachine", 79.95),
