@@ -39,10 +39,12 @@ def test_parse_feed():
     assert deals[1]["price"] == 1305.62 and deals[2]["price"] is None
 
 
-def test_plan_needs_a_type_number():
+def test_plan_exact_or_rough():
     p = w.plan("Braun MultiQuick 9 MQ9135XI staafmixerset")
     assert p and p.kind == "exact" and all(r.new_ok for r in p.rules)
-    assert w.plan("Knipex Platspitse Tang met Zijsnijder (Radiotang) | 160 mm") is None
+    rough = w.plan("Bose QuietComfort hoofdtelefoon (2e gen.), Zwart, voor €240,95 bij Amazon")
+    assert rough and rough.kind == "general" and "240" not in rough.searches[0]
+    assert w.clean_title("[Amazon BE] Anker powerbank voor €69,99") == "Anker powerbank"
     tab = w.plan("Samsung Galaxy Tab A11+ 128GB (grijs) - na cashback")
     assert tab is None or "tab" in tab.searches[0]
     lego = w.plan("LEGO Editions Voetbal 43019")
@@ -67,10 +69,10 @@ def test_run_and_summary():
     state = w.run(lambda url: FEED, {}, NOW, FakeFinder(100))
     by = {d["title"][:5]: d for d in state["deals"]}
     assert by["Braun"]["status"] == "hit" and by["Braun"]["profit"] == 41.25  # 85 - 43,75
-    assert by["Anker"]["status"] == "geen typenummer"
+    assert by["Anker"]["status"] == "te weinig marge" and by["Anker"]["rough"]  # no type number: rough comparison
     assert by["Spoti"]["status"] == "goedkoop"
     s = w.summary(state)
-    assert len(s["hits"]) == 1 and s["compared"] == 1
+    assert len(s["hits"]) == 1 and s["compared"] == 2
     # seen deals are not checked again
     finder = FakeFinder(100)
     again = w.run(lambda url: FEED, state, NOW, finder)

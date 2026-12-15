@@ -33,12 +33,17 @@ MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
 KEEP_DAYS = 30
 # not a product you can resell: subscriptions, vouchers, food, game codes, travel ("na cashback", "2+1 gratis" and
 # "met code" are fine: they only say how the price comes about)
-VERSION = 3  # bump when the judging changes: saved deals are judged again
+VERSION = 4  # bump when the judging changes: saved deals are judged again
 _SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|jaarabonnement|voucher|cadeaukaart|giftcard|tegoed"
                    r"|punten|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
                    r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
                    r"|vakantie|hotel|vlucht|reis)(?![a-z0-9])")
 _TEMP = re.compile(r"^\s*-?\d+°\s*-\s*")  # "121° - Knipex ...": Pepper's vote temperature
+# shop and price talk in Pepper titles: "... voor €240,95 bij Amazon.nl", "@ Coolblue", "[Amazon BE]", "(grijs) - na cashback"
+_TITLE_NOISE = [re.compile(p, re.I) for p in (
+    r"\s+(?:voor|vanaf|nu|slechts|v\.a\.?)\s+€\s?[\d.,]+.*$", r"\s+€\s?[\d.,]+.*$", r"\s+@\s+.*$", r"\s+bij\s+[A-Z][\w.]*.*$",
+    r"^\s*\[[^\]]*\]\s*", r"\s+-\s+na cashback.*$", r"\s*\((?:grijs|zwart|wit|blauw|rood|groen|roze|zilver)\)",
+)]
 _LEGO = re.compile(r"(?<![a-z0-9])lego(?![a-z0-9]).*?(?<![0-9])(\d{5})(?![0-9])")
 
 
@@ -79,9 +84,16 @@ def parse_feed(xml_text: str, feed: str = "heet") -> list[dict]:
     return out
 
 
+def clean_title(title: str) -> str:
+    for rx in _TITLE_NOISE:
+        title = rx.sub("", title)
+    return title.strip(" -|,") or title
+
+
 def plan(title: str) -> SearchPlan | None:
-    """An exact Marktplaats comparison, or None: only deals that name a brand and a type number are compared
-    (a rough comparison of "Knipex tang" or "Marshall speaker" says too little about a new product's value)."""
+    """How to compare the deal on Marktplaats: the exact model when the title names a type number, otherwise a
+    rough comparison by brand and product words (kind "general"; Diede wants those too, 15 Dec 2026)."""
+    title = clean_title(title)
     lego = _LEGO.search(normalize(title))
     if lego:
         code = lego.group(1)
@@ -91,7 +103,7 @@ def plan(title: str) -> SearchPlan | None:
     if not brand or not brand.isalpha() or len(brand) < 3:
         return None
     p = plan_for(WatchItem(name="Webshop deal", keywords=[brand]), Lot("pepper", "x", title, "", None, None))
-    if not p or p.kind != "exact" or not p.rules:
+    if not p or p.kind not in ("exact", "general") or not p.rules:
         return None
     if re.search(r"(?<![a-z])tab(?![a-z])", normalize(title)) and "tab" not in p.searches[0].split():
         return None  # "Galaxy Tab A11+" was looked up as the Galaxy A11 phone
@@ -115,6 +127,9 @@ def judge(deal: dict, finder: PriceFinder) -> dict:
     out = {**deal, "model": p.model, "search": p.searches[0]}
     if not est:
         return {**out, "status": "te weinig op Marktplaats"}
+    if est.kind != "exact":
+        out["rough"] = True  # no type number: compared by brand and product words (est.search says which)
+        out["search"] = est.search or out["search"]
     resale = round(est.median * SELL_SHARE, 2)
     profit = round(resale - deal["price"], 2)
     return {**out, "status": "hit" if profit >= MIN_PROFIT else "te weinig marge", "median": est.median,
@@ -151,6 +166,10 @@ def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder) -> dict:
                 continue
             old = deals.get(d["id"]) or {}
             deals[d["id"]] = {**judge(d, finder), "checked": old.get("checked") or now.isoformat(), "v": VERSION}
+    for key, d in list(deals.items()):  # judged by older rules and no longer in the feeds: judge again
+        if d.get("v") != VERSION:
+            base = {k: d.get(k) for k in ("id", "title", "price", "shop", "url", "category", "published", "feed")}
+            deals[key] = {**judge(base, finder), "checked": d.get("checked") or now.isoformat(), "v": VERSION}
     cutoff = now - timedelta(days=KEEP_DAYS)
     kept = [d for d in deals.values() if datetime.fromisoformat(d["checked"]) >= cutoff]
     kept.sort(key=lambda d: d["checked"], reverse=True)
