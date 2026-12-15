@@ -8,6 +8,8 @@ Same sums as the Finance tab of the dashboard (scanner/dashboard_private.js):
   saved   = new price minus cost, only on what you kept for yourself (a partly sold lot: the kept share)
   inStock = paid for what's still for sale
   byMonth = real profit of paid sales per calendar month (sales without a date go in undatedProfit)
+  byYear  = real profit per year (Diede, 2026-12-15): the year a sale was made; an old sale without a date counts
+            in the year it was bought. earnedThisYear = this year's row. earned stays the total over all years.
   capital = working capital as on the Finance tab: stock at cost + real profit, without personal items,
             next to settings.capital_goal and settings.monthly_goal from watchlist.yml (optional third argument)
 
@@ -98,6 +100,29 @@ def _by_month(items):
             m["sales"] += 1
     rows = [{**m, "profit": round(m["profit"], 2), "soldFor": round(m["soldFor"], 2)} for _, m in sorted(months.items())]
     return rows, round(undated, 2)
+
+
+def _by_year(items):
+    years = {}
+    real, _ = real_profits(items)
+    for it in items:
+        if it.get("personal"):
+            continue
+        for i, s in enumerate(_sales(it)):
+            if s.get("unpaid"):
+                continue
+            day = str(s.get("date") or "")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                day = str(it.get("bought") or "")
+            year = day[:4] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) else "unknown"
+            price = float(s.get("price") or 0)
+            y = years.setdefault(year, {"year": year, "profit": 0.0, "perPiece": 0.0, "soldFor": 0.0, "sales": 0})
+            y["profit"] += real.get((id(it), i), 0.0)
+            y["perPiece"] += price - _sale_cost(it, s)
+            y["soldFor"] += price
+            y["sales"] += 1
+    return [{**y, "profit": round(y["profit"], 2), "perPiece": round(y["perPiece"], 2), "soldFor": round(y["soldFor"], 2)}
+            for _, y in sorted(years.items())]
 
 
 def _lot_key(it):
@@ -204,10 +229,13 @@ def summarize(data, now=None, settings=None):
     new_value = sum(v for v in (_kept_new_value(it) for it in items) if v is not None)
     r = lambda x: round(x, 2)  # noqa: E731
     by_month, undated = _by_month(items)
+    by_year = _by_year(items)
+    this_year = (now or datetime.now(timezone.utc)).strftime("%Y")
     return {
         "updatedAt": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "earned": r(earned),
         "earnedPerPiece": r(revenue - cost),
+        "earnedThisYear": next((y["profit"] for y in by_year if y["year"] == this_year), 0.0),
         "soldFor": r(revenue),
         "costOfSold": r(cost),
         "earnedPctOfCost": r((revenue - cost) / cost * 100) if cost else None,
@@ -229,6 +257,7 @@ def summarize(data, now=None, settings=None):
         "soldItems": sorted(_sold_rows(items), key=lambda x: x["cost"] - x["price"]),
         "byMonth": by_month,
         "undatedProfit": undated,
+        "byYear": by_year,
         "capital": _capital(items, settings),
         "lots": sorted(lots, key=lambda x: (not x["open"], x["back"] >= x["cost"], -x["cost"])),
     }

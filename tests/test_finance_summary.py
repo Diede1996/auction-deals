@@ -102,3 +102,20 @@ def test_capital_counts_real_profit_only():
         {"id": "b", "status": "stock", "paid": 50, "lotOf": lot},
     ]}
     assert summarize(data, NOW)["capital"] == {"inStock": 50, "profit": 0, "have": 50}
+
+
+def test_profit_per_year():
+    data = {"items": [
+        {"status": "sold", "paid": 40, "bought": "2024-06-18", "sales": [{"price": 90}]},  # old sale, no date: year bought
+        {"status": "sold", "paid": 100, "bought": "2025-12-20", "sales": [{"price": 250, "date": "2026-01-05"}]},
+        {"status": "sold", "paid": 10, "sales": [{"price": 30, "date": "2026-10-02"}]},
+        {"status": "sold", "paid": 5, "sales": [{"price": 20}]},  # no dates at all
+        {"status": "stock", "paid": 60, "sales": [{"price": 99, "date": "2026-11-17", "unpaid": True}]},
+    ]}
+    s = summarize(data, NOW)
+    years = {y["year"]: y for y in s["byYear"]}
+    assert years["2024"]["profit"] == 50 and years["2024"]["sales"] == 1
+    assert years["2026"]["profit"] == 170 and years["2026"]["perPiece"] == 170 and years["2026"]["sales"] == 2
+    assert years["unknown"]["profit"] == 15
+    assert s["earnedThisYear"] == 170
+    assert s["earned"] == 235  # total over all years stays the same

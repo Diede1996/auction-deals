@@ -962,6 +962,10 @@
   }
 
   /* ---------- Finance ---------- */
+  function saleYear(r) {
+    if (r.date) return r.date.slice(0, 4);
+    return validDay(r.it.bought) ? r.it.bought.slice(0, 4) : null;
+  }
   function moneyView(box) {
     var all = items().filter(matches);
     var R = realProfits(false), RA = realProfits(true);
@@ -988,10 +992,18 @@
     var cap = capitalPanel();
     if (cap) box.append(cap);
     box.append(platformPanel());
+    /* Diede 15-12: profit this year and profit over all years as two tiles. A sale counts in the year it was sold;
+       an old sale without a date counts in the year it was bought. */
+    var year = String(new Date().getFullYear());
+    var yr = rows.filter(function (r) { return saleYear(r) === year; });
+    var yRev = yr.reduce(function (t, r) { return t + r.price; }, 0), yCost = yr.reduce(function (t, r) { return t + r.cost; }, 0);
+    var yReal = yr.reduce(function (t, r) { return t + r.real; }, 0);
+    var waitNote = waiting.length && Math.abs(soon) >= 0.5 ? " · " + money(soon) + " more once " + (waiting.length === 1 ? "1 buyer pays" : waiting.length + " buyers pay") : "";
     box.append(tiles([
-      { label: "Earned", value: money(real), note: "real profit: only what came in after a purchase had paid itself back" +
-        " · per piece " + money(rev - cost) + " (" + pctOf(rev - cost, cost) + " of what the sold pieces cost)" +
-        (waiting.length && Math.abs(soon) >= 0.5 ? " · " + money(soon) + " more once " + (waiting.length === 1 ? "1 buyer pays" : waiting.length + " buyers pay") : ""), primary: true },
+      { label: "Profit " + year, value: money(yReal), note: "real profit from sales in " + year + " · per piece " + money(yRev - yCost) +
+        " (" + pctOf(yRev - yCost, yCost) + " of what the sold pieces cost)" + waitNote, primary: true },
+      { label: "Total profit", value: money(real), note: "real profit over all years: only what came in after a purchase had paid itself back" +
+        " · per piece " + money(rev - cost) + " (" + pctOf(rev - cost, cost) + " of what the sold pieces cost)" },
       { label: "Saved", value: money(saved), note: "new price minus what you paid, on the " + withNew.length + " items you kept for yourself" },
       { label: "Money in stock", value: money(inStock), note: "paid for what's still for sale" }
     ]));
@@ -1080,7 +1092,7 @@
         money(LIMIT) + " in a year on that platform (DAC7). ⚠ = 75% of either." }));
   }
   /* the monthly profit goal (watchlist.yml settings.monthly_goal): paid sales this calendar month against the goal,
-     always over everything (not the search or category filter), the same sums as "Earned" */
+     always over everything (not the search or category filter), the same sums as "Total profit" */
   function goalPanel() {
     var goal = AD.settings ? +(AD.settings().monthly_goal || 0) : 0;
     if (!(goal > 0)) return null;
@@ -1233,7 +1245,7 @@
     var dated = rows.filter(function (r) { return r.date; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
     var start = undated.reduce(function (t, r) { return t + r.real; }, 0);
     if (!dated.length) {
-      return el("p", { "class": "small", text: rows.length ? "Earned so far: " + money(start) + ". Sales you record from now on (with their date) build the line here." :
+      return el("p", { "class": "small", text: rows.length ? "Total profit so far: " + money(start) + ". Sales you record from now on (with their date) build the line here." :
         "Your profit builds up here as you record sales." });
     }
     var pts = [{ t: Date.parse(dated[0].date) - 86400000 * 7, v: start }], run = start;
