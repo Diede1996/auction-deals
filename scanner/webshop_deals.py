@@ -247,7 +247,8 @@ def ibood_deals(fetch, known: set, now: datetime) -> list[dict]:
     return out
 
 
-def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bool = True) -> dict:
+# iBOOD answers 403 to this honest reader from GitHub (15 Dec 2026): off; no tricks to get past a block
+def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bool = False) -> dict:
     """Read the feeds (fetch(url) -> text), judge deals not seen before, and return the new saved state."""
     saved = saved or {}
     deals = {d["id"]: d for d in saved.get("deals") or [] if isinstance(d, dict) and d.get("id")}
