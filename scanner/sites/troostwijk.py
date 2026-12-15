@@ -287,8 +287,13 @@ def fetch_lots(ctx: SiteContext, session=None) -> list[Lot]:
         regular = auction.title in ctx.regular
         cache[auction.auction_id] = {
             "read": now.isoformat(), "complete": complete, "title": auction.title, "town": town,
-            "regular": regular,
+            "regular": regular, "pages": reader.pages - before,
             "lots": [r for r in records if r["open"] and r["title"] and wanted(r["title"], phrases)]}
+        # one line per auction read, to see which auction names never hold a watchlist lot (Diede asked 15 Dec
+        # 2026 whether a filter on the auction name would save pages)
+        log.info("troostwijk auction read: %d pages, %d lots, %d watchlist | %s",
+                 reader.pages - before, len(records), len(cache[auction.auction_id]["lots"]),
+                 " ".join(auction.title.split())[:120])
         # the other lots of this auction: only for the "outside your watchlist" screen, never cached
         for rec in records:
             if (rec["open"] and rec["title"] and not wanted(rec["title"], phrases)
