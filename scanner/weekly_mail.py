@@ -93,11 +93,12 @@ def webshop_lines(state: dict | None, now: datetime) -> list[str]:
     for d in hits[:8]:
         lines.append(f'• <a href="{attr(d.get("url") or "")}">{esc(d["title"][:80])}</a>\n'
                      f"   {fmt_eur(d['price'])} bij {esc(d.get('shop') or '?')} · Marktplaats {fmt_eur(d['median'])} "
-                     f"({d['count']}x) · winst ±{fmt_eur(d['profit'])}")
+                     f"({d['count']}x{', ruw' if d.get('rough') else ''}) · winst ±{fmt_eur(d['profit'])}")
     c = s["counts"]
     lines.append(f"Vergeleken: {s['compared']} · geen typenummer: {c.get('geen typenummer', 0)} · "
                  f"te weinig op Marktplaats: {c.get('te weinig op Marktplaats', 0)} · te weinig marge: {c.get('te weinig marge', 0)}")
-    lines += ["Winst = 85% van de Marktplaats-mediaan min de dealprijs, zonder verzending en tijd.", ""]
+    lines += ["Winst = 85% van de Marktplaats-mediaan min de dealprijs, zonder verzending en tijd. "
+                 "'ruw' = geen typenummer, vergeleken op merk en productwoorden: check zelf of het hetzelfde is.", ""]
     return lines
 
 

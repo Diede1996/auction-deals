@@ -42,3 +42,5 @@ jobs:
         run: python -m scanner webshop
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          ALERTS_EMAIL: ${{ secrets.ALERTS_EMAIL }}               # iBOOD's deal mail in the bot's mailbox
+          ALERTS_APP_PASSWORD: ${{ secrets.ALERTS_APP_PASSWORD }}
