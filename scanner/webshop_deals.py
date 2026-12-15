@@ -33,7 +33,7 @@ MIN_PRICE = 20.0  # cheaper deals are not worth a sale's half hour
 KEEP_DAYS = 30
 # not a product you can resell: subscriptions, vouchers, food, game codes, travel ("na cashback", "2+1 gratis" and
 # "met code" are fine: they only say how the price comes about)
-VERSION = 4  # bump when the judging changes: saved deals are judged again
+VERSION = 5  # bump when the judging changes: saved deals are judged again
 _SKIP = re.compile(r"(?<![a-z0-9])(?:abonnement|jaarabonnement|voucher|cadeaukaart|giftcard|tegoed"
                    r"|punten|sim only|simonly|ebook|e book|game pass|ps plus|spotify|netflix"
                    r"|disney|videoland|chips|koffie|cups|capsules|pods|chocolade|bier|wijn|whisky|sokken|tickets?"
@@ -44,6 +44,8 @@ _TITLE_NOISE = [re.compile(p, re.I) for p in (
     r"\s+(?:voor|vanaf|nu|slechts|v\.a\.?)\s+€\s?[\d.,]+.*$", r"\s+€\s?[\d.,]+.*$", r"\s+@\s+.*$", r"\s+bij\s+[A-Z][\w.]*.*$",
     r"^\s*\[[^\]]*\]\s*", r"\s+-\s+na cashback.*$", r"\s*\((?:grijs|zwart|wit|blauw|rood|groen|roze|zilver)\)",
 )]
+# brands that are also ordinary Dutch words: "Anker" is an anchor ("Anker ketting 25 m")
+_NOT_THE_BRAND = {"anker": ("ketting", "kg", "boot", "bootanker", "touw", "lijn", "dreg")}
 _LEGO = re.compile(r"(?<![a-z0-9])lego(?![a-z0-9]).*?(?<![0-9])(\d{5})(?![0-9])")
 
 
@@ -122,7 +124,7 @@ def judge(deal: dict, finder: PriceFinder) -> dict:
     p = plan(deal["title"])
     if not p:
         return {**deal, "status": "geen typenummer"}
-    item = WatchItem(name="Webshop deal", keywords=[p.brand or "x"])
+    item = WatchItem(name="Webshop deal", keywords=[p.brand or "x"], exclude=list(_NOT_THE_BRAND.get(p.brand or "", ())))
     est = finder.for_plan(item, p, prefix="webshop")
     out = {**deal, "model": p.model, "search": p.searches[0]}
     if not est:
