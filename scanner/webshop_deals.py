@@ -291,6 +291,24 @@ def ibood_mail_deals(html_text: str, sent: datetime | None) -> list[dict]:
     return out
 
 
+def _diag_mail(body: str) -> None:
+    """TEMPORARY (15 Dec 2026): an iBOOD mail gave no deals; save its link structure privately to fix the reader."""
+    from bs4 import BeautifulSoup
+
+    from . import private_repo
+    soup = BeautifulSoup(body, "html.parser")
+    rows = []
+    for a in soup.find_all("a")[:120]:
+        img = a.find("img")
+        parent = a.parent.parent if a.parent is not None and a.parent.parent is not None else a.parent
+        rows.append({"text": a.get_text(" ", strip=True)[:120], "alt": (img.get("alt") if img else None),
+                     "host": (a.get("href") or "")[:40], "around": " ".join((parent.get_text(" ", strip=True) if parent else "").split())[:300]})
+    text = " ".join(soup.get_text(" ", strip=True).split())
+    euros = [m.start() for m in re.finditer("€", text)][:40]
+    private_repo.put_json("diag/ibood-mail.json", {"links": rows, "euro_snippets": [text[max(0, i - 120):i + 30] for i in euros],
+                                                     "length": len(body)}, "iBOOD mail structure (temporary) [skip ci]")
+
+
 def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
     from .mail_alerts import html_of
     out = []
@@ -313,7 +331,10 @@ def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
             sent = parsedate_to_datetime(msg.get("Date")) if msg.get("Date") else None
         except (TypeError, ValueError):
             sent = None
-        out += ibood_mail_deals(body, sent)
+        found = ibood_mail_deals(body, sent)
+        if not found:
+            _diag_mail(body)
+        out += found
     log.info("webshop deals: %d iBOOD mail%s, %d deals in them", mails, "" if mails == 1 else "s", len(out))
     return out
 
