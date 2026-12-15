@@ -730,7 +730,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     if (adv && adv.price != null && adv.verdict !== "niet") { market = adv.price * Math.max(1, lot.units || 1); source = "claude"; }
     else if (adv && (adv.verdict === "niet" || adv.price == null)) claudeNo = true;
     /* a lot priced from your own price table (clothing, from your Vinted sales) needs no Claude check */
-    var unchecked = CLAUDE_ONLY && own == null && !adv && lot.site !== "mpdeal" && lot.marketSource !== "table";
+    var unchecked = CLAUDE_ONLY && own == null && !adv && lot.site !== "mpdeal" && lot.marketSource !== "table" &&
+      !lot.alwaysShow;  /* always shown (Dyson): keep the bot's Marktplaats max bid as information */
     /* the bid you'd have to place now: the starting bid, or the current bid + one step */
     var bid = lot.nextBid != null ? lot.nextBid : (lot.bid || 0), costNow = cost(bid), resale = null, caps = [];
     var minMargin = lot.itemMinMargin != null ? lot.itemMinMargin * 100 :
@@ -1316,7 +1317,7 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
       lot.regular ? el("span", { "class": "tag regular", title: "Trial: from an ordinary auction, not a bankruptcy, closure, estate, Domeinen or IT auction" }, "🏷 regular auction") : null,
       lot.alwaysShow ? (lot.item === "Clothing"
         ? el("span", { "class": "tag", title: "No price: the bot can't read Vinted. Ask Claude in the project for a Vinted check of this lot" }, "👕 own check")
-        : el("span", { "class": "tag", title: "Always shown, whatever the margin, max bid or distance (watchlist.yml always_show)" }, "🍷 always shown")) : null,
+        : el("span", { "class": "tag", title: "Always shown, whatever the margin, max bid or distance (watchlist.yml always_show)" }, (lot.item === "Wine" || lot.item === "Spirits" ? "🍷" : "📌") + " always shown")) : null,
       lot.followed ? el("span", { "class": "tag heart", title: "You put a heart on it at Troostwijk: never hidden as too far" }, "❤️ you follow it") : null,
       el("span", { text: lot.siteName }),
       el("span", { "class": "auction", title: lot.auction, text: lot.auction }));
@@ -1572,7 +1573,8 @@ dialog.pdlg::backdrop { background: rgba(10, 10, 9, .45); }
     var favKeys = Object.keys(favs);
     var isMp = function (r) { return r.lot.site === "mpdeal"; };  /* Marktplaats bargains: tab removed 2 Dec 2026, never shown */
     /* wine and spirits have their own tab too (Diede, 12 Nov 2026) */
-    var isDrink = function (r) { return !isMp(r) && (!!r.lot.alwaysShow || r.lot.item === "Wine" || r.lot.item === "Spirits"); };
+    /* only drinks: other always_show items (Dyson, Diede 15 Dec 2026) stay under Lots */
+    var isDrink = function (r) { return !isMp(r) && (r.lot.item === "Wine" || r.lot.item === "Spirits"); };
     /* clothing has its own tab, priced or not, also above the max bid (Diede, 3 Dec 2026): Diede judges it and asks
        Claude for a Vinted check, because the bot can't read Vinted */
     var isClothes = function (r) { return !isMp(r) && CLOTHES_ITEMS.indexOf(r.lot.item) >= 0; };

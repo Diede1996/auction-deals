@@ -62,6 +62,18 @@ def run(argv: list[str] | None = None) -> int:
         items = {i.name: i for i in (WatchItem.from_dict(d) for d in watchlist.get("items") or [])}
         favs = {f.get("key") for f in (data.get("favorites") or {}).get("items") or []}
         if items and data.get("lots"):
+            # a renamed or split item ("Dyson / robot vacuum" -> "Dyson" + "Robot vacuum", 2026-12-15): its lots go
+            # to the first item they match now, and always_show follows the item, so the page changes right away
+            order = list(items.values())
+            for lot in data["lots"]:
+                if lot.get("item") == REPAIR_LABEL:
+                    continue
+                if lot.get("item") not in items:
+                    new = next((i for i in order if matches(i, lot.get("title") or "")), None)
+                    if new:
+                        lot["item"] = new.name
+                if lot.get("item") in items:
+                    lot["alwaysShow"] = items[lot["item"]].always_show or None
             data["lots"] = [lot for lot in data["lots"] if lot.get("followed") or lot.get("key") in favs
                             or lot.get("item") == REPAIR_LABEL
                             or (lot.get("item") in items and matches(items[lot["item"]], lot.get("title") or ""))]

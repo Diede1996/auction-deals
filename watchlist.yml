@@ -29,7 +29,7 @@
 #   min_profit         (optional) minimum profit in euros per item for this item, instead of settings.min_profit
 #   price_check        (optional) false = no Marktplaats price; the lot is shown for you to judge yourself
 #   always_show        (optional) true = always on the dashboard: never hidden for margin, max bid, distance, age or
-#                      defects (wine and spirits you share out among people you know; Diede 2026-11-11)
+#                      defects (spirits you share out among people you know, Diede 2026-11-11; Dyson, 2026-12-15)
 
 settings:
   resale_factor: 0.75
@@ -41,6 +41,16 @@ settings:
   transport_margin: 0.15
   transport_min_value: 100
 items:
+# Diede, 2026-12-15: every Dyson lot (hair tools, vacuums, fans...) always shown, also without profit, too far or
+# above the max bid. First in the list, so "Dyson" wins over any other item. Few excludes on purpose: "Airwrap met
+# opzetstukken/borstels" or "V15 met accu en lader" is a whole set; only spare-part lots are left out. The Marktplaats
+# price and max bid stay as information.
+- name: Dyson
+  min_margin: 0.15
+  min_profit: 50
+  keywords: [dyson]
+  exclude: [onderdeel, onderdelen, reserveonderdeel, reserveonderdelen]
+  always_show: true
 - name: Monitor
   # only these brands (Diede, 2026-10-29)
   keywords: [dell monitor, acer monitor, samsung monitor, hp monitor, philips monitor, dell beeldscherm,
@@ -185,10 +195,11 @@ items:
   keywords: [sonos, bose, epson beamer, epson projector, benq beamer, benq projector, beamer, projector]
   exclude: [projectiescherm, scherm, doek, projectiedoek, beugel, plafondbeugel, wandbeugel, houder, standaard,
     beamerlamp, lamp, kabel, afstandsbediening, tas, overheadprojector, overhead, onderdeel, onderdelen]
-- name: Dyson / robot vacuum
+- name: Robot vacuum
+  # Dyson has its own item at the top of the list (always shown); other brands keep the normal rules
   min_margin: 0.15
   min_profit: 50
-  keywords: [dyson, robotstofzuiger, roomba, irobot, roborock, ecovacs]
+  keywords: [robotstofzuiger, roomba, irobot, roborock, ecovacs]
   exclude: [onderdeel, onderdelen, accu, batterij, filter, borstel, opzetstuk, hulpstuk, lader, oplader, houder,
     wandhouder, standaard]
 - name: Mixed lot
