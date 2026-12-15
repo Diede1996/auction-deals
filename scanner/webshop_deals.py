@@ -295,21 +295,25 @@ def ibood_mail(mailbox, now: datetime, days: int = 2) -> list[dict]:
     from .mail_alerts import html_of
     out = []
     try:
-        messages = mailbox.messages(now - timedelta(days=days), limit=80)
+        messages = mailbox.messages(now - timedelta(days=days), limit=120)
     except Exception as e:
         log.warning("webshop deals: alerts mailbox: %s", e)
         return out
     mails = 0
     for msg in messages:
         sender = (msg.get("From") or "") + " " + (msg.get("Reply-To") or "")
-        if "ibood" not in sender.lower():
+        body = html_of(msg)
+        # a mail forwarded by Diede comes from Diede: then the forwarded header ("Van: iBOOD ...") or the links say it
+        forwarded = re.search(r"(?:van|from)\s*:\s*[^\n<]{0,80}ibood", re.sub(r"<[^>]+>", " ", body), re.I) \
+            or body.lower().count("ibood.com") >= 5
+        if "ibood" not in sender.lower() and not forwarded:
             continue
         mails += 1
         try:
             sent = parsedate_to_datetime(msg.get("Date")) if msg.get("Date") else None
         except (TypeError, ValueError):
             sent = None
-        out += ibood_mail_deals(html_of(msg), sent)
+        out += ibood_mail_deals(body, sent)
     log.info("webshop deals: %d iBOOD mail%s, %d deals in them", mails, "" if mails == 1 else "s", len(out))
     return out
 
