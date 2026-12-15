@@ -86,3 +86,27 @@ def test_low_margin_and_mail():
     assert webshop_lines(None, NOW) == []
     text = "\n".join(webshop_lines(w.run(lambda url: FEED, {}, NOW, FakeFinder(100)), NOW))
     assert "1 hit van 3 deals" in text and "Braun MultiQuick" in text
+
+
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.ibood.com/nl/s-nl/o/makita-dlx4195jx1-lxt-18v-combiset/11251314</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://www.ibood.com/nl/s-nl/o/oud/1</loc><lastmod>2026-09-26</lastmod></url>
+<url><loc>https://www.ibood.com/be/s-be/o/belgisch/2</loc><lastmod>2026-12-15</lastmod></url>
+</urlset>"""
+
+PAGE = """<html><head><meta property="og:title" content="iBOOD | Makita">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product",
+"name":"Makita DLX4195JX1 LXT 18V combiset","offers":{"@type":"Offer","price":"399.95","priceCurrency":"EUR"}}]}</script>
+</head></html>"""
+
+
+def test_ibood():
+    urls = w.ibood_urls(SITEMAP, NOW)
+    assert urls == ["https://www.ibood.com/nl/s-nl/o/makita-dlx4195jx1-lxt-18v-combiset/11251314"]
+    d = w.ibood_deal(urls[0], PAGE)
+    assert d["title"] == "Makita DLX4195JX1 LXT 18V combiset" and d["price"] == 399.95 and d["shop"] == "iBOOD"
+    pages = {w.IBOOD_SITEMAP: SITEMAP, urls[0]: PAGE}
+    deals = w.ibood_deals(lambda u: pages[u], set(), NOW)
+    assert len(deals) == 1
+    assert w.ibood_deals(lambda u: pages[u], {urls[0]}, NOW) == []

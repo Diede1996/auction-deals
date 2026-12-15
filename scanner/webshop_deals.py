@@ -6,7 +6,8 @@ price with what private sellers ask on Marktplaats for the same model (same rule
 listings count too, because the deal is new). Every deal checked is kept for 30 days in the private repository
 (data/webshop-deals.json), so after two weeks the numbers say whether this is worth it.
 
-Only the RSS feed is read: no shop pages, no Pepper deal pages, no search pages. The feed's text is not sent to
+Since 15 Dec 2026 also iBOOD (Diede): new Dutch offer pages from its sitemap (see ibood_deals). Otherwise only the
+RSS feeds are read: no other shop pages, no Pepper deal pages, no search pages. The feed's text is not sent to
 Claude/Haiku (Pepper's robots.txt keeps AI crawlers out), the matching is the bot's own.
 """
 from __future__ import annotations
@@ -139,19 +140,114 @@ def judge(deal: dict, finder: PriceFinder) -> dict:
             "examples": [{"price": x["price"], "title": x["title"], "url": x.get("url")} for x in est.listings[:5]]}
 
 
-USER_AGENT = "auction-deals/1.0 (private RSS reader; github.com/Diede1996/auction-deals)"
+USER_AGENT = "auction-deals/1.0 (private deal reader)"
+
+
+_LAST_HIT: dict[str, float] = {}
 
 
 def fetch_feed(url: str) -> str:
     """The feed with plain requests and an honest user agent (not the browser-like client used elsewhere)."""
+    import time
+
     import requests
-    r = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml"},
-                     timeout=30)
+    host = url.split("/")[2]
+    wait = 2.0 - (time.monotonic() - _LAST_HIT.get(host, 0.0))
+    if wait > 0:
+        time.sleep(wait)  # one request per 2 s per site
+    _LAST_HIT[host] = time.monotonic()
+    r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
     r.raise_for_status()
     return r.text
 
 
-def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder) -> dict:
+# iBOOD (Diede, 15 Dec 2026): robots.txt allows everything except /en/ and /es/; its offers sitemap lists every
+# Dutch deal page (/nl/s-nl/o/...). New ones (lastmod within IBOOD_DAYS) are read once, slowly, at most IBOOD_MAX
+# pages a run. The price comes from the page's structured data (JSON-LD / meta tags).
+IBOOD_SITEMAP = "https://www.ibood.com/sitemap/offers.xml"
+IBOOD_DAYS = 2
+IBOOD_MAX = 40
+_SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+
+def ibood_urls(xml_text: str, now: datetime, days: float = IBOOD_DAYS) -> list[str]:
+    """Dutch iBOOD offer pages changed in the last `days`, newest first."""
+    out = []
+    for u in ET.fromstring(xml_text).iter(f"{_SITEMAP_NS}url"):
+        loc = (u.findtext(f"{_SITEMAP_NS}loc") or "").strip()
+        mod = (u.findtext(f"{_SITEMAP_NS}lastmod") or "").strip()
+        if "/nl/s-nl/o/" not in loc or not mod:
+            continue
+        try:
+            t = datetime.fromisoformat(mod.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=now.tzinfo)
+        if now - t <= timedelta(days=days):
+            out.append((t, loc))
+    return [loc for _, loc in sorted(out, reverse=True)]
+
+
+def _ld_products(page: str):
+    import json
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        stack = data if isinstance(data, list) else [data]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, dict):
+                if x.get("@type") in ("Product", ["Product"]):
+                    yield x
+                stack.extend(v for v in x.values() if isinstance(v, (dict, list)))
+            elif isinstance(x, list):
+                stack.extend(x)
+
+
+def ibood_deal(url: str, page: str) -> dict | None:
+    """Title and current price of one iBOOD offer page; None when the page doesn't say."""
+    title, price = None, None
+    for prod in _ld_products(page):
+        title = title or prod.get("name")
+        offers = prod.get("offers")
+        for o in offers if isinstance(offers, list) else [offers]:
+            if isinstance(o, dict) and price is None:
+                price = price_of(str(o.get("price") or o.get("lowPrice") or "")) if (o.get("price") or o.get("lowPrice")) else None
+    if not title:
+        m = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', page)
+        title = html.unescape(m.group(1)) if m else None
+    if price is None:
+        m = re.search(r'<meta[^>]+(?:property|itemprop)="(?:product:price:amount|price)"[^>]+content="([^"]+)"', page)
+        price = price_of(m.group(1)) if m else None
+    if not title:
+        return None
+    return {"id": url, "title": html.unescape(title).strip(), "price": price, "shop": "iBOOD", "url": url,
+            "category": "", "published": None, "feed": "ibood"}
+
+
+def ibood_deals(fetch, known: set, now: datetime) -> list[dict]:
+    out = []
+    try:
+        urls = [u for u in ibood_urls(fetch(IBOOD_SITEMAP), now) if u not in known][:IBOOD_MAX]
+    except Exception as e:
+        log.warning("webshop deals: iBOOD sitemap: %s", e)
+        return out
+    for url in urls:
+        try:
+            d = ibood_deal(url, fetch(url))
+        except Exception as e:
+            log.warning("webshop deals: iBOOD %s: %s", url, e)
+            continue
+        if d:
+            out.append(d)
+    log.info("webshop deals: iBOOD %d new offer pages read, %d with a title", len(urls), len(out))
+    return out
+
+
+def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder, ibood: bool = True) -> dict:
     """Read the feeds (fetch(url) -> text), judge deals not seen before, and return the new saved state."""
     saved = saved or {}
     deals = {d["id"]: d for d in saved.get("deals") or [] if isinstance(d, dict) and d.get("id")}
@@ -162,6 +258,14 @@ def run(fetch, saved: dict | None, now: datetime, finder: PriceFinder) -> dict:
         except Exception as e:  # feed down or changed: try again next run
             log.warning("webshop deals: %s feed: %s", feed, e)
             continue
+        fetched += len(items)
+        for d in items:
+            if d["id"] in deals and deals[d["id"]].get("v") == VERSION:
+                continue
+            old = deals.get(d["id"]) or {}
+            deals[d["id"]] = {**judge(d, finder), "checked": old.get("checked") or now.isoformat(), "v": VERSION}
+    if ibood:
+        items = ibood_deals(fetch, set(deals), now)
         fetched += len(items)
         for d in items:
             if d["id"] in deals and deals[d["id"]].get("v") == VERSION:
