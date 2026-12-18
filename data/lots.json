@@ -3,8 +3,8 @@
   "enabled": true,
   "error": null,
   "extraPerKm": 0.0,
-  "fuel": 1.799,
-  "fuelSource": "Belgian maximum price Euro 95 E10 from 2026-12-10",
+  "fuel": 1.77,
+  "fuelSource": "Belgian maximum price Euro 95 E10 from 2026-12-18",
   "home": true,
   "include": true,
   "kmpl": 16.0,
@@ -23,36 +23,7 @@
  },
  "favorites": {
   "issue": 1,
-  "items": [
-   {
-    "added": "2026-12-14T11:50:42.113Z",
-    "auction": "Bedrijfsbeëindiging Holy Moly Pizza – mobiele pizzeria’s, pizzaoven en horecainventaris",
-    "bid": 80,
-    "closes": "2026-12-15T13:10:00+00:00",
-    "item": "Garden tools",
-    "key": "troostwijk:A1-52732-41",
-    "maxBid": 220,
-    "pickup": "Amsterdam",
-    "site": "troostwijk",
-    "siteName": "Troostwijk",
-    "title": "2025 Kärcher K7 Smart Control Hogedrukreiniger",
-    "url": "https://www.troostwijkauctions.com/nl/l/2025-karcher-k7-smart-control-hogedrukreiniger-A1-52732-41"
-   },
-   {
-    "added": "2026-12-14T11:53:21.885Z",
-    "auction": "Wegens herorganisatie, bedrijfswagen, hoogwerkers en gereedschappen",
-    "bid": 80,
-    "closes": "2026-12-15T13:44:00+00:00",
-    "item": "Power tools",
-    "key": "troostwijk:A1-52429-52",
-    "maxBid": 142,
-    "pickup": "Ter Aar",
-    "site": "troostwijk",
-    "siteName": "Troostwijk",
-    "title": "Makita HM1213C Breekhamer",
-    "url": "https://www.troostwijkauctions.com/nl/l/makita-hm1213c-breekhamer-A1-52429-52"
-   }
-  ]
+  "items": []
  },
  "fees": [
   {
@@ -133,2117 +104,15 @@
    "vat": 0.21
   }
  ],
- "generated": "2026-12-17T04:04:27.554550+00:00",
+ "generated": "2026-12-18T04:01:51.241173+00:00",
  "kinds": "all",
  "lots": [
   {
    "alwaysShow": null,
-   "auction": "Containers + vrachtwagen",
-   "bid": 30.0,
-   "bidFromEmail": false,
-   "bids": 2,
-   "closes": "2026-12-17T18:05:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-05T04:02:07.560507+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/770350/1c_kleinOK.jpeg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:770350",
-   "location": "Beselare",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "makita",
-    "kind": "exact",
-    "model": "MR001GZ01",
-    "note": "exact model Makita MR001GZ01 (type number from the lot description)",
-    "search": "https://www.marktplaats.nl/q/makita+werfradio+mr001gz01/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/makita+werfradio+mr001gz01/",
-   "nextBid": 35.0,
-   "pickup": "Poort 6, 8980 Beselare, België",
-   "pickupWhen": "Mon 21 Dec, 09:00–10:30",
-   "premium": 0.19,
-   "regular": true,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "Werfradio Makita",
-   "transport": false,
-   "trip": null,
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/770350",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Containers + vrachtwagen",
-   "bid": 90.0,
-   "bidFromEmail": false,
-   "bids": 5,
-   "closes": "2026-12-17T18:05:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 2,
-   "delivery": false,
-   "firstSeen": "2026-12-05T04:02:07.560507+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/770352/1e_kleinOK.jpeg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:770352",
-   "location": "Beselare",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items",
-    "search": "https://www.marktplaats.nl/q/makita+haakseslijper/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/makita+haakseslijper/",
-   "nextBid": 95.0,
-   "pickup": "Poort 6, 8980 Beselare, België",
-   "pickupWhen": "Mon 21 Dec, 09:00–10:30",
-   "premium": 0.19,
-   "regular": true,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "2x Haakseslijper Makita",
-   "transport": false,
-   "trip": null,
-   "units": 2,
-   "url": "https://www.openbare-verkopen.be/lot/770352",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 35.0,
-   "bidFromEmail": false,
-   "bids": 4,
-   "closes": "2026-12-17T18:11:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769102/P1730419_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769102",
-   "location": "Zandvoorde, Oostende",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "makita",
-    "kind": "exact",
-    "model": "1202C",
-    "note": "exact model Makita 1202C (type number from the lot description)",
-    "search": "https://www.marktplaats.nl/q/makita+breekhamer+1202c/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/makita+breekhamer+1202c/",
-   "nextBid": 40.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "Breekhamer MAKITA",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769102",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 290.0,
-   "bidFromEmail": false,
-   "bids": 24,
-   "closes": "2026-12-17T18:11:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769103/P1730424_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769103",
-   "location": "Zandvoorde, Oostende",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hilti",
-    "kind": "exact",
-    "model": "TE 1500",
-    "note": "exact model Hilti TE 1500 (type number from the lot description)",
-    "search": "https://www.marktplaats.nl/q/hilti+sloophamer+te+1500/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/hilti+sloophamer+te+1500/",
-   "nextBid": 300.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "Sloophamer HILTI",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769103",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 120.0,
-   "bidFromEmail": false,
-   "bids": 10,
-   "closes": "2026-12-17T18:36:00+00:00",
-   "closesDay": null,
-   "combo": "Hooggeleedstraat 16 + Edward Vlietinckstraat 8c",
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769177/P1730881_kleinOK.JPG",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769177",
-   "location": "Zandvoorde, Oostende",
-   "market": 425.0,
-   "marketSource": "marktplaats",
-   "maxBid": 167.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 3,
-    "high": 485.0,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 275.0,
-      "title": "Festool RO 150 E Rotex Excentrische Schuurmachine",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2463713660-festool-ro-150-e-rotex-excentrische-schuurmachine"
-     },
-     {
-      "kind": "fixed",
-      "price": 425.0,
-      "title": "Festool ROTEX RO 150 FEQ-Plus Excenterschuurmachine",
-      "url": "https://www.marktplaats.nl/v/tuin-en-terras/hand-tuingereedschap/m2467917752-festool-rotex-ro-150-feq-plus-excenterschuurmachine"
-     },
-     {
-      "kind": "fixed",
-      "price": 485.0,
-      "title": "Festool Rotex RO 150 FEQ Excenterschuurmachine",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2476080806-festool-rotex-ro-150-feq-excenterschuurmachine"
-     }
-    ],
-    "low": 275.0,
-    "median": 425.0,
-    "model": "RO 150",
-    "outliers": [],
-    "prices": [
-     275.0,
-     425.0,
-     485.0
-    ],
-    "query": "festool ro 150",
-    "url": "https://www.marktplaats.nl/q/festool+excenterschuurmachine+ro+150/"
-   },
-   "mpPlan": {
-    "brand": "festool",
-    "kind": "exact",
-    "model": "RO 150",
-    "note": "exact model Festool RO 150 (type number from the lot description)",
-    "search": "https://www.marktplaats.nl/q/festool+excenterschuurmachine+ro+150/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/festool+excenterschuurmachine+ro+150/",
-   "nextBid": 130.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "Excenterschuurmachine Elektrische + vlakschuurmachine FESTOOL",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769177",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Faillissementsveiling: Dengo B.V. deel 2: Machines, auto’s en heftrucks",
-   "bid": 131.0,
-   "bidFromEmail": false,
-   "bids": 25,
-   "closes": "2026-12-17T18:36:05+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-09T04:04:22.166552+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://onlineveilingmeester.nl/images/original/2026-12-01/4a14ab38-7294-484a-ada3-b7638232fd95/20261201_133733.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "onlineveilingmeester:1934316",
-   "location": "Oosterwolde",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "metabo",
-    "kind": "exact",
-    "model": "PKF 255",
-    "note": "exact model Metabo PKF 255",
-    "search": "https://www.marktplaats.nl/q/metabo+zaagtafel+pkf+255/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/metabo+zaagtafel+pkf+255/",
-   "nextBid": 141.0,
-   "pickup": "Moskampweg 7, 8431GB Oosterwolde",
-   "pickupWhen": "Thu 24 Dec, 09:00–15:00",
-   "premium": 0.17,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "onlineveilingmeester",
-   "siteName": "Onlineveilingmeester",
-   "stepEstimated": false,
-   "title": "Zaagtafel Metabo, PKF 255 V8",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 41.49,
-    "from": "home",
-    "km": 184.5,
-    "min": 153
-   },
-   "units": 1,
-   "url": "https://onlineveilingmeester.nl/nl/veilingen/9756/kavels/25",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 20.0,
-   "bidFromEmail": false,
-   "bids": 0,
-   "closes": "2026-12-17T18:37:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769179/P1730892_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769179",
-   "location": "Zandvoorde, Oostende",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items",
-    "search": "https://www.marktplaats.nl/q/metabo+boormachines/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/metabo+boormachines/",
-   "nextBid": 20.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": false,
-   "title": "2 boormachines METABO/HITACHI",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769179",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 15.0,
-   "bidFromEmail": false,
-   "bids": 0,
-   "closes": "2026-12-17T18:38:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769183/P1730914_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769183",
-   "location": "Zandvoorde, Oostende",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items",
-    "search": "https://www.marktplaats.nl/q/makita+stiftfrees+boormachine/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/makita+stiftfrees+boormachine/",
-   "nextBid": 15.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": false,
-   "title": "stiftfrees MAKITA + boormachine",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769183",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 15.0,
-   "bidFromEmail": false,
-   "bids": 1,
-   "closes": "2026-12-17T18:38:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769184/P1730919_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769184",
-   "location": "Zandvoorde, Oostende",
-   "market": 65.0,
-   "marketSource": "marktplaats",
-   "maxBid": 1.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 7,
-    "high": 150.0,
-    "kind": "general",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 30.0,
-      "title": "haakse slijptool 125mm 230V makita + bosch",
-      "url": "https://www.marktplaats.nl/v/tuin-en-terras/hand-tuingereedschap/m2469369273-haakse-slijptool-125mm-230v-makita-bosch"
-     },
-     {
-      "kind": "fixed",
-      "price": 40.0,
-      "title": "Makita 9607NB haakse slijper",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-slijpmachines/m2463267622-makita-9607nb-haakse-slijper"
-     },
-     {
-      "kind": "fixed",
-      "price": 60.0,
-      "title": "Makita GA4030 Haakse Slijper 720W in koffer",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-slijpmachines/m2473147214-makita-ga4030-haakse-slijper-720w-in-koffer"
-     },
-     {
-      "kind": "fixed",
-      "price": 65.0,
-      "title": "Makita haakse slijper 9079s",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-slijpmachines/m2453877074-makita-haakse-slijper-9079s"
-     },
-     {
-      "kind": "bid",
-      "price": 140.0,
-      "title": "Makita GA9020R Haakse Slijper 230mm incl. koffer",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-zaagmachines/m2477015872-makita-ga9020r-haakse-slijper-230mm-incl-koffer"
-     },
-     {
-      "kind": "bid",
-      "of": 2,
-      "price": 150.0,
-      "title": "2x Makita 18V Haakse Slijptollen - Gebruikt",
-      "total": 300.0,
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-slijpmachines/m2467702311-2x-makita-18v-haakse-slijptollen-gebruikt"
-     },
-     {
-      "kind": "bid",
-      "price": 189.95,
-      "title": "Makita GA029GZ 40 V accu Haakse slijper 125 mm XGT slijptol",
-      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-slijpmachines/m2436133440-makita-ga029gz-40-v-accu-haakse-slijper-125-mm-xgt-slijptol"
-     }
-    ],
-    "low": 40.0,
-    "median": 65.0,
-    "model": null,
-    "outliers": [],
-    "prices": [
-     30.0,
-     40.0,
-     60.0,
-     65.0,
-     140.0,
-     150.0,
-     189.95
-    ],
-    "query": "makita haakse",
-    "url": "https://www.marktplaats.nl/q/makita+haakse/"
-   },
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items",
-    "search": "https://www.marktplaats.nl/q/makita+haakse+slijpers+elektrische/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/makita+haakse+slijpers+elektrische/",
-   "nextBid": 16.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "2 elektrische haakse slijpers \n MAKITA",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769184",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Kunstsmederij – metaalbewerkingsmachines",
-   "bid": 50.0,
-   "bidFromEmail": false,
-   "bids": 9,
-   "closes": "2026-12-17T18:41:00+00:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-12-03T03:46:22.960940+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.openbare-verkopen.be/sites/default/files/styles/3_2_small/public/auto_import_lots/images/lots/769192/P1730968_kleinOK.JPG",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Power tools",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "openbareverkopen:769192",
-   "location": "Zandvoorde, Oostende",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hilti",
-    "kind": "exact",
-    "model": "PA 910",
-    "note": "exact model Hilti PA 910 (type number from the lot description)",
-    "search": "https://www.marktplaats.nl/q/hilti+laserstatief+pa+910/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/hilti+laserstatief+pa+910/",
-   "nextBid": 55.0,
-   "pickup": "Hooggeleedstraat 16, 8400 Zandvoorde, Oostende, België",
-   "pickupWhen": "Tue 29 Dec, 09:00–14:00",
-   "premium": 0.19,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "openbareverkopen",
-   "siteName": "Openbare Verkopen (BE)",
-   "stepEstimated": true,
-   "title": "Laserstatief met draagtas\n  HILTI",
-   "transport": false,
-   "trip": {
-    "approx": false,
-    "cost": 13.31,
-    "from": "Gent",
-    "km": 59.2,
-    "min": 41
-   },
-   "units": 1,
-   "url": "https://www.openbare-verkopen.be/lot/769192",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 610.0,
-   "bidFromEmail": false,
-   "bids": 48,
-   "closes": "2026-12-17T20:08:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-036.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "MacBook",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63482",
-   "location": "Hoorn NH",
-   "market": 1074.5,
-   "marketSource": "marktplaats",
-   "maxBid": 453.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 4,
-    "high": 1699.75,
-    "kind": "general",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 1050.0,
-      "title": "MacBook Air 13” M3 | 24GB RAM | 512GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2463438833-macbook-air-13-m3-24gb-ram-512gb-ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 1050.0,
-      "title": "MacBook Air 15-inch M2 24GB (2023) - In hele goede staat.",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2445902456-macbook-air-15-inch-m2-24gb-2023-in-hele-goede-staat"
-     },
-     {
-      "kind": "bid",
-      "price": 1099.0,
-      "title": "MacBook Air M3 24GB/512GB 8CPU - 10GPU 13 inch",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476201313-macbook-air-m3-24gb-512gb-8cpu-10gpu-13-inch"
-     },
-     {
-      "kind": "bid",
-      "price": 1900.0,
-      "title": "MacBook Air M4 24GB RAM 512GB opslag - 87 cycli",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2448554606-macbook-air-m4-24gb-ram-512gb-opslag-87-cycli"
-     }
-    ],
-    "low": 1050.0,
-    "median": 1074.5,
-    "model": null,
-    "outliers": [],
-    "prices": [
-     1050.0,
-     1050.0,
-     1099.0,
-     1900.0
-    ],
-    "query": "macbook air 24gb",
-    "url": "https://www.marktplaats.nl/q/macbook+air+24gb/"
-   },
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items (24 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/macbook+air+24gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/macbook+air+24gb/",
-   "nextBid": 620.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Apple 15 inch MacBook Air model A3241",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-apple-15-inch-macbook-air-model-a3241",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 245.0,
-   "bidFromEmail": false,
-   "bids": 23,
-   "closes": "2026-12-17T20:08:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-042.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "MacBook",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63485",
-   "location": "Hoorn NH",
-   "market": 437.5,
-   "marketSource": "marktplaats",
-   "maxBid": 167.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 10,
-    "high": 724.99,
-    "kind": "general",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 180.0,
-      "title": "MacBook Air 2017 | 8GB RAM | 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474433565-macbook-air-2017-8gb-ram-256gb-ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 199.0,
-      "title": "Apple MacBook Air A1932 i5 8GB 250GB 13inch",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476089478-apple-macbook-air-a1932-i5-8gb-250gb-13inch"
-     },
-     {
-      "kind": "bid",
-      "price": 200.0,
-      "title": "Apple MacBook Air 13-inch (2017)| Intel i7 | 8GB | 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476591363-apple-macbook-air-13-inch-2017-intel-i7-8gb-256gb-ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 250.0,
-      "title": "MacBook Air M1 2020 - 8GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475561973-macbook-air-m1-2020-8gb-ram"
-     },
-     {
-      "kind": "bid",
-      "price": 425.0,
-      "title": "MacBook Air M1 (2020) - 8GB RAM - 256GB SSD - Goede staat",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474549738-macbook-air-m1-2020-8gb-ram-256gb-ssd-goede-staat"
-     },
-     {
-      "kind": "bid",
-      "price": 450.0,
-      "title": "Macbook Air M1 2020 8GB RAM 256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475179263-macbook-air-m1-2020-8gb-ram-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 625.0,
-      "title": "Macbook Air M2 8GB 256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474001102-macbook-air-m2-8gb-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 699.99,
-      "title": "MacBook Air M3 (2024) 13\" 256GB/8GB Space Gray Nieuwstaat",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2477101146-macbook-air-m3-2024-13-256gb-8gb-space-gray-nieuwstaat"
-     },
-     {
-      "kind": "fixed",
-      "price": 800.0,
-      "title": "Apple MacBook Air 15-inch M2 2023 | Middernacht | 8GB/256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476029739-apple-macbook-air-15-inch-m2-2023-middernacht-8gb-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 850.0,
-      "title": "MacBook Air 15\" M2 (8GB RAM)",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476768716-macbook-air-15-m2-8gb-ram"
-     }
-    ],
-    "low": 199.75,
-    "median": 437.5,
-    "model": null,
-    "outliers": [],
-    "prices": [
-     180.0,
-     199.0,
-     200.0,
-     250.0,
-     425.0,
-     450.0,
-     625.0,
-     699.99,
-     800.0,
-     850.0
-    ],
-    "query": "macbook air 8gb",
-    "url": "https://www.marktplaats.nl/q/macbook+air+8gb/"
-   },
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items (8 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/macbook+air+8gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/macbook+air+8gb/",
-   "nextBid": 255.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Apple 13 inch MacBook Air model A2681",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-apple-13-inch-macbook-air-model-a2681",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 140.0,
-   "bidFromEmail": false,
-   "bids": 13,
-   "closes": "2026-12-17T20:09:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-048.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "MacBook",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63488",
-   "location": "Hoorn NH",
-   "market": 437.5,
-   "marketSource": "marktplaats",
-   "maxBid": 166.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 10,
-    "high": 724.99,
-    "kind": "general",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 180.0,
-      "title": "MacBook Air 2017 | 8GB RAM | 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474433565-macbook-air-2017-8gb-ram-256gb-ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 199.0,
-      "title": "Apple MacBook Air A1932 i5 8GB 250GB 13inch",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476089478-apple-macbook-air-a1932-i5-8gb-250gb-13inch"
-     },
-     {
-      "kind": "bid",
-      "price": 200.0,
-      "title": "Apple MacBook Air 13-inch (2017)| Intel i7 | 8GB | 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476591363-apple-macbook-air-13-inch-2017-intel-i7-8gb-256gb-ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 250.0,
-      "title": "MacBook Air M1 2020 - 8GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475561973-macbook-air-m1-2020-8gb-ram"
-     },
-     {
-      "kind": "bid",
-      "price": 425.0,
-      "title": "MacBook Air M1 (2020) - 8GB RAM - 256GB SSD - Goede staat",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474549738-macbook-air-m1-2020-8gb-ram-256gb-ssd-goede-staat"
-     },
-     {
-      "kind": "bid",
-      "price": 450.0,
-      "title": "Macbook Air M1 2020 8GB RAM 256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475179263-macbook-air-m1-2020-8gb-ram-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 625.0,
-      "title": "Macbook Air M2 8GB 256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2474001102-macbook-air-m2-8gb-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 699.99,
-      "title": "MacBook Air M3 (2024) 13\" 256GB/8GB Space Gray Nieuwstaat",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2477101146-macbook-air-m3-2024-13-256gb-8gb-space-gray-nieuwstaat"
-     },
-     {
-      "kind": "fixed",
-      "price": 800.0,
-      "title": "Apple MacBook Air 15-inch M2 2023 | Middernacht | 8GB/256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476029739-apple-macbook-air-15-inch-m2-2023-middernacht-8gb-256gb"
-     },
-     {
-      "kind": "bid",
-      "price": 850.0,
-      "title": "MacBook Air 15\" M2 (8GB RAM)",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476768716-macbook-air-15-m2-8gb-ram"
-     }
-    ],
-    "low": 199.75,
-    "median": 437.5,
-    "model": null,
-    "outliers": [],
-    "prices": [
-     180.0,
-     199.0,
-     200.0,
-     250.0,
-     425.0,
-     450.0,
-     625.0,
-     699.99,
-     800.0,
-     850.0
-    ],
-    "query": "macbook air 8gb",
-    "url": "https://www.marktplaats.nl/q/macbook+air+8gb/"
-   },
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items (8 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/macbook+air+8gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/macbook+air+8gb/",
-   "nextBid": 150.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Apple 13 inch MacBook Air model A2337",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-apple-13-inch-macbook-air-model-a2337",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 85.0,
-   "bidFromEmail": false,
-   "bids": 7,
-   "closes": "2026-12-17T20:12:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-081.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63506",
-   "location": "Hoorn NH",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 455 15 G9",
-    "note": "exact: ProBook 455 15 G9 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+455+15+g9+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+455+15+g9+16gb/",
-   "nextBid": 95.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP ProBook 455 G9 15.6 inch",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-probook-455-g9-156-inch",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 95.0,
-   "bidFromEmail": false,
-   "bids": 7,
-   "closes": "2026-12-17T20:13:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-096.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63512",
-   "location": "Hoorn NH",
-   "market": 344.5,
-   "marketSource": "marktplaats",
-   "maxBid": 119.0,
-   "mp": {
-    "asOf": "2026-12-16T04:02:03.849612+00:00",
-    "count": 2,
-    "high": 651.25,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 140.0,
-      "title": "Dell Latitude 5540 Laptop i5 16GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2470490209-dell-latitude-5540-laptop-i5-16gb-ram"
-     },
-     {
-      "kind": "fixed",
-      "price": 549.0,
-      "title": "Dell Latitude 5540 - Core i5-1335U / 16GB DDR4 / 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2469403898-dell-latitude-5540-core-i5-1335u-16gb-ddr4-256gb-ssd"
-     }
-    ],
-    "low": 37.75,
-    "median": 344.5,
-    "model": "latitude 5540",
-    "outliers": [],
-    "prices": [
-     140.0,
-     549.0
-    ],
-    "query": "dell latitude 5540",
-    "url": "https://www.marktplaats.nl/q/dell+latitude+5540+laptop/"
-   },
-   "mpPlan": {
-    "brand": "dell",
-    "kind": "exact",
-    "model": "latitude 5540",
-    "note": "type number latitude 5540 named by Claude from the lot text",
-    "search": "https://www.marktplaats.nl/q/dell+latitude+5540+laptop/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/dell+latitude+5540+laptop/",
-   "nextBid": 105.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Dell Latitude 5540",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-dell-latitude-5540",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 95.0,
-   "bidFromEmail": false,
-   "bids": 8,
-   "closes": "2026-12-17T20:15:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-111.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63524",
-   "location": "Hoorn NH",
-   "market": 474.5,
-   "marketSource": "marktplaats",
-   "maxBid": 185.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 2,
-    "high": 512.74,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 449.0,
-      "title": "HP ProBook 450 G10 - i5-1335U - 16GB - 512GB SSD - 15.6\" FHD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/laptoptassen/m2467137989-hp-probook-450-g10-i5-1335u-16gb-512gb-ssd-15-6-fhd"
-     },
-     {
-      "kind": "bid",
-      "price": 499.99,
-      "title": "HP ProBook 450 G10 - 15 inch - i5 13th Gen - 16GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2474616918-hp-probook-450-g10-15-inch-i5-13th-gen-16gb-ram"
-     }
-    ],
-    "low": 436.25,
-    "median": 474.5,
-    "model": "ProBook 450 15 G10",
-    "outliers": [],
-    "prices": [
-     449.0,
-     499.99
-    ],
-    "query": "probook 450 15 g10 16gb",
-    "url": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 450 15 G10",
-    "note": "exact: ProBook 450 15 G10 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/",
-   "nextBid": 105.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP ProBook 450 15.6 inch G10 Notebook PC",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-probook-450-156-inch-g10-notebook-pc-1",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 95.0,
-   "bidFromEmail": false,
-   "bids": 8,
-   "closes": "2026-12-17T20:15:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-115.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63527",
-   "location": "Hoorn NH",
-   "market": 474.5,
-   "marketSource": "marktplaats",
-   "maxBid": 185.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 2,
-    "high": 512.74,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 449.0,
-      "title": "HP ProBook 450 G10 - i5-1335U - 16GB - 512GB SSD - 15.6\" FHD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/laptoptassen/m2467137989-hp-probook-450-g10-i5-1335u-16gb-512gb-ssd-15-6-fhd"
-     },
-     {
-      "kind": "bid",
-      "price": 499.99,
-      "title": "HP ProBook 450 G10 - 15 inch - i5 13th Gen - 16GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2474616918-hp-probook-450-g10-15-inch-i5-13th-gen-16gb-ram"
-     }
-    ],
-    "low": 436.25,
-    "median": 474.5,
-    "model": "ProBook 450 15 G10",
-    "outliers": [],
-    "prices": [
-     449.0,
-     499.99
-    ],
-    "query": "probook 450 15 g10 16gb",
-    "url": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 450 15 G10",
-    "note": "exact: ProBook 450 15 G10 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/",
-   "nextBid": 105.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP ProBook 450 15.6 inch G10 Notebook PC",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-probook-450-156-inch-g10-notebook-pc-2",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 90.0,
-   "bidFromEmail": false,
-   "bids": 8,
-   "closes": "2026-12-17T20:16:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-119.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63530",
-   "location": "Hoorn NH",
-   "market": 474.5,
-   "marketSource": "marktplaats",
-   "maxBid": 185.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 2,
-    "high": 512.74,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 449.0,
-      "title": "HP ProBook 450 G10 - i5-1335U - 16GB - 512GB SSD - 15.6\" FHD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/laptoptassen/m2467137989-hp-probook-450-g10-i5-1335u-16gb-512gb-ssd-15-6-fhd"
-     },
-     {
-      "kind": "bid",
-      "price": 499.99,
-      "title": "HP ProBook 450 G10 - 15 inch - i5 13th Gen - 16GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2474616918-hp-probook-450-g10-15-inch-i5-13th-gen-16gb-ram"
-     }
-    ],
-    "low": 436.25,
-    "median": 474.5,
-    "model": "ProBook 450 15 G10",
-    "outliers": [],
-    "prices": [
-     449.0,
-     499.99
-    ],
-    "query": "probook 450 15 g10 16gb",
-    "url": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 450 15 G10",
-    "note": "exact: ProBook 450 15 G10 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/",
-   "nextBid": 100.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1  HP ProBook 450 15.6 inch G10 Notebook PC",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-hp-probook-450-156-inch-g10-notebook-pc",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 75.0,
-   "bidFromEmail": false,
-   "bids": 6,
-   "closes": "2026-12-17T20:16:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-123.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63533",
-   "location": "Hoorn NH",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "EG2849ND",
-    "note": "exact model Hp EG2849ND (type number from the lot description) (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/hp+laptop+eg2849nd+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/hp+laptop+eg2849nd+16gb/",
-   "nextBid": 85.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP Pavilion Laptop 15",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-pavilion-laptop-15",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 85.0,
-   "bidFromEmail": false,
-   "bids": 7,
-   "closes": "2026-12-17T20:17:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-128.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63536",
-   "location": "Hoorn NH",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "EG2849ND",
-    "note": "exact model Hp EG2849ND (type number from the lot description) (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/hp+laptop+eg2849nd+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/hp+laptop+eg2849nd+16gb/",
-   "nextBid": 95.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP Pavilion Laptop 15",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-pavilion-laptop-15-1",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 90.0,
-   "bidFromEmail": false,
-   "bids": 8,
-   "closes": "2026-12-17T20:17:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-132.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63539",
-   "location": "Hoorn NH",
-   "market": 474.5,
-   "marketSource": "marktplaats",
-   "maxBid": 185.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 2,
-    "high": 512.74,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 449.0,
-      "title": "HP ProBook 450 G10 - i5-1335U - 16GB - 512GB SSD - 15.6\" FHD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/laptoptassen/m2467137989-hp-probook-450-g10-i5-1335u-16gb-512gb-ssd-15-6-fhd"
-     },
-     {
-      "kind": "bid",
-      "price": 499.99,
-      "title": "HP ProBook 450 G10 - 15 inch - i5 13th Gen - 16GB RAM",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2474616918-hp-probook-450-g10-15-inch-i5-13th-gen-16gb-ram"
-     }
-    ],
-    "low": 436.25,
-    "median": 474.5,
-    "model": "ProBook 450 15 G10",
-    "outliers": [],
-    "prices": [
-     449.0,
-     499.99
-    ],
-    "query": "probook 450 15 g10 16gb",
-    "url": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 450 15 G10",
-    "note": "exact: ProBook 450 15 G10 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+450+15+g10+16gb/",
-   "nextBid": 100.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1  HP ProBook 450 15.6 inch G10 Notebook PC",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-hp-probook-450-156-inch-g10-notebook-pc-1",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 65.0,
-   "bidFromEmail": false,
-   "bids": 5,
-   "closes": "2026-12-17T20:18:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-136.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Laptop",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63542",
-   "location": "Hoorn NH",
-   "market": 250.0,
-   "marketSource": "marktplaats",
-   "maxBid": 71.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 5,
-    "high": 257.5,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "fixed",
-      "price": 249.0,
-      "title": "HP ProBook 450 G8 16GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2472976842-hp-probook-450-g8-16gb"
-     },
-     {
-      "kind": "fixed",
-      "price": 250.0,
-      "title": "Tekoop en HP Probook 450 G8 ,I5 , 16gb, 460ssd",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2477179361-tekoop-en-hp-probook-450-g8-i5-16gb-460ssd"
-     },
-     {
-      "kind": "bid",
-      "price": 250.0,
-      "title": "HP ProBook 450 G8 | i5-1135G7 | 16GB RAM | 15,6” | Nette sta",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2445596026-hp-probook-450-g8-i5-1135g7-16gb-ram-15-6-nette-sta"
-     },
-     {
-      "kind": "bid",
-      "price": 250.0,
-      "title": "HP probook 450 G8 15,6 inch Intel i5 16GB-Ram windows 11",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2473763595-hp-probook-450-g8-15-6-inch-intel-i5-16gb-ram-windows-11"
-     },
-     {
-      "kind": "bid",
-      "price": 265.0,
-      "title": "HP ProBook 450 G8 | i5 16GB RAM 250 SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/windows-laptops/m2477158389-hp-probook-450-g8-i5-16gb-ram-250-ssd"
-     }
-    ],
-    "low": 249.5,
-    "median": 250.0,
-    "model": "ProBook 450 G8",
-    "outliers": [
-     15.0,
-     350.0
-    ],
-    "prices": [
-     249.0,
-     250.0,
-     250.0,
-     250.0,
-     265.0
-    ],
-    "query": "probook 450 g8 16gb",
-    "url": "https://www.marktplaats.nl/q/probook+450+g8+16gb/"
-   },
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "ProBook 450 G8",
-    "note": "exact: ProBook 450 G8 (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/probook+450+g8+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/probook+450+g8+16gb/",
-   "nextBid": 75.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP ProBook 450 G8 Notebook PC",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-probook-450-g8-notebook-pc-13",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 35.0,
-   "bidFromEmail": false,
-   "bids": 2,
-   "closes": "2026-12-17T20:19:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-150.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Phone",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63551",
-   "location": "Hoorn NH",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "samsung galaxy",
-    "kind": "exact",
-    "model": "XCOVER7",
-    "note": "exact model Samsung Galaxy XCOVER7",
-    "search": "https://www.marktplaats.nl/q/samsung+galaxy+xcover7/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/samsung+galaxy+xcover7/",
-   "nextBid": 45.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Samsung Galaxy Xcover7 telefoon",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-samsung-galaxy-xcover7-telefoon",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 65.0,
-   "bidFromEmail": false,
-   "bids": 5,
-   "closes": "2026-12-17T20:20:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-153.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Phone",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63554",
-   "location": "Hoorn NH",
-   "market": 255.0,
-   "marketSource": "marktplaats",
-   "maxBid": 74.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 3,
-    "high": 370.0,
-    "kind": "exact",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 240.0,
-      "title": "Samsung Galaxy A37 128GB - Zo goed als nieuw",
-      "url": "https://www.marktplaats.nl/v/telecommunicatie/mobiele-telefoons-samsung/m2471908247-samsung-galaxy-a37-128gb-zo-goed-als-nieuw"
-     },
-     {
-      "kind": "bid",
-      "price": 255.0,
-      "title": "Samsung Galaxy A37 5G 128GB Paars - Zo goed als nieuw",
-      "url": "https://www.marktplaats.nl/v/telecommunicatie/mobiele-telefoons-samsung/m2476005477-samsung-galaxy-a37-5g-128gb-paars-zo-goed-als-nieuw"
-     },
-     {
-      "kind": "bid",
-      "price": 370.0,
-      "title": "Samsung Galaxy A37 5G 256GB - Zo goed als nieuw",
-      "url": "https://www.marktplaats.nl/v/telecommunicatie/mobiele-telefoons-samsung/m2475351044-samsung-galaxy-a37-5g-256gb-zo-goed-als-nieuw"
-     }
-    ],
-    "low": 240.0,
-    "median": 255.0,
-    "model": "A37",
-    "outliers": [],
-    "prices": [
-     240.0,
-     255.0,
-     370.0
-    ],
-    "query": "samsung galaxy a37",
-    "url": "https://www.marktplaats.nl/q/samsung+galaxy+a37/"
-   },
-   "mpPlan": {
-    "brand": "samsung galaxy",
-    "kind": "exact",
-    "model": "A37",
-    "note": "exact model Samsung Galaxy A37",
-    "search": "https://www.marktplaats.nl/q/samsung+galaxy+a37/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/samsung+galaxy+a37/",
-   "nextBid": 75.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Samsung Galaxy A37 telefoon",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-samsung-galaxy-a37-telefoon",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 25.0,
-   "bidFromEmail": false,
-   "bids": 1,
-   "closes": "2026-12-17T20:24:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-25T14:17:44.738643+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-203.jpg",
-   "isDeal": false,
-   "isNew": false,
-   "item": "Monitor",
-   "itemMaxPrice": null,
-   "itemMinMargin": null,
-   "itemMinProfit": null,
-   "key": "plaatsjebod:63581",
-   "location": "Hoorn NH",
-   "market": null,
-   "marketSource": null,
-   "maxBid": null,
-   "mp": null,
-   "mpPlan": {
-    "brand": "hp",
-    "kind": "exact",
-    "model": "Ongebruikte HPE24I G4",
-    "note": "exact: Ongebruikte HPE24I G4 (size and generation from the lot description)",
-    "search": "https://www.marktplaats.nl/q/ongebruikte+hpe24i+g4/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/ongebruikte+hpe24i+g4/",
-   "nextBid": 35.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x HP ongebruikte 24 inch monitor",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-hp-ongebruikte-24-inch-monitor",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
-   "auction": "Verzamelveiling ICT uit diverse faillissementen te Hoorn NH",
-   "bid": 150.0,
-   "bidFromEmail": false,
-   "bids": 11,
-   "closes": "2026-12-17T20:27:00+01:00",
-   "closesDay": null,
-   "combo": null,
-   "count": 1,
-   "delivery": false,
-   "firstSeen": "2026-11-30T15:22:12.925828+00:00",
-   "fixed": 0.0,
-   "followed": false,
-   "image": "https://www.plaatsjebod.nl/media/lot/thumbnail/9999/26-377-plaatsjebod-verzamelveiling-ict-230.jpg",
-   "isDeal": true,
-   "isNew": false,
-   "item": "MacBook",
-   "itemMaxPrice": null,
-   "itemMinMargin": 0.15,
-   "itemMinProfit": 50.0,
-   "key": "plaatsjebod:63728",
-   "location": "Hoorn NH",
-   "market": 787.5,
-   "marketSource": "marktplaats",
-   "maxBid": 326.0,
-   "mp": {
-    "asOf": "2026-12-15T04:05:22.475944+00:00",
-    "count": 6,
-    "high": 967.5,
-    "kind": "general",
-    "listings": [
-     {
-      "kind": "bid",
-      "price": 550.0,
-      "title": "MacBook Air M1 (2020) | 16GB RAM | 256GB SSD | 13 INCH",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2477024177-macbook-air-m1-2020-16gb-ram-256gb-ssd-13-inch"
-     },
-     {
-      "kind": "bid",
-      "price": 650.0,
-      "title": "Apple MacBook Air M1 (16GB, 256GB SSD, Zilver, 2020)",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475126566-apple-macbook-air-m1-16gb-256gb-ssd-zilver-2020"
-     },
-     {
-      "kind": "bid",
-      "price": 775.0,
-      "title": "MacBook Air M2 (2022) – 16GB RAM / 256GB SSD – Midnight Blue",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2475894382-macbook-air-m2-2022-16gb-ram-256gb-ssd-midnight-blue"
-     },
-     {
-      "kind": "fixed",
-      "price": 800.0,
-      "title": "Macbook Air 13 inch M3 2024 16GB RAM 256GB SSD",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476854432-macbook-air-13-inch-m3-2024-16gb-ram-256gb-ssd"
-     },
-     {
-      "kind": "fixed",
-      "price": 960.0,
-      "title": "Macbook Air 15 inch, M4, 16gb, 256 gb middernachtblauw",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2476908714-macbook-air-15-inch-m4-16gb-256-gb-middernachtblauw"
-     },
-     {
-      "kind": "fixed",
-      "price": 990.0,
-      "title": "MacBook Air 13 inch (2025) 16GB/256GB",
-      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2461581177-macbook-air-13-inch-2025-16gb-256gb"
-     }
-    ],
-    "low": 625.0,
-    "median": 787.5,
-    "model": null,
-    "outliers": [],
-    "prices": [
-     550.0,
-     650.0,
-     775.0,
-     800.0,
-     960.0,
-     990.0
-    ],
-    "query": "macbook air 16gb",
-    "url": "https://www.marktplaats.nl/q/macbook+air+16gb/"
-   },
-   "mpPlan": {
-    "brand": null,
-    "kind": "general",
-    "model": null,
-    "note": "no type number in the lot title, so this is a rough price for similar items (16 GB if enough listings say so)",
-    "search": "https://www.marktplaats.nl/q/macbook+air+16gb/"
-   },
-   "mpSearch": "https://www.marktplaats.nl/q/macbook+air+16gb/",
-   "nextBid": 160.0,
-   "pickup": "Grote Oost 2G, Hoorn NH",
-   "pickupWhen": null,
-   "premium": 0.22,
-   "regular": false,
-   "repair": null,
-   "repairOf": null,
-   "site": "plaatsjebod",
-   "siteName": "Plaats Je Bod",
-   "stepEstimated": false,
-   "title": "1 x Apple MacBook Air model A2337",
-   "transport": true,
-   "trip": {
-    "approx": false,
-    "cost": 32.03,
-    "from": "home",
-    "km": 142.4,
-    "min": 117
-   },
-   "units": 1,
-   "url": "https://www.plaatsjebod.nl/nl/lots/1-x-apple-macbook-air-model-a2337",
-   "vat": 0.21
-  },
-  {
-   "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 24.0,
+   "bid": 81.0,
    "bidFromEmail": false,
-   "bids": 8,
+   "bids": 18,
    "closes": "2026-12-20T18:30:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2254,7 +123,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/3df7513d-87f5-4180-ba48-56962a4403c2/3-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2330,7 +199,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+aangesloten/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+aangesloten/",
-   "nextBid": 26.0,
+   "nextBid": 91.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2350,9 +219,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 22.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 7,
    "closes": "2026-12-20T18:32:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2363,7 +232,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/d6660ce0-741c-45f8-b510-73df83179e4d/12-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2382,7 +251,7 @@
     "search": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/",
-   "nextBid": 16.0,
+   "nextBid": 24.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2402,9 +271,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 18.0,
+   "bid": 31.0,
    "bidFromEmail": false,
-   "bids": 5,
+   "bids": 10,
    "closes": "2026-12-20T18:33:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2415,7 +284,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/6dc69aa5-44e0-4ddd-b7ad-f0dd46742903/13-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2434,7 +303,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/",
-   "nextBid": 20.0,
+   "nextBid": 36.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2454,9 +323,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 22.0,
+   "bid": 121.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 22,
    "closes": "2026-12-20T18:33:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2466,8 +335,8 @@
    "fixed": 5.99,
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/da40dd83-5e9f-4f4e-8102-f3fe52346615/14-1.jpg",
-   "isDeal": true,
-   "isNew": true,
+   "isDeal": false,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2557,7 +426,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/",
-   "nextBid": 24.0,
+   "nextBid": 131.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2577,9 +446,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 24.0,
+   "bid": 56.0,
    "bidFromEmail": false,
-   "bids": 8,
+   "bids": 15,
    "closes": "2026-12-20T18:33:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2590,7 +459,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/75070161-5212-4cb0-8833-6af46e593e0a/15-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2609,7 +478,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/",
-   "nextBid": 26.0,
+   "nextBid": 61.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2629,9 +498,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 18.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 5,
+   "bids": 12,
    "closes": "2026-12-20T18:34:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2642,7 +511,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/8abdeed0-9006-448c-9b9e-92c2315bc10a/18-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2661,7 +530,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+galaxy+m32+128gb/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+galaxy+m32+128gb/",
-   "nextBid": 20.0,
+   "nextBid": 46.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2681,9 +550,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 131.0,
+   "bid": 151.0,
    "bidFromEmail": false,
-   "bids": 25,
+   "bids": 27,
    "closes": "2026-12-20T18:34:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2694,7 +563,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/828822e1-03d5-4b19-91d3-fb515fc5605b/19-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2842,7 +711,7 @@
     "search": "https://www.marktplaats.nl/q/iphone+13+pro+max+128gb/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/iphone+13+pro+max+128gb/",
-   "nextBid": 141.0,
+   "nextBid": 161.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -2875,7 +744,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/8204e4a8-9f82-496c-8283-041dc3cecf6e/23-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "MacBook",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2927,7 +796,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/e140e54b-3096-41cd-9d70-7a9d0bb94045/24.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Kitchen appliance",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -2966,9 +835,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 61.0,
+   "bid": 111.0,
    "bidFromEmail": false,
-   "bids": 13,
+   "bids": 20,
    "closes": "2026-12-20T18:37:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -2979,7 +848,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/9e1b8936-7cdb-4b14-b03e-4648e4625716/29.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Headphones",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -2998,7 +867,7 @@
     "search": "https://www.marktplaats.nl/q/sennheiser+momentum+5+koptelefoon+draadloze/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/sennheiser+momentum+5+koptelefoon+draadloze/",
-   "nextBid": 66.0,
+   "nextBid": 121.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3018,9 +887,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 56.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 15,
    "closes": "2026-12-20T18:38:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3031,7 +900,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/6c754852-2658-4af2-ba63-13953c63015b/36-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3050,7 +919,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+ecovacs+t9+deebot+zuigstation/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+ecovacs+t9+deebot+zuigstation/",
-   "nextBid": 14.0,
+   "nextBid": 61.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3070,9 +939,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 56.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 14,
    "closes": "2026-12-20T18:39:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3083,7 +952,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/d2da005d-34a7-4d35-bf94-6ad244b07ed4/39-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3102,7 +971,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/",
-   "nextBid": 14.0,
+   "nextBid": 61.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3122,9 +991,9 @@
   {
    "alwaysShow": null,
    "auction": "Keukens, voertuigen, collectables & partijhandel",
-   "bid": 22.0,
+   "bid": 24.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 8,
    "closes": "2026-12-20T18:42:21+00:00",
    "closesDay": null,
    "combo": null,
@@ -3154,7 +1023,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/",
-   "nextBid": 24.0,
+   "nextBid": 26.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3226,9 +1095,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 141.0,
+   "bid": 161.0,
    "bidFromEmail": false,
-   "bids": 22,
+   "bids": 24,
    "closes": "2026-12-20T18:42:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3239,7 +1108,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/db43d57b-06b9-4286-b5d7-3578c41ee1c6/49-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3301,7 +1170,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+galaxy+fold4+5g+256gb/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+galaxy+fold4+5g+256gb/",
-   "nextBid": 151.0,
+   "nextBid": 171.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3321,9 +1190,9 @@
   {
    "alwaysShow": true,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 5,
    "closes": "2026-12-20T18:42:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3334,7 +1203,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/37d60dee-8282-42ec-a691-ed76ab0d3869/50.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Spirits",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -3353,7 +1222,7 @@
     "search": "https://www.marktplaats.nl/q/cognac+castelijn+beerens+carisma/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/cognac+castelijn+beerens+carisma/",
-   "nextBid": 16.0,
+   "nextBid": 20.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3425,9 +1294,9 @@
   {
    "alwaysShow": null,
    "auction": "Keukens, voertuigen, collectables & partijhandel",
-   "bid": 36.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 11,
+   "bids": 12,
    "closes": "2026-12-20T18:43:21+00:00",
    "closesDay": null,
    "combo": null,
@@ -3457,7 +1326,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/",
-   "nextBid": 41.0,
+   "nextBid": 46.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3529,9 +1398,9 @@
   {
    "alwaysShow": null,
    "auction": "Keukens, voertuigen, collectables & partijhandel",
-   "bid": 41.0,
+   "bid": 46.0,
    "bidFromEmail": false,
-   "bids": 12,
+   "bids": 13,
    "closes": "2026-12-20T18:43:21+00:00",
    "closesDay": null,
    "combo": null,
@@ -3561,7 +1430,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+robot+sweepin+oplaadbaar/",
-   "nextBid": 46.0,
+   "nextBid": 51.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3633,9 +1502,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 171.0,
+   "bid": 211.0,
    "bidFromEmail": false,
-   "bids": 27,
+   "bids": 31,
    "closes": "2026-12-20T18:44:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3646,7 +1515,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/95a4ad7c-8bfb-42c0-b368-c60d5ce29d18/60-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Laptop",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3665,7 +1534,7 @@
     "search": "https://www.marktplaats.nl/q/hp+laptop+ef0075ng/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/hp+laptop+ef0075ng/",
-   "nextBid": 181.0,
+   "nextBid": 221.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3685,9 +1554,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 16.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 4,
+   "bids": 12,
    "closes": "2026-12-20T18:45:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3697,8 +1566,8 @@
    "fixed": 5.99,
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/83fc2dc3-f132-4f6d-9564-8dab7a39c3a9/63-1.jpg",
-   "isDeal": true,
-   "isNew": true,
+   "isDeal": false,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3795,7 +1664,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+zuigstation/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+zuigstation/",
-   "nextBid": 18.0,
+   "nextBid": 46.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3815,9 +1684,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 18.0,
+   "bid": 56.0,
    "bidFromEmail": false,
-   "bids": 5,
+   "bids": 12,
    "closes": "2026-12-20T18:46:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3828,7 +1697,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/793c88f5-3696-40fa-939d-608ae814e45a/67-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3847,7 +1716,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/",
-   "nextBid": 20.0,
+   "nextBid": 61.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3867,9 +1736,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 10.0,
+   "bid": 12.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-20T18:47:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3880,7 +1749,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/e108d04e-bcfa-47b3-9351-216f6977dce5/70-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Audio / beamer",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3899,7 +1768,7 @@
     "search": "https://www.marktplaats.nl/q/beamer+bomaker+wifi+full/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/beamer+bomaker+wifi+full/",
-   "nextBid": 12.0,
+   "nextBid": 14.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3919,9 +1788,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 41.0,
+   "bid": 61.0,
    "bidFromEmail": false,
-   "bids": 12,
+   "bids": 16,
    "closes": "2026-12-20T18:48:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3932,7 +1801,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/ccb50d58-34d2-435d-80ce-78af2b1f1a51/76.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Headphones",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -3951,7 +1820,7 @@
     "search": "https://www.marktplaats.nl/q/sennheiser+momentum+5+koptelefoon+draadloze/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/sennheiser+momentum+5+koptelefoon+draadloze/",
-   "nextBid": 46.0,
+   "nextBid": 66.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -3971,9 +1840,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 61.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 12,
    "closes": "2026-12-20T18:49:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -3984,7 +1853,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/13033f46-6559-47d7-8b2d-dbefb72f3152/77-2.jpg",
    "isDeal": true,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4074,7 +1943,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+robotstofzuiger+x1/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+robotstofzuiger+x1/",
-   "nextBid": 16.0,
+   "nextBid": 66.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4094,9 +1963,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 46.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 8,
    "closes": "2026-12-20T18:50:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4107,7 +1976,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/4df3eecb-36d5-4dd8-b1b5-d0246b337b4e/83-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4126,7 +1995,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+t20/",
-   "nextBid": 14.0,
+   "nextBid": 51.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4146,9 +2015,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 10.0,
+   "bid": 14.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-20T18:51:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4159,7 +2028,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/2d1f55e3-8842-45fa-9b2d-8a7cae3c3b04/86-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Laptop",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4178,7 +2047,7 @@
     "search": "https://www.marktplaats.nl/q/surface+pro+toetsenbord+penopslag/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/surface+pro+toetsenbord+penopslag/",
-   "nextBid": 12.0,
+   "nextBid": 16.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4198,9 +2067,9 @@
   {
    "alwaysShow": null,
    "auction": "A-merk witgoed, huishoudelijke apparaten en consumentengoederen",
-   "bid": 471.0,
+   "bid": 511.0,
    "bidFromEmail": false,
-   "bids": 35,
+   "bids": 37,
    "closes": "2026-12-20T18:52:00+00:00",
    "closesDay": null,
    "combo": null,
@@ -4230,7 +2099,7 @@
     "search": "https://www.marktplaats.nl/q/beamer+c2+hisense+ultra/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/beamer+c2+hisense+ultra/",
-   "nextBid": 491.0,
+   "nextBid": 531.0,
    "pickup": "Penningweg 7, 4879AE Etten-Leur",
    "pickupWhen": "Wed 23 Dec, 09:00–13:00",
    "premium": 0.17,
@@ -4244,7 +2113,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 18.3,
+    "cost": 18.0,
     "from": "home",
     "km": 81.4,
     "min": 69
@@ -4256,9 +2125,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 5,
    "closes": "2026-12-20T18:52:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4269,7 +2138,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/fd7fffb6-3ec6-4849-af6c-2ace4e83dfda/90-3.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4288,7 +2157,7 @@
     "search": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/",
-   "nextBid": 16.0,
+   "nextBid": 20.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4581,7 +2450,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/1fd1b040-9665-4ed8-97b6-5eda5862072e/97-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Laptop",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4620,9 +2489,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 24.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 8,
    "closes": "2026-12-20T18:54:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4633,7 +2502,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/70c7018a-731d-4fd5-a5cd-83ba873c149d/99-3.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4652,7 +2521,7 @@
     "search": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dreame+robotstofzuiger+d9/",
-   "nextBid": 14.0,
+   "nextBid": 26.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4672,9 +2541,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 56.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 10,
    "closes": "2026-12-20T18:55:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4685,7 +2554,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/1a2a0724-9fdf-4266-8b70-74798a9a78c7/101-2.jpg",
    "isDeal": true,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4775,7 +2644,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+robotstofzuiger+x1/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+robotstofzuiger+x1/",
-   "nextBid": 14.0,
+   "nextBid": 61.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -4797,7 +2666,7 @@
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
    "bid": 10.0,
    "bidFromEmail": false,
-   "bids": 0,
+   "bids": 1,
    "closes": "2026-12-20T18:55:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4808,7 +2677,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/21985f60-c1d6-4dcd-a23e-dc4842ee0737/102-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Camera",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -4897,9 +2766,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 16.0,
+   "bid": 24.0,
    "bidFromEmail": false,
-   "bids": 4,
+   "bids": 6,
    "closes": "2026-12-20T18:56:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -4909,8 +2778,8 @@
    "fixed": 5.99,
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/ee4d5f74-be1f-40b8-9587-7b6b631dab88/107-1.jpg",
-   "isDeal": true,
-   "isNew": true,
+   "isDeal": false,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -5007,7 +2876,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+zuigstation/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+zuigstation/",
-   "nextBid": 18.0,
+   "nextBid": 26.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -5027,9 +2896,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 5,
    "closes": "2026-12-20T18:58:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -5040,7 +2909,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/c550c9ca-ffcf-44bb-8383-0371564df43d/116-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -5102,7 +2971,7 @@
     "search": "https://www.marktplaats.nl/q/xiaomi+poco+x3+smartphone/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/xiaomi+poco+x3+smartphone/",
-   "nextBid": 14.0,
+   "nextBid": 20.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -5122,9 +2991,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 36.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 8,
    "closes": "2026-12-20T18:59:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -5135,7 +3004,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/7ba9cbdd-b718-4ee1-a242-af1d51265c0c/119-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -5232,7 +3101,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/",
-   "nextBid": 16.0,
+   "nextBid": 41.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -6393,9 +4262,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 36.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 6,
    "closes": "2026-12-20T19:02:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -6406,7 +4275,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/ee48194e-690b-4ab7-bd41-52a204c645a7/130-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -6503,7 +4372,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/",
-   "nextBid": 16.0,
+   "nextBid": 41.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -6523,9 +4392,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 31.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 10,
    "closes": "2026-12-20T19:04:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -6536,7 +4405,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/b33f7c6a-f333-451d-9a8f-f291ea0b4359/137-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -6555,7 +4424,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+lr30/",
-   "nextBid": 16.0,
+   "nextBid": 36.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -6575,9 +4444,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 10.0,
+   "bid": 16.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 4,
    "closes": "2026-12-20T19:04:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -6588,7 +4457,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/bf6fcd4a-0215-47fb-bd01-2136aa19dd62/140-1.jpg",
    "isDeal": true,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -6727,7 +4596,7 @@
     "search": "https://www.marktplaats.nl/q/iphone+13+pro/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/iphone+13+pro/",
-   "nextBid": 12.0,
+   "nextBid": 18.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -6747,9 +4616,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 14.0,
+   "bid": 36.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 11,
    "closes": "2026-12-20T19:08:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -6760,7 +4629,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/97921d13-8684-4220-804f-76e64d215437/153-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -6857,7 +4726,7 @@
     "search": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/robotstofzuiger+irobot+roomba+navigatie/",
-   "nextBid": 16.0,
+   "nextBid": 41.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -6877,9 +4746,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 12.0,
+   "bid": 51.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 9,
    "closes": "2026-12-20T19:09:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -6890,7 +4759,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/59318e3e-e595-497f-ac71-a0eeaf183ff0/160-1.jpg",
    "isDeal": true,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -6980,7 +4849,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/",
-   "nextBid": 14.0,
+   "nextBid": 56.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -7000,9 +4869,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 131.0,
+   "bid": 141.0,
    "bidFromEmail": false,
-   "bids": 10,
+   "bids": 11,
    "closes": "2026-12-20T19:10:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -7013,7 +4882,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/e2e15b86-2f9f-470b-8d52-f7cd0513ff21/164-1.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Phone",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -7075,7 +4944,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+galaxy+fold4+5g+256gb/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+galaxy+fold4+5g+256gb/",
-   "nextBid": 141.0,
+   "nextBid": 151.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -7095,9 +4964,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 10.0,
+   "bid": 36.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 11,
    "closes": "2026-12-20T19:11:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -7108,7 +4977,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/cbd22a73-e4ca-4d0e-8ea4-ea923ca93f66/165-1.jpg",
    "isDeal": true,
-   "isNew": true,
+   "isNew": false,
    "item": "Robot vacuum",
    "itemMaxPrice": null,
    "itemMinMargin": 0.15,
@@ -7198,7 +5067,7 @@
     "search": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ecovacs+deebot+omni/",
-   "nextBid": 12.0,
+   "nextBid": 41.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -7218,9 +5087,9 @@
   {
    "alwaysShow": null,
    "auction": "Retourgoederenveiling met o.a. iRobot, DeLonghi en Sinner",
-   "bid": 10.0,
+   "bid": 14.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 3,
    "closes": "2026-12-20T19:12:38+00:00",
    "closesDay": null,
    "combo": null,
@@ -7231,7 +5100,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-14/8ef50080-67c8-4dea-8bb5-a8480d596394/169.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Kitchen appliance",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -7300,7 +5169,7 @@
     "search": "https://www.marktplaats.nl/q/airfryer+xxl+melissa+7+digitale/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/airfryer+xxl+melissa+7+digitale/",
-   "nextBid": 12.0,
+   "nextBid": 16.0,
    "pickup": null,
    "pickupWhen": null,
    "premium": 0.17,
@@ -7528,9 +5397,9 @@
   {
    "alwaysShow": null,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 161.0,
+   "bid": 181.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 9,
    "closes": "2026-12-20T19:31:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7631,7 +5500,7 @@
     "search": "https://www.marktplaats.nl/q/dewalt+afwerktacker+dcn660/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dewalt+afwerktacker+dcn660/",
-   "nextBid": 171.0,
+   "nextBid": 191.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7645,7 +5514,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7657,9 +5526,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 20.0,
+   "bid": 26.0,
    "bidFromEmail": false,
-   "bids": 6,
+   "bids": 9,
    "closes": "2026-12-20T19:31:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7689,7 +5558,7 @@
     "search": "https://www.marktplaats.nl/q/handtas+naomi+cambell/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/handtas+naomi+cambell/",
-   "nextBid": 22.0,
+   "nextBid": 31.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7703,7 +5572,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7715,9 +5584,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 31.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 10,
+   "bids": 12,
    "closes": "2026-12-20T19:31:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7747,7 +5616,7 @@
     "search": "https://www.marktplaats.nl/q/handtas+naomi+cambell/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/handtas+naomi+cambell/",
-   "nextBid": 36.0,
+   "nextBid": 46.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7761,7 +5630,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7773,9 +5642,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 24.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 8,
+   "bids": 12,
    "closes": "2026-12-20T19:32:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7805,7 +5674,7 @@
     "search": "https://www.marktplaats.nl/q/handtas+naomi+cambell/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/handtas+naomi+cambell/",
-   "nextBid": 26.0,
+   "nextBid": 46.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7819,7 +5688,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7831,9 +5700,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 31.0,
+   "bid": 71.0,
    "bidFromEmail": false,
-   "bids": 10,
+   "bids": 17,
    "closes": "2026-12-20T19:33:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7863,7 +5732,7 @@
     "search": "https://www.marktplaats.nl/q/handtas+naomi+cambell/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/handtas+naomi+cambell/",
-   "nextBid": 36.0,
+   "nextBid": 76.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7877,7 +5746,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7889,9 +5758,9 @@
   {
    "alwaysShow": null,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 271.0,
+   "bid": 291.0,
    "bidFromEmail": false,
-   "bids": 18,
+   "bids": 19,
    "closes": "2026-12-20T19:39:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -7921,7 +5790,7 @@
     "search": "https://www.marktplaats.nl/q/airpods+max+koptelefoon+draadloze/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/airpods+max+koptelefoon+draadloze/",
-   "nextBid": 291.0,
+   "nextBid": 311.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -7935,7 +5804,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -7993,7 +5862,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8005,9 +5874,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 14.0,
+   "bid": 51.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 14,
    "closes": "2026-12-20T19:40:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8037,7 +5906,7 @@
     "search": "https://www.marktplaats.nl/q/schoenen+vans+paar/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/schoenen+vans+paar/",
-   "nextBid": 16.0,
+   "nextBid": 56.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8051,7 +5920,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8063,9 +5932,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 22.0,
+   "bid": 26.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 9,
    "closes": "2026-12-20T19:42:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8095,7 +5964,7 @@
     "search": "https://www.marktplaats.nl/q/kleding/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding/",
-   "nextBid": 24.0,
+   "nextBid": 31.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8109,7 +5978,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8121,9 +5990,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 331.0,
+   "bid": 411.0,
    "bidFromEmail": false,
-   "bids": 10,
+   "bids": 14,
    "closes": "2026-12-20T19:43:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8153,7 +6022,7 @@
     "search": "https://www.marktplaats.nl/q/jas+tommy+hilfiger/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/jas+tommy+hilfiger/",
-   "nextBid": 351.0,
+   "nextBid": 431.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8167,7 +6036,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8179,9 +6048,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 711.0,
+   "bid": 1271.0,
    "bidFromEmail": false,
-   "bids": 21,
+   "bids": 30,
    "closes": "2026-12-20T19:47:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8211,7 +6080,7 @@
     "search": "https://www.marktplaats.nl/q/poloshirt+tommy+hilfiger/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/poloshirt+tommy+hilfiger/",
-   "nextBid": 731.0,
+   "nextBid": 1311.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8225,7 +6094,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8237,9 +6106,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 531.0,
+   "bid": 911.0,
    "bidFromEmail": false,
-   "bids": 12,
+   "bids": 27,
    "closes": "2026-12-20T19:47:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8269,7 +6138,7 @@
     "search": "https://www.marktplaats.nl/q/trui+tommy+hilfiger/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/trui+tommy+hilfiger/",
-   "nextBid": 551.0,
+   "nextBid": 951.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8283,7 +6152,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8295,9 +6164,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 91.0,
+   "bid": 101.0,
    "bidFromEmail": false,
-   "bids": 18,
+   "bids": 19,
    "closes": "2026-12-20T19:49:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8391,7 +6260,7 @@
     "search": "https://www.marktplaats.nl/q/dyson+stijltang+airstrait/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dyson+stijltang+airstrait/",
-   "nextBid": 101.0,
+   "nextBid": 111.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8405,7 +6274,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8417,9 +6286,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 41.0,
+   "bid": 101.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 13,
    "closes": "2026-12-20T19:55:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8449,7 +6318,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 46.0,
+   "nextBid": 111.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8463,7 +6332,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8475,9 +6344,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 71.0,
+   "bid": 81.0,
    "bidFromEmail": false,
-   "bids": 18,
+   "bids": 20,
    "closes": "2026-12-20T19:55:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8507,7 +6376,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 76.0,
+   "nextBid": 91.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8521,7 +6390,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8533,9 +6402,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 76.0,
+   "bid": 101.0,
    "bidFromEmail": false,
-   "bids": 16,
+   "bids": 19,
    "closes": "2026-12-20T19:55:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8565,7 +6434,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 81.0,
+   "nextBid": 111.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8579,7 +6448,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8591,9 +6460,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 24.0,
+   "bid": 26.0,
    "bidFromEmail": false,
-   "bids": 8,
+   "bids": 9,
    "closes": "2026-12-20T19:56:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8623,7 +6492,7 @@
     "search": "https://www.marktplaats.nl/q/nike+tanktop/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/nike+tanktop/",
-   "nextBid": 26.0,
+   "nextBid": 31.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8637,7 +6506,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8649,9 +6518,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 81.0,
+   "bid": 101.0,
    "bidFromEmail": false,
-   "bids": 13,
+   "bids": 15,
    "closes": "2026-12-20T19:56:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8681,7 +6550,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 91.0,
+   "nextBid": 111.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8695,7 +6564,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8707,9 +6576,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 91.0,
+   "bid": 141.0,
    "bidFromEmail": false,
-   "bids": 14,
+   "bids": 15,
    "closes": "2026-12-20T19:57:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8739,7 +6608,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 101.0,
+   "nextBid": 151.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8753,7 +6622,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8765,9 +6634,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 26.0,
+   "bid": 41.0,
    "bidFromEmail": false,
-   "bids": 5,
+   "bids": 8,
    "closes": "2026-12-20T19:58:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8797,7 +6666,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 31.0,
+   "nextBid": 46.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8811,7 +6680,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8823,9 +6692,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 66.0,
+   "bid": 76.0,
    "bidFromEmail": false,
-   "bids": 15,
+   "bids": 17,
    "closes": "2026-12-20T19:58:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8855,7 +6724,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 71.0,
+   "nextBid": 81.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8869,7 +6738,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8881,9 +6750,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 111.0,
+   "bid": 121.0,
    "bidFromEmail": false,
-   "bids": 19,
+   "bids": 20,
    "closes": "2026-12-20T19:58:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8913,7 +6782,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 121.0,
+   "nextBid": 131.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8927,7 +6796,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8939,9 +6808,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 121.0,
+   "bid": 131.0,
    "bidFromEmail": false,
-   "bids": 14,
+   "bids": 15,
    "closes": "2026-12-20T19:58:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -8971,7 +6840,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 131.0,
+   "nextBid": 141.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -8985,7 +6854,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -8997,9 +6866,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 141.0,
+   "bid": 161.0,
    "bidFromEmail": false,
-   "bids": 26,
+   "bids": 28,
    "closes": "2026-12-20T19:59:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -9029,7 +6898,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 151.0,
+   "nextBid": 171.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -9043,7 +6912,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -9055,9 +6924,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 121.0,
+   "bid": 161.0,
    "bidFromEmail": false,
-   "bids": 10,
+   "bids": 14,
    "closes": "2026-12-20T19:59:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -9087,7 +6956,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 131.0,
+   "nextBid": 171.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -9101,7 +6970,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -9113,9 +6982,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 41.0,
+   "bid": 61.0,
    "bidFromEmail": false,
-   "bids": 12,
+   "bids": 16,
    "closes": "2026-12-20T19:59:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -9145,7 +7014,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 46.0,
+   "nextBid": 66.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -9159,7 +7028,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -9171,9 +7040,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 111.0,
+   "bid": 121.0,
    "bidFromEmail": false,
-   "bids": 15,
+   "bids": 16,
    "closes": "2026-12-20T19:59:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -9203,7 +7072,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 121.0,
+   "nextBid": 131.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -9217,7 +7086,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -9229,9 +7098,9 @@
   {
    "alwaysShow": true,
    "auction": "Domeinen · Consumentengoederen en gereedschap",
-   "bid": 71.0,
+   "bid": 76.0,
    "bidFromEmail": false,
-   "bids": 18,
+   "bids": 19,
    "closes": "2026-12-20T20:00:20+00:00",
    "closesDay": null,
    "combo": null,
@@ -9261,7 +7130,7 @@
     "search": "https://www.marktplaats.nl/q/shirt+nike/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/shirt+nike/",
-   "nextBid": 76.0,
+   "nextBid": 81.0,
    "pickup": "De Hallen 1, 9723TW Groningen",
    "pickupWhen": "Thu 24 Dec, 09:00–15:00",
    "premium": 0.121,
@@ -9275,7 +7144,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -9287,9 +7156,9 @@
   {
    "alwaysShow": true,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 1351.0,
+   "bid": 1551.0,
    "bidFromEmail": false,
-   "bids": 40,
+   "bids": 45,
    "closes": "2026-12-21T18:00:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9319,7 +7188,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+suitss+me+kledingvoorrraad/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+suitss+me+kledingvoorrraad/",
-   "nextBid": 1391.0,
+   "nextBid": 1591.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9333,7 +7202,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9345,9 +7214,9 @@
   {
    "alwaysShow": null,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 14.0,
+   "bid": 16.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 4,
    "closes": "2026-12-21T18:04:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9377,7 +7246,7 @@
     "search": "https://www.marktplaats.nl/q/smeg+retro+fab28lb1/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/smeg+retro+fab28lb1/",
-   "nextBid": 16.0,
+   "nextBid": 18.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9391,7 +7260,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9403,9 +7272,9 @@
   {
    "alwaysShow": true,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 391.0,
+   "bid": 491.0,
    "bidFromEmail": false,
-   "bids": 25,
+   "bids": 30,
    "closes": "2026-12-21T18:09:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9435,7 +7304,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+rough+studios/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+rough+studios/",
-   "nextBid": 411.0,
+   "nextBid": 511.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9449,7 +7318,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9461,9 +7330,9 @@
   {
    "alwaysShow": null,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 101.0,
+   "bid": 111.0,
    "bidFromEmail": false,
-   "bids": 22,
+   "bids": 23,
    "closes": "2026-12-21T18:10:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9493,7 +7362,7 @@
     "search": "https://www.marktplaats.nl/q/canon+camera+kodak+pentax+olympus/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/canon+camera+kodak+pentax+olympus/",
-   "nextBid": 111.0,
+   "nextBid": 121.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9507,7 +7376,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9519,9 +7388,9 @@
   {
    "alwaysShow": null,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 14.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 5,
    "closes": "2026-12-21T18:11:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9551,7 +7420,7 @@
     "search": "https://www.marktplaats.nl/q/koffiemachine+grillplaat+bravilor+milantoast/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/koffiemachine+grillplaat+bravilor+milantoast/",
-   "nextBid": 16.0,
+   "nextBid": 20.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9565,7 +7434,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9577,9 +7446,9 @@
   {
    "alwaysShow": true,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 12.0,
+   "bid": 14.0,
    "bidFromEmail": false,
-   "bids": 2,
+   "bids": 3,
    "closes": "2026-12-21T18:17:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -9609,7 +7478,7 @@
     "search": "https://www.marktplaats.nl/q/dyson+stofzuigers/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dyson+stofzuigers/",
-   "nextBid": 14.0,
+   "nextBid": 16.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -9623,7 +7492,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9635,9 +7504,9 @@
   {
    "alwaysShow": null,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 16.0,
+   "bid": 22.0,
    "bidFromEmail": false,
-   "bids": 4,
+   "bids": 7,
    "closes": "2026-12-21T18:18:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -9667,7 +7536,7 @@
     "search": "https://www.marktplaats.nl/q/metabo+top+craft+gereedschap/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/metabo+top+craft+gereedschap/",
-   "nextBid": 18.0,
+   "nextBid": 24.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -9681,7 +7550,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9693,9 +7562,9 @@
   {
    "alwaysShow": null,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 22.0,
+   "bid": 24.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 8,
    "closes": "2026-12-21T18:18:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -9725,7 +7594,7 @@
     "search": "https://www.marktplaats.nl/q/stihl+bosmaaier+fs300/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/stihl+bosmaaier+fs300/",
-   "nextBid": 24.0,
+   "nextBid": 26.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -9739,7 +7608,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9854,7 +7723,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9912,7 +7781,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9924,9 +7793,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 12.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-21T18:26:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -9956,7 +7825,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+palletkrat+broeken+truien/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+palletkrat+broeken+truien/",
-   "nextBid": 12.0,
+   "nextBid": 14.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -9970,7 +7839,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -9982,9 +7851,9 @@
   {
    "alwaysShow": null,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 121.0,
+   "bid": 141.0,
    "bidFromEmail": false,
-   "bids": 16,
+   "bids": 18,
    "closes": "2026-12-21T18:27:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -10043,7 +7912,7 @@
     "search": "https://www.marktplaats.nl/q/probook+445+g7/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/probook+445+g7/",
-   "nextBid": 131.0,
+   "nextBid": 151.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -10057,7 +7926,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10115,7 +7984,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10223,7 +8092,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10235,9 +8104,9 @@
   {
    "alwaysShow": null,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 24.0,
+   "bid": 31.0,
    "bidFromEmail": false,
-   "bids": 8,
+   "bids": 10,
    "closes": "2026-12-21T18:28:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10267,7 +8136,7 @@
     "search": "https://www.marktplaats.nl/q/makita+delige+22903+slag/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/makita+delige+22903+slag/",
-   "nextBid": 26.0,
+   "nextBid": 36.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.17,
@@ -10281,7 +8150,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10339,7 +8208,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 11.89,
+    "cost": 11.69,
     "from": "home",
     "km": 52.9,
     "min": 50
@@ -10351,9 +8220,9 @@
   {
    "alwaysShow": null,
    "auction": "Witgoed, horeca en ICT-apparatuur",
-   "bid": 22.0,
+   "bid": 31.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 9,
    "closes": "2026-12-21T18:30:52+00:00",
    "closesDay": null,
    "combo": null,
@@ -10468,7 +8337,7 @@
     "search": "https://www.marktplaats.nl/q/mini+pc+pc+intel+nuc/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/mini+pc+pc+intel+nuc/",
-   "nextBid": 24.0,
+   "nextBid": 36.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Mon 28 Dec, 08:00–15:00",
    "premium": 0.17,
@@ -10482,7 +8351,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10494,9 +8363,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 16.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 4,
    "closes": "2026-12-21T18:30:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10526,7 +8395,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+camouflage/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+camouflage/",
-   "nextBid": 12.0,
+   "nextBid": 18.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10540,7 +8409,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10552,9 +8421,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 14.0,
+   "bid": 20.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 6,
    "closes": "2026-12-21T18:30:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10584,7 +8453,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+camouflage+woodland/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+camouflage+woodland/",
-   "nextBid": 16.0,
+   "nextBid": 22.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10598,7 +8467,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10610,9 +8479,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 12.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-21T18:30:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10642,7 +8511,7 @@
     "search": "https://www.marktplaats.nl/q/schoenen+meindl+lowa+haix/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/schoenen+meindl+lowa+haix/",
-   "nextBid": 12.0,
+   "nextBid": 14.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10656,7 +8525,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10668,9 +8537,9 @@
   {
    "alwaysShow": null,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 14.0,
+   "bid": 16.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 4,
    "closes": "2026-12-21T18:31:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10700,7 +8569,7 @@
     "search": "https://www.marktplaats.nl/q/makita+stofzuiger+dvc560/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/makita+stofzuiger+dvc560/",
-   "nextBid": 16.0,
+   "nextBid": 18.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.17,
@@ -10714,7 +8583,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10726,9 +8595,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 14.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 3,
+   "bids": 5,
    "closes": "2026-12-21T18:32:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10758,7 +8627,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/",
-   "nextBid": 16.0,
+   "nextBid": 20.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10772,7 +8641,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10873,7 +8742,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10885,9 +8754,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 14.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 3,
    "closes": "2026-12-21T18:33:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10917,7 +8786,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/",
-   "nextBid": 12.0,
+   "nextBid": 16.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10931,7 +8800,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -10943,9 +8812,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 18.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 5,
    "closes": "2026-12-21T18:33:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -10975,7 +8844,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland/",
-   "nextBid": 12.0,
+   "nextBid": 20.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -10989,7 +8858,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -11001,9 +8870,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 12.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-21T18:33:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -11033,7 +8902,7 @@
     "search": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/kleding+kpu+kl+falke+uitrusting+woodland+camouflage/",
-   "nextBid": 12.0,
+   "nextBid": 14.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -11047,7 +8916,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -11059,9 +8928,9 @@
   {
    "alwaysShow": true,
    "auction": "Bouwmateriaal en gereedschap",
-   "bid": 10.0,
+   "bid": 12.0,
    "bidFromEmail": false,
-   "bids": 1,
+   "bids": 2,
    "closes": "2026-12-21T18:36:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -11091,7 +8960,7 @@
     "search": "https://www.marktplaats.nl/q/schoenen+meindl+lowa+haix/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/schoenen+meindl+lowa+haix/",
-   "nextBid": 12.0,
+   "nextBid": 14.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -11105,7 +8974,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -11163,7 +9032,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 11.07,
+    "cost": 10.89,
     "from": "Gent",
     "km": 49.2,
     "min": 45
@@ -11221,7 +9090,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 7.28,
+    "cost": 7.16,
     "from": "Gent",
     "km": 32.4,
     "min": 27
@@ -11233,9 +9102,9 @@
   {
    "alwaysShow": null,
    "auction": "Wonen, inrichting en lifestyle",
-   "bid": 411.0,
+   "bid": 511.0,
    "bidFromEmail": false,
-   "bids": 13,
+   "bids": 18,
    "closes": "2026-12-21T18:47:58+00:00",
    "closesDay": null,
    "combo": null,
@@ -11265,7 +9134,7 @@
     "search": "https://www.marktplaats.nl/q/ralph+lauren+mega+designer+adidas+tommy/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ralph+lauren+mega+designer+adidas+tommy/",
-   "nextBid": 431.0,
+   "nextBid": 531.0,
    "pickup": "Stavangerweg 10, 9723JC Groningen",
    "pickupWhen": "Thu 24 Dec, 08:00–14:00",
    "premium": 0.21,
@@ -11279,7 +9148,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.32,
+    "cost": 49.51,
     "from": "home",
     "km": 223.8,
     "min": 176
@@ -11337,7 +9206,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 45.12,
+    "cost": 44.39,
     "from": "home",
     "km": 200.6,
     "min": 159
@@ -11395,7 +9264,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 45.12,
+    "cost": 44.39,
     "from": "home",
     "km": 200.6,
     "min": 159
@@ -11482,7 +9351,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 45.12,
+    "cost": 44.39,
     "from": "home",
     "km": 200.6,
     "min": 159
@@ -11540,7 +9409,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 45.12,
+    "cost": 44.39,
     "from": "home",
     "km": 200.6,
     "min": 159
@@ -11598,7 +9467,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 7.28,
+    "cost": 7.16,
     "from": "Gent",
     "km": 32.4,
     "min": 27
@@ -11656,7 +9525,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 7.28,
+    "cost": 7.16,
     "from": "Gent",
     "km": 32.4,
     "min": 27
@@ -11714,7 +9583,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 6.64,
+    "cost": 6.53,
     "from": "Gent",
     "km": 29.5,
     "min": 33
@@ -11726,9 +9595,9 @@
   {
    "alwaysShow": null,
    "auction": "Renovatiewerken Deroo Eddy",
-   "bid": 40.0,
+   "bid": 45.0,
    "bidFromEmail": false,
-   "bids": 5,
+   "bids": 6,
    "closes": "2026-12-22T18:03:00+00:00",
    "closesDay": null,
    "combo": null,
@@ -11822,7 +9691,7 @@
     "search": "https://www.marktplaats.nl/q/dewalt+breekhamer+elektrische/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/dewalt+breekhamer+elektrische/",
-   "nextBid": 45.0,
+   "nextBid": 50.0,
    "pickup": "Edward Vlietinckstraat 8c, 8400 Oostende, België",
    "pickupWhen": "Tue 29 Dec, 09:00–11:00",
    "premium": 0.19,
@@ -11836,7 +9705,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.77,
+    "cost": 13.55,
     "from": "Gent",
     "km": 61.2,
     "min": 45
@@ -11894,7 +9763,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.77,
+    "cost": 13.55,
     "from": "Gent",
     "km": 61.2,
     "min": 45
@@ -11952,7 +9821,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.77,
+    "cost": 13.55,
     "from": "Gent",
     "km": 61.2,
     "min": 45
@@ -11969,7 +9838,7 @@
    "bids": 3,
    "closes": "2026-12-22T18:09:00+00:00",
    "closesDay": null,
-   "combo": "Hooggeleedstraat 16 + Edward Vlietinckstraat 8c",
+   "combo": null,
    "count": 1,
    "delivery": false,
    "firstSeen": "2026-12-09T04:04:22.166552+00:00",
@@ -11986,7 +9855,7 @@
    "location": "Oostende",
    "market": 167.5,
    "marketSource": "marktplaats",
-   "maxBid": 49.0,
+   "maxBid": 50.0,
    "mp": {
     "asOf": "2026-12-15T04:05:22.475944+00:00",
     "count": 8,
@@ -12084,7 +9953,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.77,
+    "cost": 13.55,
     "from": "Gent",
     "km": 61.2,
     "min": 45
@@ -12096,9 +9965,9 @@
   {
    "alwaysShow": null,
    "auction": "Renovatiewerken Deroo Eddy",
-   "bid": 45.0,
+   "bid": 80.0,
    "bidFromEmail": false,
-   "bids": 4,
+   "bids": 6,
    "closes": "2026-12-22T18:10:00+00:00",
    "closesDay": null,
    "combo": null,
@@ -12128,7 +9997,7 @@
     "search": "https://www.marktplaats.nl/q/ipad+laptop/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/ipad+laptop/",
-   "nextBid": 50.0,
+   "nextBid": 85.0,
    "pickup": "Edward Vlietinckstraat 8c, 8400 Oostende, België",
    "pickupWhen": "Tue 29 Dec, 09:00–11:00",
    "premium": 0.19,
@@ -12142,7 +10011,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.77,
+    "cost": 13.55,
     "from": "Gent",
     "km": 61.2,
     "min": 45
@@ -12219,7 +10088,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-11/1780bfc0-389b-4dba-ac72-c3731a17b3e2/20261211_095218.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12252,7 +10121,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12277,7 +10146,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-11/7ce29233-775c-4219-bdd2-c2a96090c39d/20261211_100631.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12310,7 +10179,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12335,7 +10204,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-11/a3096a71-c73e-4432-aad3-dd571a996d1b/20261211_101156.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12368,7 +10237,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12393,7 +10262,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-12-11/7edcc031-b469-43bf-9631-0bdcedf17966/20261211_110157.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12426,7 +10295,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12451,7 +10320,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-11-30/3aa63e7f-a11c-43d8-b3ce-e899098ea80f/20261130_095831.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12484,7 +10353,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12498,7 +10367,7 @@
    "auction": "Domeinen · Persoonlijke uitrusting en kleding Defensie",
    "bid": 50.0,
    "bidFromEmail": false,
-   "bids": 0,
+   "bids": 1,
    "closes": "2026-12-22T19:32:15+00:00",
    "closesDay": null,
    "combo": null,
@@ -12509,7 +10378,7 @@
    "followed": false,
    "image": "https://onlineveilingmeester.nl/images/original/2026-11-30/3aa63e7f-a11c-43d8-b3ce-e899098ea80f/20261130_095831.jpg",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Clothing",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -12542,7 +10411,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 50.45,
+    "cost": 49.63,
     "from": "home",
     "km": 224.3,
     "min": 177
@@ -12600,7 +10469,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.0,
+    "cost": 12.79,
     "from": "home",
     "km": 57.8,
     "min": 52
@@ -12658,7 +10527,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.0,
+    "cost": 12.79,
     "from": "home",
     "km": 57.8,
     "min": 52
@@ -12716,7 +10585,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 13.0,
+    "cost": 12.79,
     "from": "home",
     "km": 57.8,
     "min": 52
@@ -12826,7 +10695,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 40.27,
+    "cost": 39.62,
     "from": "home",
     "km": 179.1,
     "min": 143
@@ -12884,7 +10753,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 37.1,
+    "cost": 36.5,
     "from": "home",
     "km": 165.0,
     "min": 131
@@ -12942,7 +10811,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 37.1,
+    "cost": 36.5,
     "from": "home",
     "km": 165.0,
     "min": 131
@@ -13000,7 +10869,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 37.1,
+    "cost": 36.5,
     "from": "home",
     "km": 165.0,
     "min": 131
@@ -13012,9 +10881,9 @@
   {
    "alwaysShow": null,
    "auction": "Bedrijfsbeëindiging: Handelsbedrijf in auto's en motoren",
-   "bid": 22.0,
+   "bid": 26.0,
    "bidFromEmail": false,
-   "bids": 7,
+   "bids": 9,
    "closes": "2026-12-23T19:24:54+00:00",
    "closesDay": null,
    "combo": null,
@@ -13044,7 +10913,7 @@
     "search": "https://www.marktplaats.nl/q/divers+gereedschap+pneumatisch+atlas+copco/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/divers+gereedschap+pneumatisch+atlas+copco/",
-   "nextBid": 24.0,
+   "nextBid": 31.0,
    "pickup": "Stephensonstraat 59a, 7903AS Hoogeveen",
    "pickupWhen": "Mon 28 Dec, 09:00–15:00",
    "premium": 0.17,
@@ -13058,7 +10927,7 @@
    "transport": true,
    "trip": {
     "approx": false,
-    "cost": 37.1,
+    "cost": 36.5,
     "from": "home",
     "km": 165.0,
     "min": 131
@@ -13073,7 +10942,7 @@
    "bid": 2.0,
    "bidFromEmail": false,
    "bids": 0,
-   "closes": "2026-12-29T19:28:27.554550+00:00",
+   "closes": "2026-12-29T19:28:51.241173+00:00",
    "closesDay": null,
    "combo": null,
    "count": 10,
@@ -13116,7 +10985,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 10.23,
+    "cost": 10.07,
     "from": "home",
     "km": 45.5,
     "min": 43
@@ -13131,7 +11000,7 @@
    "bid": 2.0,
    "bidFromEmail": false,
    "bids": 0,
-   "closes": "2026-12-29T19:28:27.554550+00:00",
+   "closes": "2026-12-29T19:28:51.241173+00:00",
    "closesDay": null,
    "combo": null,
    "count": 10,
@@ -13174,7 +11043,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 10.23,
+    "cost": 10.07,
     "from": "home",
     "km": 45.5,
     "min": 43
@@ -13189,7 +11058,7 @@
    "bid": 3.0,
    "bidFromEmail": false,
    "bids": 0,
-   "closes": "2026-12-29T19:28:27.554550+00:00",
+   "closes": "2026-12-29T19:28:51.241173+00:00",
    "closesDay": null,
    "combo": null,
    "count": 20,
@@ -13232,7 +11101,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 10.23,
+    "cost": 10.07,
     "from": "home",
     "km": 45.5,
     "min": 43
@@ -13247,7 +11116,7 @@
    "bid": 5.0,
    "bidFromEmail": false,
    "bids": 0,
-   "closes": "2026-12-29T19:28:27.554550+00:00",
+   "closes": "2026-12-29T19:28:51.241173+00:00",
    "closesDay": null,
    "combo": null,
    "count": 40,
@@ -13290,7 +11159,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 10.23,
+    "cost": 10.07,
     "from": "home",
     "km": 45.5,
     "min": 43
@@ -13348,7 +11217,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 11.89,
+    "cost": 11.69,
     "from": "home",
     "km": 52.9,
     "min": 50
@@ -13425,7 +11294,7 @@
    "followed": false,
    "image": "https://img.proveiling.nl/Image.aspx?img=15859|166508|3301316|FirstImage.jpg&x=200&y=200&stretch=1",
    "isDeal": false,
-   "isNew": true,
+   "isNew": false,
    "item": "Suit / formalwear",
    "itemMaxPrice": null,
    "itemMinMargin": null,
@@ -13591,7 +11460,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -13715,7 +11584,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -13773,7 +11642,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -13831,7 +11700,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -13865,7 +11734,7 @@
    "location": "Sint-Oedenrode",
    "market": 474.5,
    "marketSource": "marktplaats",
-   "maxBid": 211.0,
+   "maxBid": 212.0,
    "mp": {
     "asOf": "2026-12-15T04:05:22.475944+00:00",
     "count": 2,
@@ -13918,7 +11787,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14005,7 +11874,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14039,7 +11908,7 @@
    "location": "Sint-Oedenrode",
    "market": 474.5,
    "marketSource": "marktplaats",
-   "maxBid": 211.0,
+   "maxBid": 212.0,
    "mp": {
     "asOf": "2026-12-15T04:05:22.475944+00:00",
     "count": 2,
@@ -14092,7 +11961,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14186,7 +12055,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14273,7 +12142,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14331,7 +12200,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14365,7 +12234,7 @@
    "location": "Sint-Oedenrode",
    "market": 474.5,
    "marketSource": "marktplaats",
-   "maxBid": 211.0,
+   "maxBid": 212.0,
    "mp": {
     "asOf": "2026-12-15T04:05:22.475944+00:00",
     "count": 2,
@@ -14418,7 +12287,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14452,7 +12321,7 @@
    "location": "Sint-Oedenrode",
    "market": 474.5,
    "marketSource": "marktplaats",
-   "maxBid": 211.0,
+   "maxBid": 212.0,
    "mp": {
     "asOf": "2026-12-15T04:05:22.475944+00:00",
     "count": 2,
@@ -14505,7 +12374,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14606,7 +12475,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14664,7 +12533,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14722,7 +12591,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14780,7 +12649,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14838,7 +12707,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14896,7 +12765,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -14954,7 +12823,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15012,7 +12881,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15070,7 +12939,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15128,7 +12997,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15186,7 +13055,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15244,7 +13113,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15302,7 +13171,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15360,7 +13229,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15418,7 +13287,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15526,7 +13395,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15538,7 +13407,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2A Kantoren | Showroom Kavels K001-K195",
-   "bid": 50.0,
+   "bid": 80.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T19:30:00+01:00",
@@ -15570,7 +13439,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 55.0,
+   "nextBid": 85.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -15584,7 +13453,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15642,7 +13511,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15700,7 +13569,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15758,7 +13627,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15816,7 +13685,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15828,7 +13697,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2A Kantoren | Showroom Kavels K001-K195",
-   "bid": 50.0,
+   "bid": 60.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T19:30:00+01:00",
@@ -15860,7 +13729,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 55.0,
+   "nextBid": 65.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -15874,7 +13743,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15932,7 +13801,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -15944,7 +13813,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2A Kantoren | Showroom Kavels K001-K195",
-   "bid": 60.0,
+   "bid": 80.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T19:30:00+01:00",
@@ -15976,7 +13845,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 65.0,
+   "nextBid": 85.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -15990,7 +13859,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16048,7 +13917,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16106,7 +13975,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16118,7 +13987,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 60.0,
+   "bid": 70.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16150,7 +14019,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 65.0,
+   "nextBid": 75.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16164,7 +14033,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16265,7 +14134,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16323,7 +14192,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16381,7 +14250,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16393,7 +14262,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 60.0,
+   "bid": 70.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16425,7 +14294,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 65.0,
+   "nextBid": 75.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16439,7 +14308,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16451,7 +14320,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 60.0,
+   "bid": 80.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16483,7 +14352,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 65.0,
+   "nextBid": 85.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16497,7 +14366,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16509,7 +14378,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 50.0,
+   "bid": 70.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16541,7 +14410,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 55.0,
+   "nextBid": 75.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16555,7 +14424,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16567,7 +14436,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 325.0,
+   "bid": 350.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16599,7 +14468,7 @@
     "search": "https://www.marktplaats.nl/q/z2+mini+g9/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/z2+mini+g9/",
-   "nextBid": 335.0,
+   "nextBid": 360.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16613,7 +14482,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
@@ -16625,7 +14494,7 @@
   {
    "alwaysShow": null,
    "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 2B Kantoren | Showroom  Kavels K196-K364",
-   "bid": 40.0,
+   "bid": 60.0,
    "bidFromEmail": false,
    "bids": null,
    "closes": "2027-01-06T20:00:00+01:00",
@@ -16657,7 +14526,7 @@
     "search": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/"
    },
    "mpSearch": "https://www.marktplaats.nl/q/samsung+monitor+s34c652ua/",
-   "nextBid": 45.0,
+   "nextBid": 65.0,
    "pickup": "Industrieweg 12A, Sint-Oedenrode",
    "pickupWhen": "Wed 13 Jan, 09:00–15:00",
    "premium": 0.19,
@@ -16671,13 +14540,636 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 3.88,
+    "cost": 3.81,
     "from": "home",
     "km": 17.2,
     "min": 20
    },
    "units": 1,
    "url": "https://www.hnvi.nl/veiling-kavel/curved-monitor-samsung-34-inch-type-s34c652ua-939650/199627",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3A Metaalafdeling kavels K365-K493",
+   "bid": 30.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T19:30:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/wT1msC-bwL0/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5NzU2LzA0MjEtZGVjb3VwZWVyemFhZy1mZXN0b29sLXBzMzAwZXEtaW4ta29mZmVyLmpwZw.jpg",
+   "isDeal": true,
+   "isNew": true,
+   "item": "Power tools",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199756",
+   "location": "Sint-Oedenrode",
+   "market": 135.0,
+   "marketSource": "marktplaats",
+   "maxBid": 42.0,
+   "mp": {
+    "asOf": "2026-12-18T04:01:51.241173+00:00",
+    "count": 5,
+    "high": 212.5,
+    "kind": "exact",
+    "listings": [
+     {
+      "kind": "bid",
+      "price": 125.0,
+      "title": "Decoupeerzaag Festool PS300EQ",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-zaagmachines/m2475680141-decoupeerzaag-festool-ps300eq"
+     },
+     {
+      "kind": "fixed",
+      "price": 130.0,
+      "title": "festool decoupeerzaag 230V Ps300EQ",
+      "url": "https://www.marktplaats.nl/v/tuin-en-terras/hand-tuingereedschap/m2459121797-festool-decoupeerzaag-230v-ps300eq"
+     },
+     {
+      "kind": "fixed",
+      "price": 135.0,
+      "title": "festool Ps300EQ decoupeerzaag 230V in systainer",
+      "url": "https://www.marktplaats.nl/v/tuin-en-terras/hand-tuingereedschap/m2464828526-festool-ps300eq-decoupeerzaag-230v-in-systainer"
+     },
+     {
+      "kind": "bid",
+      "price": 150.0,
+      "title": "Festool PS 300 EQ decoupeerzaag",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-zaagmachines/m2476257852-festool-ps-300-eq-decoupeerzaag"
+     },
+     {
+      "kind": "bid",
+      "price": 275.0,
+      "title": "Festool Decoupeerzaag Trion PS 300 EQ-Plus in Systainer",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-zaagmachines/m2439194033-festool-decoupeerzaag-trion-ps-300-eq-plus-in-systainer"
+     }
+    ],
+    "low": 127.5,
+    "median": 135.0,
+    "model": "PS300EQ",
+    "outliers": [],
+    "prices": [
+     125.0,
+     130.0,
+     135.0,
+     150.0,
+     275.0
+    ],
+    "query": "festool ps300eq",
+    "url": "https://www.marktplaats.nl/q/festool+decoupeerzaag+ps300eq/"
+   },
+   "mpPlan": {
+    "brand": "festool",
+    "kind": "exact",
+    "model": "PS300EQ",
+    "note": "exact model Festool PS300EQ",
+    "search": "https://www.marktplaats.nl/q/festool+decoupeerzaag+ps300eq/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/festool+decoupeerzaag+ps300eq/",
+   "nextBid": 35.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Decoupeerzaag FESTOOL PS300EQ in koffer",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/decoupeerzaag-festool-ps300eq-in-koffer/199756",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3A Metaalafdeling kavels K365-K493",
+   "bid": 25.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T19:30:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/GxfndkzxjpY/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5NzY4LzA0MzMtYWNjdS1zY2hyb2VmYm9vcm1hY2hpbmUtbWFraXRhLWRkZjQ4NC1tZXQtNWEtYWNjdS5qcGc.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Power tools",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199768",
+   "location": "Sint-Oedenrode",
+   "market": 70.0,
+   "marketSource": "marktplaats",
+   "maxBid": 8.0,
+   "mp": {
+    "asOf": "2026-12-18T04:01:51.241173+00:00",
+    "count": 5,
+    "high": 152.5,
+    "kind": "exact",
+    "listings": [
+     {
+      "kind": "fixed",
+      "price": 50.0,
+      "title": "Makita DDF484 18v schroefboormachine body",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-boormachines/m2467747865-makita-ddf484-18v-schroefboormachine-body"
+     },
+     {
+      "kind": "bid",
+      "price": 69.95,
+      "title": "Makita DDF484 | Accu Schroeftol | BODY | 412026",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-boormachines/m2418338676-makita-ddf484-accu-schroeftol-body-412026"
+     },
+     {
+      "kind": "bid",
+      "price": 70.0,
+      "title": "Makita DDF484 18V Boor- / schroefmachine - Body",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-boormachines/m2472007702-makita-ddf484-18v-boor-schroefmachine-body"
+     },
+     {
+      "kind": "bid",
+      "price": 140.0,
+      "title": "makita boor/schroefmachine's. DDF484",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-boormachines/m2438680398-makita-boor-schroefmachine-s-ddf484"
+     },
+     {
+      "kind": "bid",
+      "price": 165.0,
+      "title": "Makita DDF484 18V Brushless accuboormachine set – 4.0Ah accu",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-boormachines/m2476283646-makita-ddf484-18v-brushless-accuboormachine-set-4-0ah-accu"
+     }
+    ],
+    "low": 59.98,
+    "median": 70.0,
+    "model": "DDF484",
+    "outliers": [
+     10.0
+    ],
+    "prices": [
+     50.0,
+     69.95,
+     70.0,
+     140.0,
+     165.0
+    ],
+    "query": "makita ddf484",
+    "url": "https://www.marktplaats.nl/q/makita+schroefboormachine+ddf484/"
+   },
+   "mpPlan": {
+    "brand": "makita",
+    "kind": "exact",
+    "model": "DDF484",
+    "note": "exact model Makita DDF484",
+    "search": "https://www.marktplaats.nl/q/makita+schroefboormachine+ddf484/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/makita+schroefboormachine+ddf484/",
+   "nextBid": 30.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Accu schroefboormachine MAKITA DDF484 met 5A accu",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/accu-schroefboormachine-makita-ddf484-met-5a-accu/199768",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3A Metaalafdeling kavels K365-K493",
+   "bid": 10.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T19:30:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/Eb_kHc0DZyg/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5Nzg1LzA0NTAtZGl2ZXJzZS1nZXJlZWRzY2hhcHBlbi1pbi1rYXN0LXctby1iaWpsZW4tc2Nocm9ldmVuZHJhYWllcnMtZW4tc2xldXRlbHMuanBn.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Mixed lot",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199785",
+   "location": "Sint-Oedenrode",
+   "market": null,
+   "marketSource": null,
+   "maxBid": null,
+   "mp": null,
+   "mpPlan": {
+    "brand": null,
+    "kind": "general",
+    "model": null,
+    "note": "no type number in the lot title, so this is a rough price for similar items",
+    "search": "https://www.marktplaats.nl/q/diverse+gereedschap+gereedschappen+kast+bijlen/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/diverse+gereedschap+gereedschappen+kast+bijlen/",
+   "nextBid": 11.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Diverse gereedschappen in kast w.o. bijlen, schroevendraaiers en sleutels",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/diverse-gereedschappen-in-kast-w-o-bijlen-schroevendraaiers-en-sleutels/199785",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3B Metaalafdeling kavels K494-K607",
+   "bid": 50.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T20:00:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/9c5o5OLy3Os/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5ODM3LzA1MDItYXV0aGVudGlla2Utd2Vya2JhbmstbWV0LWFjaHRlcndhbmQtbWV0LWRpdmVyc2UtZ2VyZWVkc2NoYXBwZW4tdy1vLW1hbnVlbGUtcG9ucy0uanBn.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Mixed lot",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199837",
+   "location": "Sint-Oedenrode",
+   "market": null,
+   "marketSource": null,
+   "maxBid": null,
+   "mp": null,
+   "mpPlan": {
+    "brand": null,
+    "kind": "general",
+    "model": null,
+    "note": "no type number in the lot title, so this is a rough price for similar items",
+    "search": "https://www.marktplaats.nl/q/diverse+gereedschap+authentieke+gereedschappen+manuele/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/diverse+gereedschap+authentieke+gereedschappen+manuele/",
+   "nextBid": 55.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Authentieke werkbank met achterwand met diverse gereedschappen w.o. manuele pons, bankschroef, sleutels, hamers, schroevendraaiers, tangen etc. Afmeting 332 x 78 cm. Werkhoogte 91 cm.",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/authentieke-werkbank-met-achterwand-met-diverse-gereedschappen-w-o-manuele-pons-bankschroef-sleutels-hamers-schroevendraaiers-tangen-etc-afmeting-332-x-78-cm-werkhoogte-91-cm/199837",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3B Metaalafdeling kavels K494-K607",
+   "bid": 25.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T20:00:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/SkSyR9YDhBA/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5ODQ3LzA1MTItaGFha3NlLXNsaWpwZXItbWV0YWJvLXcyMzE4MC5qcGc.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Power tools",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199847",
+   "location": "Sint-Oedenrode",
+   "market": null,
+   "marketSource": null,
+   "maxBid": null,
+   "mp": null,
+   "mpPlan": {
+    "brand": "metabo",
+    "kind": "exact",
+    "model": "W23180",
+    "note": "exact model Metabo W23180",
+    "search": "https://www.marktplaats.nl/q/metabo+haakse+w23180/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/metabo+haakse+w23180/",
+   "nextBid": 30.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Haakse slijper METABO W23180",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/haakse-slijper-metabo-w23180/199847",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3B Metaalafdeling kavels K494-K607",
+   "bid": 5.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T20:00:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/U64HrVIb-GE/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5ODUxLzA1MTYtc2NodXVybWFjaGluZS1tZXRhYm8uanBn.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Power tools",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199851",
+   "location": "Sint-Oedenrode",
+   "market": 27.5,
+   "marketSource": "marktplaats",
+   "maxBid": 0.0,
+   "mp": {
+    "asOf": "2026-12-18T04:01:51.241173+00:00",
+    "count": 6,
+    "high": 47.5,
+    "kind": "general",
+    "listings": [
+     {
+      "kind": "bid",
+      "price": 25.0,
+      "title": "Metabo SX E 425 Excentrische Schuurmachine",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2477415387-metabo-sx-e-425-excentrische-schuurmachine"
+     },
+     {
+      "kind": "bid",
+      "price": 25.0,
+      "title": "Metabo SX E 450 Duo Excentrische Schuurmachine",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2476839498-metabo-sx-e-450-duo-excentrische-schuurmachine"
+     },
+     {
+      "kind": "bid",
+      "price": 25.0,
+      "title": "Metabo FMS 200 Intec delta schuurmachine+koffer+schuurpapier",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2475408443-metabo-fms-200-intec-delta-schuurmachine-koffer-schuurpapier"
+     },
+     {
+      "kind": "bid",
+      "price": 30.0,
+      "title": "metabo vlak schuurmachine S-221",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2477660508-metabo-vlak-schuurmachine-s-221"
+     },
+     {
+      "kind": "bid",
+      "price": 45.0,
+      "title": "Metabo Vlakschuurmachine / Delta schuurmachine",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2475402170-metabo-vlakschuurmachine-delta-schuurmachine"
+     },
+     {
+      "kind": "fixed",
+      "price": 55.0,
+      "title": "Metabo Delta schuurmachine",
+      "url": "https://www.marktplaats.nl/v/doe-het-zelf-en-verbouw/gereedschap-schuurmachines/m2474706896-metabo-delta-schuurmachine"
+     }
+    ],
+    "low": 25.0,
+    "median": 27.5,
+    "model": null,
+    "outliers": [],
+    "prices": [
+     25.0,
+     25.0,
+     25.0,
+     30.0,
+     45.0,
+     55.0
+    ],
+    "query": "metabo schuurmachine",
+    "url": "https://www.marktplaats.nl/q/metabo+schuurmachine/"
+   },
+   "mpPlan": {
+    "brand": null,
+    "kind": "general",
+    "model": null,
+    "note": "no type number in the lot title, so this is a rough price for similar items",
+    "search": "https://www.marktplaats.nl/q/metabo+schuurmachine/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/metabo+schuurmachine/",
+   "nextBid": 6.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Schuurmachine METABO",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/schuurmachine-metabo-295228/199851",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3B Metaalafdeling kavels K494-K607",
+   "bid": 10.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T20:00:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/ZVdVeOYyKTE/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5OTIyLzA1ODctZGl2ZXJzZS1nZXJlZWRzY2hhcHBlbi1pbi1iYWstdy1vLXNsZXV0ZWxzLXRhbmdlbi1yb2xtYXRlbi12aWpsZW4tc2Nocm9ldmVuZHJhYWkuanBn.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Mixed lot",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199922",
+   "location": "Sint-Oedenrode",
+   "market": null,
+   "marketSource": null,
+   "maxBid": null,
+   "mp": null,
+   "mpPlan": {
+    "brand": null,
+    "kind": "general",
+    "model": null,
+    "note": "no type number in the lot title, so this is a rough price for similar items",
+    "search": "https://www.marktplaats.nl/q/diverse+gereedschap+gereedschappen+bak+sleutels/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/diverse+gereedschap+gereedschappen+bak+sleutels/",
+   "nextBid": 11.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Diverse gereedschappen in bak w.o. sleutels, tangen, rolmaten, vijlen, schroevendraaiers etc.",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/diverse-gereedschappen-in-bak-w-o-sleutels-tangen-rolmaten-vijlen-schroevendraaiers-etc/199922",
+   "vat": 0.21
+  },
+  {
+   "alwaysShow": null,
+   "auction": "Faillissement Vinitex Laboratorium inrichtingen BV 3B Metaalafdeling kavels K494-K607",
+   "bid": 10.0,
+   "bidFromEmail": false,
+   "bids": null,
+   "closes": "2027-01-07T20:00:00+01:00",
+   "closesDay": null,
+   "combo": null,
+   "count": 1,
+   "delivery": false,
+   "firstSeen": "2026-12-18T04:01:51.241173+00:00",
+   "fixed": 0.0,
+   "followed": false,
+   "image": "https://assets.hnvi.nl/assets/QJQWSfbtUo0/fill/105/77/no/1/bG9jYWw6Ly8vZmlsZXMvcHJvZHVjdHMvMTk5OTI3LzA1OTItaGFha3NlLXNsaWpwZXItbWFraXRhLTk1NjVjdnIuanBn.jpg",
+   "isDeal": false,
+   "isNew": true,
+   "item": "Power tools",
+   "itemMaxPrice": null,
+   "itemMinMargin": null,
+   "itemMinProfit": null,
+   "key": "hnvi:199927",
+   "location": "Sint-Oedenrode",
+   "market": null,
+   "marketSource": null,
+   "maxBid": null,
+   "mp": null,
+   "mpPlan": {
+    "brand": "makita",
+    "kind": "exact",
+    "model": "9565CVR",
+    "note": "exact model Makita 9565CVR",
+    "search": "https://www.marktplaats.nl/q/makita+haakse+9565cvr/"
+   },
+   "mpSearch": "https://www.marktplaats.nl/q/makita+haakse+9565cvr/",
+   "nextBid": 11.0,
+   "pickup": "Industrieweg 12A, Sint-Oedenrode",
+   "pickupWhen": "Wed 13 Jan, 09:00–15:00",
+   "premium": 0.19,
+   "regular": false,
+   "repair": null,
+   "repairOf": null,
+   "site": "hnvi",
+   "siteName": "HNVI",
+   "stepEstimated": true,
+   "title": "Haakse slijper MAKITA 9565CVR",
+   "transport": false,
+   "trip": {
+    "approx": false,
+    "cost": 3.81,
+    "from": "home",
+    "km": 17.2,
+    "min": 20
+   },
+   "units": 1,
+   "url": "https://www.hnvi.nl/veiling-kavel/haakse-slijper-makita-9565cvr/199927",
    "vat": 0.21
   },
   {
@@ -16833,7 +15325,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 5.41,
+    "cost": 5.32,
     "from": "Gent",
     "km": 24.1,
     "min": 25
@@ -16891,7 +15383,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 5.41,
+    "cost": 5.32,
     "from": "Gent",
     "km": 24.1,
     "min": 25
@@ -16949,7 +15441,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 5.41,
+    "cost": 5.32,
     "from": "Gent",
     "km": 24.1,
     "min": 25
@@ -17007,7 +15499,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 5.41,
+    "cost": 5.32,
     "from": "Gent",
     "km": 24.1,
     "min": 25
@@ -17065,7 +15557,7 @@
    "transport": false,
    "trip": {
     "approx": false,
-    "cost": 5.41,
+    "cost": 5.32,
     "from": "Gent",
     "km": 24.1,
     "min": 25
@@ -17092,14 +15584,14 @@
   {
    "error": "",
    "id": "troostwijk",
-   "lots": 479,
-   "mailLots": 297,
+   "lots": 509,
+   "mailLots": 230,
    "name": "Troostwijk",
    "ok": true,
    "private": true,
    "privateSaved": true,
-   "siteAuctions": 368,
-   "siteLots": 182,
+   "siteAuctions": 379,
+   "siteLots": 279,
    "usual": 755,
    "warn": ""
   },
@@ -17111,29 +15603,29 @@
    "lots": 3399,
    "name": "ProVeiling",
    "ok": true,
-   "usual": 2276,
+   "usual": 2400,
    "warn": ""
   },
   {
-   "auctions": 2,
-   "auctionsRead": 2,
+   "auctions": 4,
+   "auctionsRead": 4,
    "error": "",
    "id": "hnvi",
-   "lots": 363,
+   "lots": 606,
    "name": "HNVI",
    "ok": true,
    "usual": 364,
    "warn": ""
   },
   {
-   "auctions": 3,
-   "auctionsRead": 3,
+   "auctions": 2,
+   "auctionsRead": 2,
    "error": "",
    "id": "plaatsjebod",
-   "lots": 90,
+   "lots": 43,
    "name": "Plaats Je Bod",
    "ok": true,
-   "usual": 160,
+   "usual": 90,
    "warn": ""
   },
   {
@@ -17141,21 +15633,21 @@
    "auctionsRead": 28,
    "error": "",
    "id": "onlineveilingmeester",
-   "lots": 2326,
+   "lots": 2510,
    "name": "Onlineveilingmeester",
    "ok": true,
    "usual": 4487,
    "warn": ""
   },
   {
-   "auctions": 4,
-   "auctionsRead": 4,
+   "auctions": 3,
+   "auctionsRead": 3,
    "error": "",
    "id": "veilingwinnaar",
-   "lots": 81,
+   "lots": 33,
    "name": "Veilingwinnaar",
    "ok": true,
-   "usual": 111,
+   "usual": 103,
    "warn": ""
   },
   {
@@ -17166,7 +15658,7 @@
    "lots": 103,
    "name": "Inventarisveilingen",
    "ok": true,
-   "usual": 110,
+   "usual": 103,
    "warn": ""
   },
   {
@@ -17181,33 +15673,33 @@
    "warn": ""
   },
   {
-   "auctions": 12,
-   "auctionsRead": 12,
+   "auctions": 9,
+   "auctionsRead": 9,
    "error": "",
    "id": "openbareverkopen",
-   "lots": 1288,
+   "lots": 1053,
    "name": "Openbare Verkopen (BE)",
    "ok": true,
-   "usual": 5357,
-   "warn": "only 1288 lots (usually 5357)"
+   "usual": 5157,
+   "warn": "only 1053 lots (usually 5157)"
   },
   {
-   "auctions": 10,
-   "auctionsRead": 10,
+   "auctions": 14,
+   "auctionsRead": 14,
    "error": "",
    "id": "vlavem",
-   "lots": 2420,
+   "lots": 2565,
    "name": "Vlavem (BE)",
    "ok": true,
-   "usual": 3044,
+   "usual": 2867,
    "warn": ""
   },
   {
-   "auctions": 3,
-   "auctionsRead": 3,
+   "auctions": 2,
+   "auctionsRead": 2,
    "error": "",
    "id": "bellauction",
-   "lots": 179,
+   "lots": 177,
    "name": "BellAuction (BE)",
    "ok": true,
    "usual": 179,
@@ -17216,7 +15708,7 @@
   {
    "error": "",
    "id": "marktplaats",
-   "lots": 138,
+   "lots": 151,
    "name": "Marktplaats prices",
    "ok": true
   }
